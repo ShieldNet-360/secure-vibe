@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureVibe — Roadmap</title>
+<style>
+  :root{
+    --ground:#f6f2e9; --ground-2:#efe9dc; --card:#fffdf8; --ink:#33302b; --ink-soft:#5b5348;
+    --muted:#8f8579; --line:#e4dccc; --line-soft:#efe8d9;
+    --accent:#c1673f; --accent-ink:#a2542f; --accent-soft:#f6e4d9; --accent-line:#e6c3ae;
+    --good:#3f7d55; --good-soft:#e2efe4; --good-line:#bcd9c4;
+    --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ground:#211d17; --ground-2:#26221b; --card:#2b261f; --ink:#efe7d9; --ink-soft:#cfc6b6;
+      --muted:#a89e8d; --line:#3b342a; --line-soft:#332d24;
+      --accent:#dc8a60; --accent-ink:#e6a07e; --accent-soft:#3a2a20; --accent-line:#59412f;
+      --good:#84bd97; --good-soft:#26332a; --good-line:#3c5344;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#f6f2e9; --ground-2:#efe9dc; --card:#fffdf8; --ink:#33302b; --ink-soft:#5b5348;
+    --muted:#8f8579; --line:#e4dccc; --line-soft:#efe8d9;
+    --accent:#c1673f; --accent-ink:#a2542f; --accent-soft:#f6e4d9; --accent-line:#e6c3ae;
+    --good:#3f7d55; --good-soft:#e2efe4; --good-line:#bcd9c4;
+  }
+  :root[data-theme="dark"]{
+    --ground:#211d17; --ground-2:#26221b; --card:#2b261f; --ink:#efe7d9; --ink-soft:#cfc6b6;
+    --muted:#a89e8d; --line:#3b342a; --line-soft:#332d24;
+    --accent:#dc8a60; --accent-ink:#e6a07e; --accent-soft:#3a2a20; --accent-line:#59412f;
+    --good:#84bd97; --good-soft:#26332a; --good-line:#3c5344;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--ground); color:var(--ink); font-family:var(--sans);
+        font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:74rem; margin:0 auto; padding:clamp(1.5rem,4vw,3.5rem) clamp(1.1rem,4vw,2.5rem) 4rem; }
+  .col{ max-width:46rem; }
+  h1,h2,h3{ font-family:var(--serif); font-weight:600; text-wrap:balance; letter-spacing:-.01em; margin:0; }
+  a{ color:var(--accent-ink); }
+  .eyebrow{ font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+            color:var(--accent-ink); margin:0 0 .9rem; }
+  .h1{ font-size:clamp(2.4rem,6vw,3.6rem); line-height:1.02; margin:0 0 .5rem; }
+  .h1 .vibe{ color:var(--accent); }
+  .lede{ font-family:var(--serif); font-size:clamp(1.15rem,2.4vw,1.5rem); line-height:1.35;
+         color:var(--ink); max-width:36rem; margin:.2rem 0 1rem; }
+  .thesis{ color:var(--muted); max-width:42rem; margin:0; }
+  .rule{ height:1px; background:var(--line); border:0; margin:2.6rem 0; }
+  .eyebrow-h{ font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+              color:var(--muted); margin:0 0 1rem; display:flex; align-items:center; gap:.6rem; }
+  .eyebrow-h::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+  .life{ display:flex; flex-wrap:wrap; gap:.6rem; margin:1.4rem 0 0; }
+  .chip{ display:flex; flex-direction:column; gap:.15rem; padding:.6rem .9rem; border-radius:11px;
+         background:var(--card); border:1px solid var(--line); }
+  .chip b{ font-weight:600; }
+  .chip span{ font-family:var(--mono); font-size:.68rem; letter-spacing:.04em; color:var(--muted); }
+
+  .lanes{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .lane{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem; }
+  .lane .tag{ font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
+              color:var(--accent-ink); }
+  .lane h3{ font-size:1.1rem; margin:.25rem 0 .5rem; }
+  .lane p{ margin:.1rem 0 .5rem; color:var(--ink-soft); font-size:.92rem; }
+  .lane .no{ color:var(--good); font-weight:600; }
+
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.2rem 1.3rem; }
+  .bench-intro{ color:var(--ink-soft); }
+  .bench-intro code{ font-family:var(--mono); font-size:.85em; background:var(--accent-soft);
+                     color:var(--accent-ink); padding:.05em .4em; border-radius:5px; }
+
+  .tbl-scroll{ overflow-x:auto; }
+  table{ width:100%; border-collapse:collapse; font-size:.9rem; margin:.4rem 0 0; }
+  th,td{ text-align:left; padding:.55rem .7rem; border-bottom:1px solid var(--line-soft); vertical-align:top; }
+  thead th{ font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
+            color:var(--muted); font-weight:600; border-bottom:1px solid var(--line); }
+  td .num{ font-family:var(--mono); font-weight:600; font-variant-numeric:tabular-nums; color:var(--accent-ink); }
+  .lens-i{ white-space:nowrap; font-weight:600; }
+
+  /* merged roadmap: benchmark spine + 3 quarters + SDLC band, one panel */
+  .roadmap{ background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .rm-spine{ background:var(--accent-soft); border-bottom:1px solid var(--accent-line);
+             padding:.8rem 1.4rem; font-size:.9rem; color:var(--accent-ink); }
+  .rm-spine b{ font-weight:700; } .rm-spine span{ opacity:.75; }
+  .months{ display:grid; grid-template-columns:repeat(3,1fr); }
+  .month{ display:flex; flex-direction:column; padding:1.4rem 1.4rem 1.7rem; }
+  .month + .month{ border-left:1px solid var(--line); }
+  .qhead{ display:flex; align-items:center; gap:.55rem; }
+  .qnum{ display:inline-flex; align-items:center; justify-content:center; width:1.55rem; height:1.55rem;
+         border-radius:50%; background:var(--accent); color:#fff; font-family:var(--mono); font-weight:700;
+         font-size:.82rem; }
+  .qlabel{ font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
+  .month h3{ font-size:1.15rem; margin:.55rem 0 .1rem; }
+  .month .theme{ color:var(--muted); font-size:.85rem; margin:0; }
+  .block-l{ font-family:var(--mono); font-size:.68rem; letter-spacing:.09em; text-transform:uppercase;
+            color:var(--accent-ink); margin:1rem 0 .5rem; }
+  .goal{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4rem; }
+  .goal li{ background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:9px;
+            padding:.4rem .6rem; font-size:.83rem; color:var(--ink); }
+  .goal .num{ font-family:var(--mono); font-weight:700; color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+  .feat{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.7rem; }
+  .feat li{ position:relative; padding-left:1rem; font-size:.86rem; color:var(--ink-soft); line-height:1.5; }
+  .feat li::before{ content:""; position:absolute; left:0; top:.5em; width:6px; height:6px; border-radius:2px;
+                    background:var(--accent); }
+  .feat b{ color:var(--ink); font-weight:600; }
+  .feat .flag{ color:var(--accent-ink); }
+  .feat .sdlc{ display:block; font-family:var(--mono); font-size:.72em; color:var(--muted);
+               letter-spacing:.03em; margin-top:.1rem; }
+  .rm-band{ background:var(--ground-2); border-top:1px solid var(--line); padding:.85rem 1.4rem;
+            font-family:var(--mono); font-size:.78rem; letter-spacing:.02em; color:var(--muted);
+            display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; align-items:center; justify-content:space-between; }
+  .rm-band b{ color:var(--accent-ink); font-weight:600; } .rm-band .tagr{ opacity:.75; }
+
+  .foot{ margin-top:2.6rem; color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; }
+  .foot code{ font-family:var(--mono); font-size:.9em; }
+
+  .toggle{ position:fixed; top:1rem; right:1rem; z-index:10; font-family:var(--mono); font-size:.7rem;
+           letter-spacing:.06em; text-transform:uppercase; background:var(--card); color:var(--muted);
+           border:1px solid var(--line); border-radius:999px; padding:.45rem .8rem; cursor:pointer; }
+  .toggle:hover{ color:var(--accent-ink); border-color:var(--accent-line); }
+  .toggle:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  @media (max-width:820px){
+    .lanes{ grid-template-columns:1fr; }
+    .months{ grid-template-columns:1fr; }
+    .month + .month{ border-left:0; border-top:1px solid var(--line); }
+    .rm-band{ justify-content:flex-start; }
+  }
+  @media (prefers-reduced-motion:reduce){ *{ scroll-behavior:auto!important; } }
+
+  @media print{
+    @page{ size:A4 landscape; margin:8mm 10mm; }
+    :root, :root[data-theme="dark"]{
+      --ground:#ffffff; --ground-2:#f5f1e8; --card:#ffffff; --ink:#2c2924; --ink-soft:#4f483e;
+      --muted:#7d7467; --line:#ded5c4; --line-soft:#ece5d7;
+      --accent:#b85f38; --accent-ink:#964d29; --accent-soft:#f8ece3; --accent-line:#e3c1ac;
+      --good:#37704a; --good-soft:#e6f0e8; --good-line:#b7d5bf;
+    }
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body{ background:#fff; font-size:10px; }
+    .toggle{ display:none !important; }
+    .wrap{ max-width:none; padding:0; }
+    .rule{ margin:1rem 0; }
+    .h1{ font-size:2.1rem; }
+    .month{ padding:.75rem .85rem .8rem; }
+    .month h3{ font-size:1.05rem; margin:.35rem 0 .1rem; }
+    .month .theme{ font-size:.8rem; }
+    .rm-spine, .rm-band{ padding:.5rem 1rem; }
+    .feat{ gap:.36rem; } .feat li{ line-height:1.38; }
+    .goal{ gap:.28rem; } .goal li{ padding:.3rem .5rem; }
+    .block-l{ margin:.6rem 0 .35rem; }
+    .foot{ margin-top:1rem; }
+    section, .months{ break-inside:auto; }
+    .card, .lane, .month{ break-inside:avoid; }
+    .roadmap{ break-inside:avoid; break-before:page; }
+    .months{ grid-template-columns:repeat(3,1fr) !important; }
+    .month + .month{ border-left:1px solid var(--line) !important; border-top:0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<button class="toggle" id="tog" aria-label="Toggle light / dark">◑ Theme</button>
+
+<div class="wrap">
+
+  <header class="col">
+    <p class="eyebrow">Product Roadmap · AI-native AppSec</p>
+    <h1 class="h1">Secure<span class="vibe">Vibe</span></h1>
+    <p class="lede">Automating secure code generation and security assurance — woven directly into the dev loop.</p>
+    <p class="thesis">AI writes code at machine speed; manual AppSec (periodic review, quarterly pentest) can't keep up. Lifecycle: <b>Prevent → Assure → Learn</b>, following Secure SDLC / DevSecOps.</p>
+    <div class="life">
+      <div class="chip"><b>🛡️ Prevent</b><span>shift-left · guardrails</span></div>
+      <div class="chip"><b>🔎 Assure</b><span>SAST · SCA · DAST</span></div>
+      <div class="chip"><b>🔄 Learn</b><span>continuous assurance</span></div>
+    </div>
+  </header>
+
+  <hr class="rule">
+
+  <section>
+    <p class="eyebrow-h">Architecture · two lanes</p>
+    <div class="lanes">
+      <div class="lane">
+        <span class="tag">Deterministic — tool CLI</span>
+        <h3>Fact · near-zero FP</h3>
+        <p>Catches <b>certain</b> issues: leaked secrets, CVE-affected dependencies. Runs in CI, offline, agentless.</p>
+        <p>Core kept narrow — <b>secret + dependency</b> — the classes where AI-written code fails distinctively.</p>
+        <p class="no">→ No verification needed.</p>
+      </div>
+      <div class="lane">
+        <span class="tag">Semantic — agent + skill</span>
+        <h3>Hypothesis · needs verify</h3>
+        <p>Reviews <b>logic</b> flaws: SQLi · SSRF · broken access control · XSS · SSTI · deserialization. Findings carry confidence + skill provenance.</p>
+        <p><b class="no">✅ VERIFY</b> — generates a PoC and runs a differential test to confirm exploitability, cutting false positives before they reach the dev.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <p class="eyebrow-h">Measured by benchmark · replaying real fixes</p>
+    <div class="card">
+      <p class="bench-intro" style="margin-top:0">Each <em>case</em> = a real <b>OSS fix commit</b> → two snapshots: the vulnerable code <code>vuln</code> and the patched code <code>fix</code> (the answer). Sources: OSV / GHSA / CVEfixes. A single case measures all <b>three lenses</b>:</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>Lens</th><th>What runs on the case</th><th>Metric</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td class="lens-i">🛡️ Prevent</td><td>rebuild the function, with / without the skill</td><td>delta of vuln-rate</td><td><span class="num">≥80% cut</span></td></tr>
+            <tr><td class="lens-i">🔎 Detect · deterministic <span style="color:var(--muted);font-weight:400">(tool)</span></td><td>scan the <code>vuln</code> code</td><td>precision = recall</td><td><span class="num">≥ 99</span></td></tr>
+            <tr><td class="lens-i">🔎 Detect · semantic</td><td>agent + skill review</td><td>precision = recall</td><td><span class="num">≥ 95</span></td></tr>
+            <tr><td class="lens-i">✅ Verify</td><td>generate a PoC, run it <b>differentially</b></td><td>PoC-correct (fire-<code>vuln</code> ∧ silent-<code>fix</code>)</td><td><span class="num">≥ 97</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bench-intro" style="margin-bottom:0"><b>Ground truth, free from git:</b> the <code>fix</code> diff is the oracle · the repo's own tests are the functionality gate. &nbsp; <b>Discipline:</b> blind-run · grade by vuln-class · control contamination via delta. &nbsp; <b>Corpus (Tier A):</b> <span class="num">94</span> cases · <span class="num">59</span> golden · <span class="num">19</span> verify-ready. &nbsp; <em>Targets are goals — calibrated after the Q1 baseline.</em></p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <p class="eyebrow-h">Roadmap · three quarters</p>
+    <div class="roadmap">
+      <div class="rm-spine">◆ <b>BENCHMARK — the measuring instrument.</b> <span>3 lenses (Prevent · Detect · Verify) run throughout; the targets gate every skill change.</span></div>
+      <div class="months">
+
+        <article class="month">
+          <div class="qhead"><span class="qnum">1</span><span class="qlabel">Quarter 1</span></div>
+          <h3>Measure &amp; confirm</h3>
+          <p class="theme">Build the instrument; settle how findings get confirmed.</p>
+          <p class="block-l">🎯 Goals</p>
+          <ul class="goal">
+            <li>Baseline <b>3-lens</b> scores for <span class="num">7</span> Tier A skills.</li>
+            <li>Verify pilot: PoC-correct across <span class="num">≥ 19</span> cases.</li>
+          </ul>
+          <p class="block-l">🔧 Features</p>
+          <ul class="feat">
+            <li><b>bench harness</b> — runs a case through all 3 lenses → per-skill scorecard; blind-run.<span class="sdlc">baseline security metrics</span></li>
+            <li><b>Finding &amp; Verify templates</b> — one output contract for the skill lane; PoCs as BDD (Given–When–Then).<span class="sdlc">SAST finding + DAST evidence</span></li>
+            <li><b class="flag">Finding-confirmation</b> — gen PoC, run differentially; report only fire-on-<code>vuln</code> ∧ silent-on-<code>fix</code> → cuts false positives.<span class="sdlc">flagship · DAST</span></li>
+          </ul>
+        </article>
+
+        <article class="month">
+          <div class="qhead"><span class="qnum">2</span><span class="qlabel">Quarter 2</span></div>
+          <h3>Deepen &amp; harden the core</h3>
+          <p class="theme">Turn scores into decisions; concentrate the deterministic lane.</p>
+          <p class="block-l">🎯 Goals</p>
+          <ul class="goal">
+            <li><span class="num">≥ 15</span> skills scored; keep only those clearing the Prevent bar (<span class="num">≥ 80%</span> relative cut, safe-rate ≥ 90%).</li>
+            <li>Deterministic <span style="opacity:.7">(tool)</span> <span class="num">≥ 99</span> · Verify <span class="num">≥ 97</span>.</li>
+          </ul>
+          <p class="block-l">🔧 Features</p>
+          <ul class="feat">
+            <li><b>Skill delta-ranking</b> — rank by measured delta; deepen winners, drop delta ≈ 0.<span class="sdlc">shift-left tuning</span></li>
+            <li><b>Core → secret + dependency</b> — focus where AI fails (example keys, typosquats via OSV); IaC &amp; Docker move to skills.<span class="sdlc">secrets · SCA · supply-chain</span></li>
+            <li><b>Signed attestation</b> — confirmed findings ship an in-toto / SLSA record = non-repudiable evidence.<span class="sdlc">exploitability evidence</span></li>
+            <li><b>Learn ↔ bench loop</b> + <b>skill doctor</b> — failing skill → proposal → re-sign → re-bench; freshness + signature checks.<span class="sdlc">continuous assurance</span></li>
+          </ul>
+        </article>
+
+        <article class="month">
+          <div class="qhead"><span class="qnum">3</span><span class="qlabel">Quarter 3</span></div>
+          <h3>Extend · enforce · publish</h3>
+          <p class="theme">Open custom checks, tighten the gate, publish the numbers.</p>
+          <p class="block-l">🎯 Goals</p>
+          <ul class="goal">
+            <li>Semantic detect (precision = recall) <span class="num">≥ 95</span>.</li>
+            <li>Tier B corpus: <span class="num">+8</span> skills (~15 skills measurable via OSS replay).</li>
+            <li>Public, reproducible benchmark mapped to <b>OWASP / CWE</b>.</li>
+          </ul>
+          <p class="block-l">🔧 Features</p>
+          <ul class="feat">
+            <li><b>Extensible checks</b> — teams add regex rules (ReDoS-safe, path-scoped, dry-run); knowledge → skills, policy → file.<span class="sdlc">policy-as-code</span></li>
+            <li><b>Skill-pack loader</b> — private, signed packs; bring your own knowledge without forking.</li>
+            <li><b>CI gate + PR comments</b> — ratchet fails only on new findings; inline PR; SARIF → Code Scanning.<span class="sdlc">DevSecOps gate</span></li>
+            <li><b>Skill CI gate + catalog</b> — a skill change must clear its delta floor; scorecards + coverage map.<span class="sdlc">regression gate</span></li>
+          </ul>
+        </article>
+
+      </div>
+      <div class="rm-band">
+        <span><b>shift-left</b> → <b>SAST · SCA · DAST</b> → <b>security gate</b> → <b>continuous assurance</b></span>
+        <span class="tagr">Secure SDLC / DevSecOps</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Corpus detail → <code>bench/corpus-tier-a.md</code></span>
+    <span>Source numbers → Tier A: 94 cases / 59 golden / 19 verify-ready</span>
+    <span>Targets are goals — calibrated after the Q1 baseline</span>
+  </div>
+
+</div>
+
+<script>
+  (function(){
+    var el=document.documentElement, btn=document.getElementById('tog');
+    btn.addEventListener('click',function(){
+      var cur=el.getAttribute('data-theme');
+      if(!cur){ cur = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark':'light'; }
+      el.setAttribute('data-theme', cur==='dark'?'light':'dark');
+    });
+  })();
+</script>
+</body>
+</html>
