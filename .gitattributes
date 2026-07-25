@@ -1,0 +1,2 @@
+# Intentionally-vulnerable test fixtures — exclude from GitHub dependency graph / Dependabot
+evals/fixtures/** linguist-vendored
