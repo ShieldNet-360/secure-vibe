@@ -86,7 +86,7 @@ func TestEachFormatterProducesOutput(t *testing.T) {
 // raise the number again.
 func TestPerToolDefaultIsPointer(t *testing.T) {
 	skills := loadAllSkills(t)
-	perTool := []string{"claude", "cursor", "copilot", "agents", "windsurf", "devin", "cline"}
+	perTool := []string{"claude", "cursor", "copilot", "agents", "devin", "cline"}
 	for _, name := range perTool {
 		t.Run(name, func(t *testing.T) {
 			out, _, _, err := Compile(skills, name, Registry[name].DefaultTier(), Context{})
@@ -126,7 +126,7 @@ func TestPerToolDefaultIsPointer(t *testing.T) {
 // for every per-tool formatter, not only AGENTS.md.
 func TestPerToolFullInlineRestoresBodies(t *testing.T) {
 	skills := loadAllSkills(t)
-	perTool := []string{"claude", "cursor", "copilot", "agents", "windsurf", "devin", "cline"}
+	perTool := []string{"claude", "cursor", "copilot", "agents", "devin", "cline"}
 	for _, name := range perTool {
 		t.Run(name, func(t *testing.T) {
 			out, _, _, err := Compile(skills, name, Registry[name].DefaultTier(), Context{FullInline: true})
@@ -246,19 +246,25 @@ func TestUnknownToolErrors(t *testing.T) {
 	}
 }
 
-func TestWriteAllRegeneratesAllEightFiles(t *testing.T) {
+// Seven files, not eight: the windsurf surface is gone. Cognition
+// folded the Windsurf editor into Devin Desktop on 2026-06-02, so
+// .windsurfrules named a product that no longer ships.
+func TestWriteAllRegeneratesEveryDistFile(t *testing.T) {
 	skills := loadAllSkills(t)
 	outDir := t.TempDir()
 	reports, _, err := WriteAll(skills, Context{}, outDir)
 	if err != nil {
 		t.Fatalf("WriteAll: %v", err)
 	}
-	if len(reports) != 8 {
-		t.Errorf("expected 8 reports, got %d", len(reports))
+	if len(reports) != 7 {
+		t.Errorf("expected 7 reports, got %d", len(reports))
+	}
+	if _, err := os.Stat(filepath.Join(outDir, ".windsurfrules")); err == nil {
+		t.Error("windsurf surface should no longer be generated")
 	}
 	expected := []string{
 		"CLAUDE.md", ".cursorrules", "copilot-instructions.md", "AGENTS.md",
-		".windsurfrules", "devin.md", ".clinerules", "SECURITY-SKILLS.md",
+		"devin.md", ".clinerules", "SECURITY-SKILLS.md",
 	}
 	for _, name := range expected {
 		p := filepath.Join(outDir, name)

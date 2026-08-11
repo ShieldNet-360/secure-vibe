@@ -2,36 +2,16 @@ package compiler
 
 import (
 	"fmt"
-	"strings"
-
 	"github.com/shieldnet-360/secure-vibe/internal/skill"
+	"strings"
 )
 
-type devinFormatter struct{}
-
-func (devinFormatter) Name() string            { return "devin" }
-func (devinFormatter) OutputName() string      { return "devin.md" }
-func (devinFormatter) DefaultTier() skill.Tier { return skill.TierFull }
-
-// Format renders dist/devin.md. Since v3 the default output is a
-// minimal pointer file (<4 KiB) matching dist/AGENTS.md. The legacy
-// monolithic output that inlines every skill body remains available
-// via `secure-vibe dev regenerate --full-inline` (alias --legacy).
+// Legacy full-inline renderer for devin.md.
 //
-// The Devin formatter still defaults to TierFull so that callers
-// who opt into --full-inline get the richest variant (with the
-// per-skill Context blocks); the pointer body itself is
-// tier-invariant.
-func (devinFormatter) Format(skills []*skill.Skill, tier skill.Tier, ctx Context) string {
-	if ctx.fullInline() {
-		return renderDevinFullInline(skills, tier, ctx)
-	}
-	return RenderPointer(PointerSpec{
-		OutputFile: "devin.md",
-		Audience:   "this Devin session",
-	}, skills)
-}
-
+// Only reached via --full-inline (alias --legacy). The default
+// pointer body for this tool is table-driven in
+// pointer_formatters.go — this is the part that is genuinely
+// tool-specific and could not be collapsed with the rest.
 func renderDevinFullInline(skills []*skill.Skill, tier skill.Tier, ctx Context) string {
 	var b strings.Builder
 	b.WriteString(Header("Devin", tier, len(skills)))

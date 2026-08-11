@@ -1,34 +1,16 @@
 package compiler
 
 import (
-	"strings"
-
 	"github.com/shieldnet-360/secure-vibe/internal/skill"
+	"strings"
 )
 
-type claudeFormatter struct{}
-
-func (claudeFormatter) Name() string            { return "claude" }
-func (claudeFormatter) OutputName() string      { return "CLAUDE.md" }
-func (claudeFormatter) DefaultTier() skill.Tier { return skill.TierCompact }
-
-// Format renders dist/CLAUDE.md. Since v3 the default output is a
-// minimal pointer file (<4 KiB) that names the MCP server and the
-// on-disk skills/<id>/SKILL.md tree, matching the design of
-// dist/AGENTS.md. The legacy monolithic output that inlines every
-// skill body is still available via `secure-vibe dev regenerate
-// --full-inline` (alias --legacy) and the corresponding
-// Context.FullInline flag.
-func (claudeFormatter) Format(skills []*skill.Skill, tier skill.Tier, ctx Context) string {
-	if ctx.fullInline() {
-		return renderClaudeFullInline(skills, tier, ctx)
-	}
-	return RenderPointer(PointerSpec{
-		OutputFile: "CLAUDE.md",
-		Audience:   "this Claude Code project",
-	}, skills)
-}
-
+// Legacy full-inline renderer for CLAUDE.md.
+//
+// Only reached via --full-inline (alias --legacy). The default
+// pointer body for this tool is table-driven in
+// pointer_formatters.go — this is the part that is genuinely
+// tool-specific and could not be collapsed with the rest.
 func renderClaudeFullInline(skills []*skill.Skill, tier skill.Tier, ctx Context) string {
 	var b strings.Builder
 	b.WriteString(Header("Claude Code", tier, len(skills)))

@@ -159,7 +159,7 @@ func initCmd() *cobra.Command {
 		},
 	}
 	c.Flags().StringVar(&libraryPath, "library", ".", "library root (default: $SECURE_VIBE_LIBRARY_PATH, else cwd)")
-	c.Flags().StringVar(&tool, "tool", "", "target tool (claude|cursor|copilot|codex|agents|windsurf|devin|cline|universal)")
+	c.Flags().StringVar(&tool, "tool", "", "target tool (claude|cursor|copilot|codex|agents|devin|cline|universal)")
 	c.Flags().StringVar(&skillsList, "skills", "", "comma-separated skill IDs (narrows the --profile selection when combined; both filters apply)")
 	c.Flags().StringVar(&budget, "budget", "", "tier override (minimal|compact|full)")
 	c.Flags().StringVar(&outDir, "out", "", "output directory (default: cwd)")

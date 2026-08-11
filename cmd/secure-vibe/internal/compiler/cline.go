@@ -2,32 +2,16 @@ package compiler
 
 import (
 	"fmt"
-	"strings"
-
 	"github.com/shieldnet-360/secure-vibe/internal/skill"
+	"strings"
 )
 
-type clineFormatter struct{}
-
-func (clineFormatter) Name() string            { return "cline" }
-func (clineFormatter) OutputName() string      { return ".clinerules" }
-func (clineFormatter) DefaultTier() skill.Tier { return skill.TierCompact }
-
-// Format renders dist/.clinerules. Since v3 the default output is a
-// minimal pointer file (<4 KiB) matching dist/AGENTS.md. The legacy
-// monolithic output that inlines every skill body remains available
-// via `secure-vibe dev regenerate --full-inline` (alias --legacy).
-func (clineFormatter) Format(skills []*skill.Skill, tier skill.Tier, ctx Context) string {
-	if ctx.fullInline() {
-		return renderClineFullInline(skills, tier, ctx)
-	}
-	return RenderPointer(PointerSpec{
-		OutputFile:    ".clinerules",
-		Audience:      "this Cline / OpenCode workspace",
-		CommentPrefix: "# ",
-	}, skills)
-}
-
+// Legacy full-inline renderer for .clinerules.
+//
+// Only reached via --full-inline (alias --legacy). The default
+// pointer body for this tool is table-driven in
+// pointer_formatters.go — this is the part that is genuinely
+// tool-specific and could not be collapsed with the rest.
 func renderClineFullInline(skills []*skill.Skill, tier skill.Tier, ctx Context) string {
 	var b strings.Builder
 	b.WriteString("# Skills Library — Cline / OpenCode security rules\n")

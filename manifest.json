@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "version": "2026.05.12.1",
   "released_at": "2026-05-12T10:00:00Z",
-  "signature": "ed25519:z2HL8kceTz7yEiOZv2/DK6Rizy78bQ4NueYKe3jTjb0htEmDVmaYGTUCP9mcnB0NV96lbOczbIN+V0i4vbRBDA==",
+  "signature": "ed25519:j0pIgU3cvuPW4/6DqodZ3CWXqR8tudTF3qLaQCllbyqy3sooGYWKeQJKteMQ3I42gW5LrCFagSXH0tCvPzuvCg==",
   "public_key_id": "vibe-guard-release-2026-06",
   "description": "Root manifest with SHA-256 checksums for every distributable file. Ed25519 signature is applied out-of-band at release time (see SIGNING.md).",
   "files": [
@@ -82,12 +82,6 @@
       "path": "dist/.cursorrules",
       "sha256": "8d069f101ee884d5094ae9bd855f824cebf7c8426584abdcc0cd83fec23bc8ec",
       "size": 12736,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/.windsurfrules",
-      "sha256": "3e4b35b6d59ae41fc76bd56f3c2d6196edca501c3f23e1a7b8ad57961220439c",
-      "size": 12740,
       "action": "unchanged"
     },
     {
@@ -902,8 +896,8 @@
     },
     {
       "path": "dist/copilot-instructions.md",
-      "sha256": "acabdcc401fc6a0a96578101ee9d8f8d57bff09815506faabefb255440bd7c65",
-      "size": 12698,
+      "sha256": "84f863001ce4f9e64919bc110db7a54acf1afc3fb431428f5227e9ee4b2d3fbe",
+      "size": 12701,
       "action": "unchanged"
     },
     {
@@ -1502,8 +1496,8 @@
     },
     {
       "path": "dist/devin.md",
-      "sha256": "a51ae7083a5e54fff17818a6aba1c602dd92cb1431a6eed2a3ecdef5947fa3fb",
-      "size": 12674,
+      "sha256": "3b337dc600d83af2cc44e0e584af5e052ab6e557f3e70c03e7aa4604cc04ea98",
+      "size": 12676,
       "action": "unchanged"
     },
     {

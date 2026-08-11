@@ -20,12 +20,12 @@ type PointerSpec struct {
 	// can identify the surface it is reading.
 	OutputFile string
 	// Audience is the human-readable tool name used in the opening
-	// sentence (e.g. "Claude Code", "Cursor", "Devin", "Windsurf").
+	// sentence (e.g. "Claude Code", "Cursor", "Devin").
 	Audience string
 	// CommentPrefix is the line prefix used when emitting the
 	// generator/edit-source banner. Most IDE config files are read
 	// as markdown, so the default is "" (markdown comments inside
-	// a code fence would confuse some parsers); cursor / windsurf /
+	// a code fence would confuse some parsers); cursor and
 	// cline historically used `#`-prefixed banner lines, so callers
 	// can pass `# ` for those.
 	CommentPrefix string
@@ -56,7 +56,7 @@ func RenderPointer(spec PointerSpec, skills []*skill.Skill) string {
 	// Generator banner. We always emit the banner as markdown
 	// prose; the CommentPrefix is only honoured for the
 	// "Auto-generated" hint at the very top so callers that want
-	// a single-line comment header (cursor / windsurf / cline) can
+	// a single-line comment header (cursor / cline) can
 	// produce one without breaking the rest of the body.
 	if spec.CommentPrefix != "" {
 		fmt.Fprintf(&b, "%sAuto-generated — do not edit; regenerate instead.\n\n", spec.CommentPrefix)

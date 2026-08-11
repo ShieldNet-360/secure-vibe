@@ -2,40 +2,16 @@ package compiler
 
 import (
 	"fmt"
-	"strings"
-
 	"github.com/shieldnet-360/secure-vibe/internal/skill"
+	"strings"
 )
 
-type agentsFormatter struct{}
-
-func (agentsFormatter) Name() string            { return "agents" }
-func (agentsFormatter) OutputName() string      { return "AGENTS.md" }
-func (agentsFormatter) DefaultTier() skill.Tier { return skill.TierCompact }
-
-// Format renders the AGENTS.md distribution file. By default it emits
-// the minimal pointer file (target <4 KiB) that the v2 redesign moved
-// to; set Context.FullInline to fall back to the legacy monolithic
-// output that inlines every skill body.
+// Legacy full-inline renderer for AGENTS.md.
 //
-// The minimal file is intentionally short. It exists so that an LLM
-// running in a consumer repo learns:
-//  1. there are local skills it should consult,
-//  2. how to reach the MCP server for structured lookups, and
-//  3. that the file is not a substitute for SAST / SCA / secret scanning.
-//
-// Anything richer (the full "Always / Never / KFP" body of every skill)
-// belongs behind the MCP server, which is auditable and versioned.
-func (agentsFormatter) Format(skills []*skill.Skill, tier skill.Tier, ctx Context) string {
-	if ctx.fullInline() {
-		return renderAgentsFullInline(skills, tier, ctx)
-	}
-	return RenderPointer(PointerSpec{
-		OutputFile: "AGENTS.md",
-		Audience:   "this Codex / OpenAI agents project",
-	}, skills)
-}
-
+// Only reached via --full-inline (alias --legacy). The default
+// pointer body for this tool is table-driven in
+// pointer_formatters.go — this is the part that is genuinely
+// tool-specific and could not be collapsed with the rest.
 // renderAgentsFullInline is the pre-v2 monolithic AGENTS.md output. It
 // inlines every skill body and remains available via
 // `secure-vibe dev regenerate --full-inline` (alias `--legacy`).

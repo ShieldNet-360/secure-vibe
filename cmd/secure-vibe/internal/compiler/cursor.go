@@ -2,32 +2,16 @@ package compiler
 
 import (
 	"fmt"
-	"strings"
-
 	"github.com/shieldnet-360/secure-vibe/internal/skill"
+	"strings"
 )
 
-type cursorFormatter struct{}
-
-func (cursorFormatter) Name() string            { return "cursor" }
-func (cursorFormatter) OutputName() string      { return ".cursorrules" }
-func (cursorFormatter) DefaultTier() skill.Tier { return skill.TierCompact }
-
-// Format renders dist/.cursorrules. Since v3 the default output is a
-// minimal pointer file (<4 KiB) matching dist/AGENTS.md. The legacy
-// monolithic output that inlines every skill body remains available
-// via `secure-vibe dev regenerate --full-inline` (alias --legacy).
-func (cursorFormatter) Format(skills []*skill.Skill, tier skill.Tier, ctx Context) string {
-	if ctx.fullInline() {
-		return renderCursorFullInline(skills, tier, ctx)
-	}
-	return RenderPointer(PointerSpec{
-		OutputFile:    ".cursorrules",
-		Audience:      "this Cursor workspace",
-		CommentPrefix: "# ",
-	}, skills)
-}
-
+// Legacy full-inline renderer for .cursorrules.
+//
+// Only reached via --full-inline (alias --legacy). The default
+// pointer body for this tool is table-driven in
+// pointer_formatters.go — this is the part that is genuinely
+// tool-specific and could not be collapsed with the rest.
 func renderCursorFullInline(skills []*skill.Skill, tier skill.Tier, ctx Context) string {
 	var b strings.Builder
 	b.WriteString("# Skills Library — Cursor security rules\n")

@@ -44,7 +44,7 @@ func regenerateCmd() *cobra.Command {
 			// monolithic dist/ output that inlines every skill body
 			// across all per-tool files (CLAUDE.md, .cursorrules,
 			// copilot-instructions.md, AGENTS.md, devin.md,
-			// .windsurfrules, .clinerules). The default since v2 is
+			// .clinerules). The default since v2 is
 			// the minimal pointer file documented in pointer.go.
 			if fullInline || legacy {
 				ctx.FullInline = true

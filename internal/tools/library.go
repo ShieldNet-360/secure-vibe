@@ -1275,7 +1275,6 @@ func (l *Library) loadSecretRules() (*secretRules, error) {
 	return l.secrets, nil
 }
 
-
 // versionInAnyRangeEco reports whether the concrete `version` is
 // affected by at least one of the declared ranges, preferring the
 // ecosystem-native matcher in internal/tools/semver when it can

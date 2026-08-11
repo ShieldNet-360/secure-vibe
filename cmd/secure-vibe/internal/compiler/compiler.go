@@ -31,7 +31,7 @@ type Context struct {
 	AttackTechniques     []string
 	// FullInline opts every per-tool dist/ file (CLAUDE.md,
 	// .cursorrules, copilot-instructions.md, AGENTS.md, devin.md,
-	// .windsurfrules, .clinerules) back into the pre-v2 behaviour
+	// .clinerules) back into the pre-v2 behaviour
 	// of inlining every skill body. The default — when this field
 	// is false — emits a minimal <16 KiB pointer file per tool: a
 	// per-skill ID and description that lets an agent pick the right
@@ -75,24 +75,32 @@ type Report struct {
 	BudgetSums map[string]int
 }
 
-// Registry maps tool ID -> Formatter. Adding a new tool requires registering
-// here and writing a formatter in the same package.
+// Registry maps tool ID -> Formatter.
+//
+// Every entry except "universal" is a pointerFormatter built from a
+// table in pointer_formatters.go; adding a tool is a line there, not a
+// new Go type. "universal" keeps its own type because
+// SECURITY-SKILLS.md is not a pointer at all — it is the single-file
+// human reference that inlines every skill body on purpose.
+//
+// "windsurf" is gone: Cognition folded the Windsurf editor into Devin
+// Desktop on 2026-06-02, so the target named a product that no longer
+// ships.
 var Registry = map[string]Formatter{
-	"claude":    claudeFormatter{},
-	"cursor":    cursorFormatter{},
-	"copilot":   copilotFormatter{},
-	"agents":    agentsFormatter{},
-	"codex":     agentsFormatter{}, // codex consumes AGENTS.md
-	"windsurf":  windsurfFormatter{},
-	"devin":     devinFormatter{},
-	"cline":     clineFormatter{},
+	"claude":    claudeFormatter,
+	"cursor":    cursorFormatter,
+	"copilot":   copilotFormatter,
+	"agents":    agentsFormatter,
+	"codex":     agentsFormatter, // codex consumes AGENTS.md
+	"devin":     devinFormatter,
+	"cline":     clineFormatter,
 	"universal": universalFormatter{},
 }
 
-// AllTools returns the canonical-named formatters (the 8 distribution files).
-// "codex" is an alias for "agents" and is not enumerated here.
+// AllTools returns the canonical-named formatters (the 7 distribution
+// files). "codex" is an alias for "agents" and is not enumerated here.
 func AllTools() []Formatter {
-	names := []string{"claude", "cursor", "copilot", "agents", "windsurf", "devin", "cline", "universal"}
+	names := []string{"claude", "cursor", "copilot", "agents", "devin", "cline", "universal"}
 	out := make([]Formatter, 0, len(names))
 	for _, n := range names {
 		out = append(out, Registry[n])
