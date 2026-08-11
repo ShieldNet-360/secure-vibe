@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "version": "2026.05.12.1",
-  "released_at": "2026-05-12T10:00:00Z",
-  "signature": "ed25519:j0pIgU3cvuPW4/6DqodZ3CWXqR8tudTF3qLaQCllbyqy3sooGYWKeQJKteMQ3I42gW5LrCFagSXH0tCvPzuvCg==",
+  "version": "2026.08.11.1",
+  "released_at": "2026-08-11T00:00:00Z",
+  "signature": "ed25519:nd1pNLDvz34IL+KlC4dr60FHrtlDkzJ3oi/tBVoex7ywXBKG1s+jYr00HQ4+G8+i9NVvk3aAFaHaOsXLF8kIBw==",
   "public_key_id": "vibe-guard-release-2026-06",
   "description": "Root manifest with SHA-256 checksums for every distributable file. Ed25519 signature is applied out-of-band at release time (see SIGNING.md).",
   "files": [
