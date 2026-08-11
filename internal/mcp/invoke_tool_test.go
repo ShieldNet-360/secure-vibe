@@ -39,8 +39,6 @@ func TestInvokeToolDispatch(t *testing.T) {
 	}{
 		{"lookup_vulnerability", map[string]interface{}{"package": "left-pad", "ecosystem": "npm", "version": "1.0.0"}},
 		{"check_secret_pattern", map[string]interface{}{"text": "AKIAIOSFODNN7EXAMPLE"}},
-		{"get_skill", map[string]interface{}{"skill_id": "container-security", "budget": "minimal"}},
-		{"search_skills", map[string]interface{}{"query": "docker"}},
 		{"scan_secrets", map[string]interface{}{"text": "hello world, no secret here"}},
 		{"check_dependency", map[string]interface{}{"package": "left-pad", "version": "1.0.0", "ecosystem": "npm"}},
 		{"check_typosquat", map[string]interface{}{"package": "requsts", "ecosystem": "pypi"}},

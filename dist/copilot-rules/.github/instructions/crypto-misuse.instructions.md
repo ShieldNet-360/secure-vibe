@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Cryptographic Misuse
 
-Block weak ciphers, predictable RNG, undersized keys, slow-hash misuse, and non-constant-time comparisons
+Block weak ciphers, predictable RNG, undersized keys, slow-hash misuse, and non-constant-time comparison. Use when generating code that hashes, encrypts, or signs, code that compares secrets, MACs, or tokens, or config for TLS settings, key sizes, or randomness.
 
 ## ALWAYS
 

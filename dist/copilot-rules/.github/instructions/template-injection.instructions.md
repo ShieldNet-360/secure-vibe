@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Template Injection (SSTI)
 
-Prevent server-side template injection — user input reaching a template compiler, double-render pipelines, sandbox escapes, and template-driven resource exhaustion
+Prevent server-side template injection: user input reaching a template compiler, double-render pipelines, sandbox escapes, and template-driven resource exhaustion. Use when rendering templates with user-influenced values (emails, PDFs, HTML, config), when a template string is assembled from user input, or when using Jinja2, Twig, Freemarker, ERB, Handlebars, or Go templates.
 
 ## ALWAYS
 

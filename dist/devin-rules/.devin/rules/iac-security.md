@@ -8,7 +8,7 @@ globs: **/*.go,**/*.hcl,**/*.json,**/*.py,**/*.tf,**/*.tfvars,**/*.ts,**/*.tsx,*
 
 # Infrastructure-as-Code Security
 
-Hardening rules for Terraform, CloudFormation, and Pulumi: state, providers, drift, secrets
+Hardening for Terraform, CloudFormation, and Pulumi: state, providers, drift, secrets. Use when generating infrastructure code, reviewing IaC changes in a pull request, or setting up a new cloud account or workspace.
 
 ## ALWAYS
 

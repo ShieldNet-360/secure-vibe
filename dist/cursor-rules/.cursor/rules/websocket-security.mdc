@@ -1,5 +1,5 @@
 ---
-description: "Secure WebSocket endpoints: Origin validation, auth on handshake, message size/rate limits, wss-only, reconnection backoff — Applies to: when generating a WebSocket / Socket.IO / SignalR server; when wiring real-time messaging, presence, or collaborative editing; when reviewing /ws or wss:// endpoint exposure"
+description: "Secure WebSocket endpoints: Origin validation, auth on handshake, message size and rate limits, wss-only, reconnection backoff. Use when generating a WebSocket, Socket.IO, or SignalR server, wiring real-time messaging, presence, or collaborative editing, or reviewing a /ws endpoint."
 globs: **/*.cjs,**/*.go,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx
 alwaysApply: false
 ---
@@ -9,7 +9,7 @@ alwaysApply: false
 
 # WebSocket Security
 
-Secure WebSocket endpoints: Origin validation, auth on handshake, message size/rate limits, wss-only, reconnection backoff
+Secure WebSocket endpoints: Origin validation, auth on handshake, message size and rate limits, wss-only, reconnection backoff. Use when generating a WebSocket, Socket.IO, or SignalR server, wiring real-time messaging, presence, or collaborative editing, or reviewing a /ws endpoint.
 
 ## ALWAYS
 

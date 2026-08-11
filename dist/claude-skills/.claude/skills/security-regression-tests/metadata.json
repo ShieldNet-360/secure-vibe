@@ -2,7 +2,7 @@
   "id": "security-regression-tests",
   "version": "1.0.0",
   "title": "Security Regression Tests",
-  "description": "Lock every confirmed security fix with a deterministic regression test so CI re-verifies it on every build (no live probing)",
+  "description": "Lock a confirmed security fix behind a deterministic regression test so CI re-verifies it on every build, with no live probing. Use once a finding is confirmed and fixed, when changing authorization, input handling, or secrets code, or when wiring a security gate into CI/CD.",
   "category": "prevention",
   "severity": "medium",
   "applies_to": [

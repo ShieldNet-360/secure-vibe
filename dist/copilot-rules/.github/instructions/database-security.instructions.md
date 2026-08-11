@@ -7,7 +7,7 @@ applyTo: "**/*.cjs,**/*.go,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx"
 
 # Database Security
 
-Prevent SQL injection, ORM misuse, credential leaks; enforce least-privilege DB users and safe migrations
+Prevent SQL injection, ORM misuse, and credential leaks; enforce least-privilege DB users and safe migrations. Use when generating SQL or raw query strings, ORM models or queries, database migration files, or connection strings and pooling config.
 
 ## ALWAYS
 

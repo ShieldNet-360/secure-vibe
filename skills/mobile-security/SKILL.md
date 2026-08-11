@@ -2,7 +2,7 @@
 id: mobile-security
 version: "1.1.0"
 title: "Mobile Application Security"
-description: "Android and iOS hardening: exported components, ATS, keychain, certificate pinning, root/jailbreak detection"
+description: "Android and iOS hardening: exported components, ATS, keychain, certificate pinning, root and jailbreak detection. Use when generating Android (Kotlin or Java) code or manifests, iOS (Swift or Objective-C) code, or React Native and Flutter native modules."
 category: hardening
 severity: high
 applies_to:

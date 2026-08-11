@@ -1,5 +1,5 @@
 ---
-description: "Map generated code against OWASP, CWE, and SANS Top 25 controls for traceability — Applies to: when generating code in regulated environments; when writing audit-relevant comments or documentation; when refactoring code that crosses compliance boundaries (PII, PHI, PCI scope)"
+description: "Map generated code to OWASP, CWE, and SANS Top 25 controls for audit traceability. Use when writing code in a regulated environment, producing audit-relevant comments or documentation, or refactoring code that crosses a PII, PHI, or PCI boundary."
 alwaysApply: false
 ---
 
@@ -8,7 +8,7 @@ alwaysApply: false
 
 # Compliance Awareness
 
-Map generated code against OWASP, CWE, and SANS Top 25 controls for traceability
+Map generated code to OWASP, CWE, and SANS Top 25 controls for audit traceability. Use when writing code in a regulated environment, producing audit-relevant comments or documentation, or refactoring code that crosses a PII, PHI, or PCI boundary.
 
 ## ALWAYS
 

@@ -1,5 +1,5 @@
 ---
-description: "Defend GraphQL APIs: depth/complexity limits, introspection in production, batching/aliasing abuse, field-level authorization, persisted queries — Applies to: when generating GraphQL schemas, resolvers, or server config; when wiring authentication/authorization to a GraphQL endpoint; when adding a public GraphQL API gateway; when reviewing /graphql endpoint exposure"
+description: "Defend GraphQL: depth and complexity limits, introspection in production, batching and aliasing abuse, field-level authorization, persisted queries. Use when generating schemas, resolvers, or server config, wiring auth to a GraphQL endpoint, or reviewing a public /graphql endpoint."
 globs: **/*.cjs,**/*.go,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx
 alwaysApply: false
 ---
@@ -9,7 +9,7 @@ alwaysApply: false
 
 # GraphQL Security
 
-Defend GraphQL APIs: depth/complexity limits, introspection in production, batching/aliasing abuse, field-level authorization, persisted queries
+Defend GraphQL: depth and complexity limits, introspection in production, batching and aliasing abuse, field-level authorization, persisted queries. Use when generating schemas, resolvers, or server config, wiring auth to a GraphQL endpoint, or reviewing a public /graphql endpoint.
 
 ## ALWAYS
 

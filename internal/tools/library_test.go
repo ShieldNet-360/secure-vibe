@@ -236,88 +236,17 @@ func TestVersionMatches(t *testing.T) {
 	}
 }
 
-func TestGetSkillTiersDifferInLength(t *testing.T) {
-	lib := newLibrary(t)
-	minimal, err := lib.GetSkill("secret-detection", "minimal")
-	if err != nil {
-		t.Fatal(err)
-	}
-	full, err := lib.GetSkill("secret-detection", "full")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(full.Content) <= len(minimal.Content) {
-		t.Errorf("expected full tier longer than minimal; minimal=%d full=%d",
-			len(minimal.Content), len(full.Content))
-	}
-	if minimal.Title == "" || full.Title == "" {
-		t.Errorf("title should be populated; got minimal=%q full=%q", minimal.Title, full.Title)
-	}
-}
-
-func TestGetSkillDefaultsToCompact(t *testing.T) {
-	lib := newLibrary(t)
-	res, err := lib.GetSkill("secret-detection", "")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if res.Tier != "compact" {
-		t.Errorf("default tier=%q, want compact", res.Tier)
-	}
-}
-
-func TestGetSkillRejectsUnknownSkill(t *testing.T) {
-	lib := newLibrary(t)
-	if _, err := lib.GetSkill("does-not-exist", "compact"); err == nil {
-		t.Error("expected error for unknown skill id")
-	}
-}
-
-// TestGetSkillCarriesFeedbackHint locks in the standing knowledge-LEARN nudge:
-// every skill fetch reminds the agent it can correct a wrong/missing rule via
-// propose_skill_update, so the loop fires without a special prompt.
-func TestGetSkillCarriesFeedbackHint(t *testing.T) {
-	lib := newLibrary(t)
-	res, err := lib.GetSkill("secret-detection", "compact")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if res.FeedbackHint == "" {
-		t.Fatal("get_skill result should carry a feedback_hint")
-	}
-	if !strings.Contains(res.FeedbackHint, "propose_skill_update") {
-		t.Errorf("feedback_hint should name propose_skill_update; got %q", res.FeedbackHint)
-	}
-}
-
-func TestSearchSkillsByQuery(t *testing.T) {
-	lib := newLibrary(t)
-	res, err := lib.SearchSkills("secret")
-	if err != nil {
-		t.Fatal(err)
-	}
-	found := false
-	for _, s := range res.Skills {
-		if s.ID == "secret-detection" {
-			found = true
-			break
-		}
-	}
-	if !found {
-		t.Errorf("query 'secret' should return secret-detection; got %v", res.Skills)
-	}
-}
-
-func TestSearchSkillsEmptyReturnsAll(t *testing.T) {
-	lib := newLibrary(t)
-	res, err := lib.SearchSkills("")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(res.Skills) < 7 {
-		t.Errorf("expected all 7+ skills; got %d", len(res.Skills))
-	}
-}
+// The get_skill / search_skills tests that used to live here went away
+// with the tools themselves. What they covered is still covered, just
+// where the behaviour now lives:
+//
+//   - tier extraction (minimal < compact < full) — internal/skill,
+//     exercised through Skill.Extract, which the compiler also uses.
+//   - the knowledge-LEARN nudge — compiler.RenderPointer emits
+//     skill.FeedbackHint into the generated pointer file, asserted by
+//     TestPointerCarriesFeedbackHint in the compiler package. It moved
+//     because nothing intercepts a file read the way an RPC response
+//     could, so the nudge has to be in context up front.
 
 // TestLoadSecretRulesFromYAMLChecklist is the integration check for
 // the PR-B1 migration: the loader must read every type: secret_pattern

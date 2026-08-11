@@ -2,7 +2,7 @@
   "id": "database-security",
   "version": "1.0.0",
   "title": "Database Security",
-  "description": "Prevent SQL injection, ORM misuse, credential leaks; enforce least-privilege DB users and safe migrations",
+  "description": "Prevent SQL injection, ORM misuse, and credential leaks; enforce least-privilege DB users and safe migrations. Use when generating SQL or raw query strings, ORM models or queries, database migration files, or connection strings and pooling config.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [

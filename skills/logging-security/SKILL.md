@@ -2,7 +2,7 @@
 id: logging-security
 version: "1.1.0"
 title: "Logging Security"
-description: "Prevent secret/PII leaks in logs, log-injection attacks, missing audit trails, weak retention"
+description: "Prevent secret and PII leaks in logs, log injection, missing audit trails, and weak retention. Use when generating logger calls or structured-logging schemas, wiring log shippers, sinks, retention, and access controls, or specifying audit-logging requirements."
 category: prevention
 severity: high
 applies_to:

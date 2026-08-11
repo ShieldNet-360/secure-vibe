@@ -8,7 +8,7 @@ globs: **/*.cjs,**/*.go,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx
 
 # WebSocket Security
 
-Secure WebSocket endpoints: Origin validation, auth on handshake, message size/rate limits, wss-only, reconnection backoff
+Secure WebSocket endpoints: Origin validation, auth on handshake, message size and rate limits, wss-only, reconnection backoff. Use when generating a WebSocket, Socket.IO, or SignalR server, wiring real-time messaging, presence, or collaborative editing, or reviewing a /ws endpoint.
 
 ## ALWAYS
 

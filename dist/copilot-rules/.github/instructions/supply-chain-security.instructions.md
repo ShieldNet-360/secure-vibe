@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Supply Chain Security
 
-Defend against typosquats, dependency confusion, and malicious package contributions
+Defend against typosquats, dependency confusion, and malicious package contributions. Use when adding a dependency, reviewing PRs that modify package manifests, setting up a project that uses internal namespaces, or before publishing a package to a public registry.
 
 ## ALWAYS
 

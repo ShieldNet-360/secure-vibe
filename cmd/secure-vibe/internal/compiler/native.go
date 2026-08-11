@@ -41,11 +41,24 @@ type NativeBundle struct {
 }
 
 // DefaultNativeBundles is the canonical set of native-skill trees this
-// repository ships. Adding a new IDE convention is a single append to
-// this slice plus (optionally) updating the README.
+// repository ships.
+//
+// Two trees, not one per tool. `.agents/skills` is the interoperability
+// convention every compatible agent scans, so Cursor, Codex, Copilot and
+// the rest of the ecosystem are covered by that single tree — a
+// `.github/skills` bundle used to live here and was dropped because
+// Copilot reads `.agents/skills` too, making it pure duplication.
+//
+// `.claude/skills` has to stay. Claude Code discovers skills from
+// ~/.config/claude/skills, .claude/skills, plugins and its built-ins —
+// it does not scan `.agents/skills`, so collapsing to the interop tree
+// alone would silently drop the agent most likely to be running this.
+// Verify before removing it: https://code.claude.com/docs/en/skills
+//
+// Adding a convention is a single append here plus (optionally) the
+// README — but check first whether `.agents/skills` already covers it.
 var DefaultNativeBundles = []NativeBundle{
 	{Subdir: "agent-skills", InstallPath: ".agents/skills", Audience: "agent-skills (cross-tool convention)"},
-	{Subdir: "copilot-skills", InstallPath: ".github/skills", Audience: "GitHub Copilot"},
 	{Subdir: "claude-skills", InstallPath: ".claude/skills", Audience: "Claude Code"},
 }
 
@@ -83,7 +96,37 @@ func WriteNativeBundles(skills []*skill.Skill, outDir string) error {
 // alone (it may legitimately host hand-authored files in some
 // installs, e.g. a top-level README).
 func writeBundle(bundle NativeBundle, skills []*skill.Skill, outDir string) error {
-	root := filepath.Join(outDir, bundle.Subdir, bundle.InstallPath)
+	return writeBundleAt(bundle, skills, filepath.Join(outDir, bundle.Subdir, bundle.InstallPath))
+}
+
+// InstallNativeSkills writes every bundle straight into a consumer
+// project, at the path the agent actually auto-discovers —
+// <projectDir>/.agents/skills/<id>/ and <projectDir>/.claude/skills/<id>/ —
+// with no dist/<subdir> level in between.
+//
+// This is what `secure-vibe init` uses. The distinction from
+// WriteNativeBundles matters: that one populates this repository's own
+// dist/ tree for distribution, while this one puts skills where a
+// running agent will find them without anyone copying anything.
+//
+// It returns the install paths it wrote, in bundle order, so the caller
+// can report them.
+func InstallNativeSkills(skills []*skill.Skill, projectDir string) ([]string, error) {
+	skills = stripSkillMarkers(skills)
+	paths := make([]string, 0, len(DefaultNativeBundles))
+	for _, bundle := range DefaultNativeBundles {
+		root := filepath.Join(projectDir, bundle.InstallPath)
+		if err := writeBundleAt(bundle, skills, root); err != nil {
+			return nil, fmt.Errorf("install %s: %w", bundle.InstallPath, err)
+		}
+		paths = append(paths, bundle.InstallPath)
+	}
+	return paths, nil
+}
+
+// writeBundleAt emits one bundle's per-skill directories under an
+// already-resolved root.
+func writeBundleAt(bundle NativeBundle, skills []*skill.Skill, root string) error {
 	if err := os.MkdirAll(root, 0o755); err != nil {
 		return err
 	}
@@ -171,20 +214,29 @@ func renderNativeSkillMD(s *skill.Skill, bundle NativeBundle) string {
 	return b.String()
 }
 
-// nativeDescription composes a single-line description suitable for
-// IDE auto-discovery. It joins the human-written description with the
-// applies_to list so an agent scanning native skill manifests can see
-// both the intent and the surface area in one place.
+// nativeDescription composes the single-line description an agent reads
+// to decide whether to load this skill. It is the routing surface, and
+// the only thing about a skill that is always in context.
+//
+// It used to append the applies_to list, because descriptions stated
+// only what a skill covered and an agent had no way to tell which one
+// fit the task. Descriptions now carry their own "Use when ..." clause
+// — the guidance is that all when-to-use information belongs in the
+// description — so appending applies_to would say the same thing twice
+// in the one place where every byte is charged to every session.
+//
+// applies_to stays in the source frontmatter as structured data (the
+// scanner matches on it); it is just no longer rendered here. If a
+// description ever loses its when-clause, fix the description rather
+// than reinstating the append.
 func nativeDescription(s *skill.Skill) string {
 	desc := strings.TrimSpace(s.Frontmatter.Description)
-	if len(s.Frontmatter.AppliesTo) == 0 {
+	if desc != "" {
 		return desc
 	}
-	applies := strings.Join(s.Frontmatter.AppliesTo, "; ")
-	if desc == "" {
-		return applies
-	}
-	return desc + " — Applies to: " + applies
+	// Fallback for a skill that somehow has no description at all:
+	// its trigger contexts are better than nothing.
+	return strings.Join(s.Frontmatter.AppliesTo, "; ")
 }
 
 // yamlQuote returns a YAML double-quoted scalar that is safe regardless

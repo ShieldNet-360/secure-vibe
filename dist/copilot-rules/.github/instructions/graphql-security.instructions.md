@@ -7,7 +7,7 @@ applyTo: "**/*.cjs,**/*.go,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx"
 
 # GraphQL Security
 
-Defend GraphQL APIs: depth/complexity limits, introspection in production, batching/aliasing abuse, field-level authorization, persisted queries
+Defend GraphQL: depth and complexity limits, introspection in production, batching and aliasing abuse, field-level authorization, persisted queries. Use when generating schemas, resolvers, or server config, wiring auth to a GraphQL endpoint, or reviewing a public /graphql endpoint.
 
 ## ALWAYS
 

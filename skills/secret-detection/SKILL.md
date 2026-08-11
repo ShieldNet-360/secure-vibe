@@ -2,7 +2,7 @@
 id: secret-detection
 version: "1.9.0"
 title: "Secret Detection"
-description: "Detect and prevent hardcoded secrets, API keys, tokens, and credentials in code"
+description: "Detect and prevent hardcoded secrets, API keys, tokens, and credentials in code. Use before every commit, when reviewing code that handles credentials, and when writing configuration files or .env templates."
 category: prevention
 severity: critical
 applies_to:

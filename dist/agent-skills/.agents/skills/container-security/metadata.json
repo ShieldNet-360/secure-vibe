@@ -2,7 +2,7 @@
   "id": "container-security",
   "version": "1.5.1",
   "title": "Container Security",
-  "description": "Hardening rules for Dockerfile, OCI images, Kubernetes manifests, and Helm charts",
+  "description": "Hardening for Dockerfiles, OCI images, Kubernetes manifests, and Helm charts. Use when generating a Dockerfile or image build, writing Kubernetes, Helm, or Kustomize manifests, or reviewing container changes in a pull request.",
   "category": "hardening",
   "severity": "high",
   "applies_to": [

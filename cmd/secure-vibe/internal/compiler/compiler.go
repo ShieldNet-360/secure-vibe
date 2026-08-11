@@ -33,10 +33,15 @@ type Context struct {
 	// .cursorrules, copilot-instructions.md, AGENTS.md, devin.md,
 	// .windsurfrules, .clinerules) back into the pre-v2 behaviour
 	// of inlining every skill body. The default — when this field
-	// is false — emits a minimal <4 KiB pointer file per tool that
-	// refers consumers to the MCP server and the on-disk skills/
-	// directory. The CLI exposes this as `regenerate --full-inline`
-	// (alias `--legacy`).
+	// is false — emits a minimal <16 KiB pointer file per tool: a
+	// per-skill ID and description that lets an agent pick the right
+	// skill, plus a pointer to the on-disk skills/ directory where
+	// the bodies live. The CLI exposes this as
+	// `regenerate --full-inline` (alias `--legacy`).
+	//
+	// Note the pointer file is a fallback surface now: `init`
+	// installs native skills that the host discovers on its own, and
+	// only reaches for the pointer under --full-inline.
 	//
 	// The universal SECURITY-SKILLS.md output is unaffected by this
 	// flag; it remains the canonical full-inline reference for

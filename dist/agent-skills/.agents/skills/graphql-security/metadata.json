@@ -2,7 +2,7 @@
   "id": "graphql-security",
   "version": "1.0.0",
   "title": "GraphQL Security",
-  "description": "Defend GraphQL APIs: depth/complexity limits, introspection in production, batching/aliasing abuse, field-level authorization, persisted queries",
+  "description": "Defend GraphQL: depth and complexity limits, introspection in production, batching and aliasing abuse, field-level authorization, persisted queries. Use when generating schemas, resolvers, or server config, wiring auth to a GraphQL endpoint, or reviewing a public /graphql endpoint.",
   "category": "prevention",
   "severity": "high",
   "applies_to": [

@@ -2,7 +2,7 @@
 id: deserialization-security
 version: "1.0.0"
 title: "Deserialization Security"
-description: "Block unsafe deserialization across Java, Python, .NET, PHP, Ruby, Node.js — gadget chains, type allowlisting, safer alternatives"
+description: "Block unsafe deserialization in Java, Python, .NET, PHP, Ruby, and Node.js: gadget chains, type allowlisting, safer formats. Use when deserializing anything from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, or BinaryFormatter usage."
 category: prevention
 severity: critical
 applies_to:

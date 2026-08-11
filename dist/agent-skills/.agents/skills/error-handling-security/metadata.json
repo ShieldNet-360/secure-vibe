@@ -2,7 +2,7 @@
   "id": "error-handling-security",
   "version": "1.0.0",
   "title": "Error-Handling Security",
-  "description": "No stack traces / SQL / paths / framework versions in client responses; generic errors out, structured errors in logs",
+  "description": "Keep stack traces, SQL, paths, and framework versions out of client responses: generic errors out, structured errors in logs. Use when generating HTTP, GraphQL, or RPC error handlers, exception, panic, or rescue blocks, or framework default error pages.",
   "category": "prevention",
   "severity": "medium",
   "applies_to": [

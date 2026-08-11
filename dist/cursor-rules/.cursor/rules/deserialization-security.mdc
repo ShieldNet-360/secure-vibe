@@ -1,5 +1,5 @@
 ---
-description: "Block unsafe deserialization across Java, Python, .NET, PHP, Ruby, Node.js — gadget chains, type allowlisting, safer alternatives — Applies to: when generating code that deserializes data from any untrusted source; when wiring cookies, sessions, message queues, or RPC payloads; when reviewing pickle / unserialize / Marshal / ObjectInputStream / BinaryFormatter usage"
+description: "Block unsafe deserialization in Java, Python, .NET, PHP, Ruby, and Node.js: gadget chains, type allowlisting, safer formats. Use when deserializing anything from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, or BinaryFormatter usage."
 globs: **/*.cjs,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx
 alwaysApply: false
 ---
@@ -9,7 +9,7 @@ alwaysApply: false
 
 # Deserialization Security
 
-Block unsafe deserialization across Java, Python, .NET, PHP, Ruby, Node.js — gadget chains, type allowlisting, safer alternatives
+Block unsafe deserialization in Java, Python, .NET, PHP, Ruby, and Node.js: gadget chains, type allowlisting, safer formats. Use when deserializing anything from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, or BinaryFormatter usage.
 
 ## ALWAYS
 

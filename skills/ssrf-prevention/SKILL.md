@@ -2,7 +2,7 @@
 id: ssrf-prevention
 version: "1.1.0"
 title: "SSRF Prevention"
-description: "Defend against Server-Side Request Forgery: cloud metadata blocking, internal IP filtering, DNS rebinding defense, allowlist-based URL fetching"
+description: "Defend against Server-Side Request Forgery: cloud metadata blocking, internal IP filtering, DNS rebinding defense, allowlisted URL fetching. Use when fetching a client-supplied URL, wiring webhooks, image proxies, PDF renderers, or oEmbed fetchers, or reviewing any HTTP-client wrapper."
 category: prevention
 severity: critical
 applies_to:

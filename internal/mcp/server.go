@@ -249,7 +249,7 @@ func (s *Server) dispatch(req *request) *response {
 		// won't recognise it and we shouldn't claim to speak their
 		// version while emitting it.
 		if negotiated >= protocolVersionWithInstructions {
-			result["instructions"] = "Use the SecureVibe skills before generating or reviewing security-sensitive code. For dependencies call check_dependency / check_typosquat / lookup_vulnerability; for secrets call scan_secrets or check_secret_pattern; for detection logic call get_sigma_rule; to map findings to compliance call map_compliance_control; to fetch a curated skill call get_skill / search_skills. Use version_status to confirm the data version and signature state before relying on results."
+			result["instructions"] = "Use the SecureVibe skills before generating or reviewing security-sensitive code. The skills are files, not tools: read skills/<skill-id>/SKILL.md directly — the generated pointer file (CLAUDE.md, .cursorrules, AGENTS.md, ...) lists every skill with its description so you can pick the right one yourself. Call this server for the things a file cannot do: check_dependency / check_typosquat / lookup_vulnerability for dependencies; scan_secrets or check_secret_pattern for secrets; scan_dockerfile / scan_github_actions / gate for CI and image triage; http_probe / oob_listener to confirm or refute a finding against a live target you are authorised to test; get_sigma_rule for detection logic; map_compliance_control to map findings to controls. Use version_status to confirm the data version and signature state before relying on results."
 		}
 		return successResponse(req.ID, result)
 	case "tools/list":
@@ -305,13 +305,6 @@ func (s *Server) invokeTool(name string, args map[string]interface{}) (interface
 		)
 	case "check_secret_pattern":
 		return s.lib.CheckSecretPattern(stringArg(args, "text"))
-	case "get_skill":
-		return s.lib.GetSkill(
-			stringArg(args, "skill_id"),
-			stringArg(args, "budget"),
-		)
-	case "search_skills":
-		return s.lib.SearchSkills(stringArg(args, "query"))
 	case "scan_secrets":
 		res, err := s.lib.ScanSecrets(
 			stringArg(args, "text"),

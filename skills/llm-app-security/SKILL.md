@@ -2,7 +2,7 @@
 id: llm-app-security
 version: "1.0.0"
 title: "LLM Application Security"
-description: "Securing an app feature that calls an LLM with prompts: prompt injection (direct & indirect), prompt-construction boundaries, RAG context segregation, output handling, system-prompt & secret leakage, tool allowlists, cost limits"
+description: "Securing a feature that calls an LLM: direct and indirect prompt injection, prompt-construction boundaries, RAG context segregation, output handling, system-prompt and secret leakage, tool allowlists, cost limits. Use when sending prompts to an LLM API, building a RAG pipeline, rendering or executing model output, or exposing an LLM-backed endpoint."
 category: prevention
 severity: critical
 applies_to:

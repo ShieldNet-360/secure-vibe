@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Logging Security
 
-Prevent secret/PII leaks in logs, log-injection attacks, missing audit trails, weak retention
+Prevent secret and PII leaks in logs, log injection, missing audit trails, and weak retention. Use when generating logger calls or structured-logging schemas, wiring log shippers, sinks, retention, and access controls, or specifying audit-logging requirements.
 
 ## ALWAYS
 

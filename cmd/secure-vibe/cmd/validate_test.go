@@ -246,13 +246,17 @@ func TestValidateUnwrapsAccumulatedValidateErrors(t *testing.T) {
 		t.Fatal(err)
 	}
 	body := string(raw)
-	for find, replace := range map[string]string{
-		`title: "API Security"`: `title: ""`,
-		`description: "Apply OWASP API Top 10 patterns to authentication, authorization, and input validation"`: `description: ""`,
+	// Blank these by pattern, not by their current literal value. The
+	// description in particular is edited whenever a skill's routing
+	// text is improved, and a hard-coded copy here turns that into an
+	// unrelated test failure.
+	for _, blank := range []*regexp.Regexp{
+		regexp.MustCompile(`title: "[^"]*"`),
+		regexp.MustCompile(`description: "[^"]*"`),
 	} {
-		next := strings.Replace(body, find, replace, 1)
+		next := blank.ReplaceAllString(body, strings.SplitN(blank.String(), `:`, 2)[0]+`: ""`)
 		if next == body {
-			t.Fatalf("setup: failed to swap %q in api-security SKILL.md", find)
+			t.Fatalf("setup: failed to blank %q in api-security SKILL.md", blank)
 		}
 		body = next
 	}

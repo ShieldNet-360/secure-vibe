@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Secret Detection
 
-Detect and prevent hardcoded secrets, API keys, tokens, and credentials in code
+Detect and prevent hardcoded secrets, API keys, tokens, and credentials in code. Use before every commit, when reviewing code that handles credentials, and when writing configuration files or .env templates.
 
 ## ALWAYS
 

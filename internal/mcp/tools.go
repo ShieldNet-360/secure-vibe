@@ -33,29 +33,16 @@ func toolDefinitions() []map[string]interface{} {
 				"required": []string{"text"},
 			},
 		},
-		{
-			"name":        "get_skill",
-			"description": "Return the requested tier of a Skills Library skill (minimal, compact, or full).",
-			"inputSchema": map[string]interface{}{
-				"type": "object",
-				"properties": map[string]interface{}{
-					"skill_id": map[string]string{"type": "string", "description": "Skill ID, e.g. 'secret-detection'."},
-					"budget":   map[string]string{"type": "string", "description": "One of minimal, compact, full. Default: compact."},
-				},
-				"required": []string{"skill_id"},
-			},
-		},
-		{
-			"name":        "search_skills",
-			"description": "Search the Skills Library by substring match against title, description, ID, and category. Returns matching skill metadata.",
-			"inputSchema": map[string]interface{}{
-				"type": "object",
-				"properties": map[string]interface{}{
-					"query": map[string]string{"type": "string", "description": "Substring query."},
-				},
-				"required": []string{"query"},
-			},
-		},
+		// get_skill and search_skills used to live here. They served
+		// skill text over RPC, which put a substring matcher in front
+		// of the agent's own judgement: search_skills matched the whole
+		// query as one substring, so any multi-word phrasing ("upload
+		// avatar") returned nothing at all and the skill was never
+		// seen. Skills are files — the pointer file lists every skill
+		// with its description, and the agent reads
+		// skills/<id>/SKILL.md itself. Neither tool verified the
+		// Ed25519 signature either (that happens in the updater, at
+		// install time), so routing through them bought nothing.
 		{
 			"name":        "scan_secrets",
 			"description": "Scan text or a local file for secrets using the Skills Library secret-detection rules. Pass `text` for inline content or `file_path` for an absolute path on the host running the MCP server. When --allowed-roots is configured at startup, `file_path` must resolve to a location under one of those roots; sensitive system directories (~/.ssh, ~/.aws, ~/.gnupg, /etc/shadow, ...) are always denied. Pass `format`=\"sarif\" to receive a SARIF 2.1.0 log instead of the rich JSON shape. Returns structured matches with severity, location, score, entropy, and whether the match is a known false positive.",
@@ -271,11 +258,11 @@ func toolDefinitions() []map[string]interface{} {
 		},
 		{
 			"name":        "propose_skill_update",
-			"description": "Record a proposal that a SecureVibe skill is MISSING a fact, states something WRONG, or has gone OUTDATED — when you discovered better security knowledge than the skill carries (a new bypass, a corrected control, a fresh CVE/spec). Fire it at EITHER point: the moment you read a skill (via get_skill) and spot an error, OR later when a finding that skill led you to make fails verification and you trace the cause back to the skill. This is the knowledge LEARN loop. It is INERT and safe: it only appends to a local, unsigned review log (.secure-vibe/skill-proposals.jsonl). It NEVER edits the signed skill, signs anything, or opens a PR — a human reviews it (`secure-vibe contribute skill`) and, if it holds up, edits the skill and re-signs. `evidence` is required, so record verifiable knowledge (a source/repro/spec), not a guess — do not propose a change to a rule you merely disagree with but could not refute. Re-recording the same claim is idempotent.",
+			"description": "Record a proposal that a SecureVibe skill is MISSING a fact, states something WRONG, or has gone OUTDATED — when you discovered better security knowledge than the skill carries (a new bypass, a corrected control, a fresh CVE/spec). Fire it at EITHER point: the moment you read a skill (skills/<skill-id>/SKILL.md) and spot an error, OR later when a finding that skill led you to make fails verification and you trace the cause back to the skill. This is the knowledge LEARN loop. It is INERT and safe: it only appends to a local, unsigned review log (.secure-vibe/skill-proposals.jsonl). It NEVER edits the signed skill, signs anything, or opens a PR — a human reviews it (`secure-vibe contribute skill`) and, if it holds up, edits the skill and re-signs. `evidence` is required, so record verifiable knowledge (a source/repro/spec), not a guess — do not propose a change to a rule you merely disagree with but could not refute. Re-recording the same claim is idempotent.",
 			"inputSchema": map[string]interface{}{
 				"type": "object",
 				"properties": map[string]interface{}{
-					"skill_id":       map[string]string{"type": "string", "description": "The skill this is about (e.g. \"xss-prevention\"). Find it with search_skills / get_skill."},
+					"skill_id":       map[string]string{"type": "string", "description": "The skill this is about (e.g. \"xss-prevention\"). It is the directory name under skills/ — the generated pointer file lists every ID."},
 					"kind":           map[string]interface{}{"type": "string", "description": "missing = the skill lacks this; wrong = the skill states it incorrectly; outdated = it was right but is now stale.", "enum": []string{"missing", "wrong", "outdated"}},
 					"claim":          map[string]string{"type": "string", "description": "The new or corrected knowledge, stated plainly."},
 					"evidence":       map[string]string{"type": "string", "description": "Why the claim holds — a source, repro, CVE, or spec link. Required."},

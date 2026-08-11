@@ -2,7 +2,7 @@
 id: protocol-security
 version: "1.1.0"
 title: "Protocol Security"
-description: "TLS 1.2+, mTLS, certificate validation, HSTS, gRPC channel credentials, WebSocket origin checks"
+description: "TLS 1.2+, mTLS, certificate validation, HSTS, gRPC channel credentials, and WebSocket origin checks. Use when generating HTTP, gRPC, WebSocket, SMTP, or database clients and servers, configuring TLS in code or platform config, or wiring service-to-service auth."
 category: hardening
 severity: critical
 applies_to:

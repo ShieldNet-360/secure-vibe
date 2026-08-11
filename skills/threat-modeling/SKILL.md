@@ -2,7 +2,7 @@
 id: threat-modeling
 version: "1.0.0"
 title: "Threat Modeling"
-description: "Review a design or architecture for security flaws — trust boundaries, authorization, data flow, and attack surface — before code is written"
+description: "Review a design for security flaws (trust boundaries, authorization, data flow, attack surface) before code is written. Use when scaffolding a new feature, service, or endpoint, writing or reviewing a design doc, RFC, or ADR, or introducing a new trust boundary or integration."
 category: prevention
 severity: high
 applies_to:

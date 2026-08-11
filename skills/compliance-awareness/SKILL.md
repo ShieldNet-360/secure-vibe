@@ -2,7 +2,7 @@
 id: compliance-awareness
 version: "1.0.0"
 title: "Compliance Awareness"
-description: "Map generated code against OWASP, CWE, and SANS Top 25 controls for traceability"
+description: "Map generated code to OWASP, CWE, and SANS Top 25 controls for audit traceability. Use when writing code in a regulated environment, producing audit-relevant comments or documentation, or refactoring code that crosses a PII, PHI, or PCI boundary."
 category: compliance
 severity: medium
 applies_to:

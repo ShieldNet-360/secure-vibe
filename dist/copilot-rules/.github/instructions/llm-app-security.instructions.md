@@ -7,7 +7,7 @@ applyTo: "**"
 
 # LLM Application Security
 
-Securing an app feature that calls an LLM with prompts: prompt injection (direct & indirect), prompt-construction boundaries, RAG context segregation, output handling, system-prompt & secret leakage, tool allowlists, cost limits
+Securing a feature that calls an LLM: direct and indirect prompt injection, prompt-construction boundaries, RAG context segregation, output handling, system-prompt and secret leakage, tool allowlists, cost limits. Use when sending prompts to an LLM API, building a RAG pipeline, rendering or executing model output, or exposing an LLM-backed endpoint.
 
 ## ALWAYS
 

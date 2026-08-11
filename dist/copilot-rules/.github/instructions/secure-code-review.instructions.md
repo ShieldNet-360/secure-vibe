@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Secure Code Review
 
-Apply OWASP Top 10 and CWE Top 25 patterns during code generation and review
+OWASP Top 10 and CWE Top 25 patterns applied while code is written, not only when it is reviewed. Use when generating new code, reviewing pull requests, refactoring auth, input handling, or file I/O, or adding new HTTP handlers or endpoints.
 
 ## ALWAYS
 

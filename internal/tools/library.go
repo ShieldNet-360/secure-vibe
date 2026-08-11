@@ -14,7 +14,6 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -1276,110 +1275,6 @@ func (l *Library) loadSecretRules() (*secretRules, error) {
 	return l.secrets, nil
 }
 
-// GetSkillResult is what the get_skill tool returns.
-type GetSkillResult struct {
-	SkillID     string `json:"skill_id"`
-	Title       string `json:"title"`
-	Category    string `json:"category"`
-	Severity    string `json:"severity"`
-	Tier        string `json:"tier"`
-	Content     string `json:"content"`
-	Description string `json:"description,omitempty"`
-	// FeedbackHint is a standing nudge returned with every skill so the
-	// knowledge LEARN loop fires without a special prompt: a skill is signed
-	// and curated, but not infallible.
-	FeedbackHint string `json:"feedback_hint"`
-}
-
-// SkillFeedbackHint accompanies every get_skill result. It closes the knowledge
-// LEARN loop at the exact moment the agent reads a skill: if a rule is wrong,
-// missing, or stale for the code at hand — whether the agent notices now
-// (reading it) or only later (a finding it produced fails verification) — it
-// should record a correction with propose_skill_update. Requiring evidence and
-// routing through human review (see the proposal package) keeps a
-// prompt-injectable model from mutating signed knowledge on a whim.
-const SkillFeedbackHint = "This skill is curated but not infallible. If a rule here is wrong, missing, or outdated for the code you're working on — whether you notice now or only after a finding it produced fails verification — record a correction with propose_skill_update (include evidence). Do not silently act on, or discard, knowledge you could not verify."
-
-// GetSkill loads a skill manifest and returns the requested tier
-// content. budget defaults to "compact" when empty.
-func (l *Library) GetSkill(skillID, budget string) (*GetSkillResult, error) {
-	if skillID == "" {
-		return nil, fmt.Errorf("skill_id is required")
-	}
-	if budget == "" {
-		budget = string(skill.TierCompact)
-	}
-	if !skill.IsValidTier(budget) {
-		return nil, fmt.Errorf("invalid budget %q (valid: minimal, compact, full)", budget)
-	}
-	skills, err := l.loadSkills()
-	if err != nil {
-		return nil, err
-	}
-	for _, s := range skills {
-		if s.Frontmatter.ID != skillID {
-			continue
-		}
-		return &GetSkillResult{
-			SkillID:      skillID,
-			Title:        s.Frontmatter.Title,
-			Category:     s.Frontmatter.Category,
-			Severity:     s.Frontmatter.Severity,
-			Tier:         budget,
-			Content:      s.Extract(skill.Tier(budget)),
-			Description:  s.Frontmatter.Description,
-			FeedbackHint: SkillFeedbackHint,
-		}, nil
-	}
-	return nil, fmt.Errorf("skill %q not found", skillID)
-}
-
-// SkillMeta is one row in a search_skills response.
-type SkillMeta struct {
-	ID          string `json:"id"`
-	Title       string `json:"title"`
-	Description string `json:"description"`
-	Category    string `json:"category"`
-	Severity    string `json:"severity"`
-}
-
-// SearchSkillsResult is the search_skills response.
-type SearchSkillsResult struct {
-	Query  string      `json:"query"`
-	Skills []SkillMeta `json:"skills"`
-}
-
-// SearchSkills returns every skill whose ID, title, description, or
-// category contains the query (case-insensitive). An empty query
-// returns every skill so the tool also works as a list endpoint.
-func (l *Library) SearchSkills(query string) (*SearchSkillsResult, error) {
-	skills, err := l.loadSkills()
-	if err != nil {
-		return nil, err
-	}
-	q := strings.ToLower(strings.TrimSpace(query))
-	out := &SearchSkillsResult{Query: query, Skills: []SkillMeta{}}
-	for _, s := range skills {
-		hay := strings.ToLower(strings.Join([]string{
-			s.Frontmatter.ID,
-			s.Frontmatter.Title,
-			s.Frontmatter.Description,
-			s.Frontmatter.Category,
-		}, "\n"))
-		if q != "" && !strings.Contains(hay, q) {
-			continue
-		}
-		out.Skills = append(out.Skills, SkillMeta{
-			ID:          s.Frontmatter.ID,
-			Title:       s.Frontmatter.Title,
-			Description: s.Frontmatter.Description,
-			Category:    s.Frontmatter.Category,
-			Severity:    s.Frontmatter.Severity,
-		})
-	}
-	sort.Slice(out.Skills, func(i, j int) bool { return out.Skills[i].ID < out.Skills[j].ID })
-	return out, nil
-}
 
 // versionInAnyRangeEco reports whether the concrete `version` is
 // affected by at least one of the declared ranges, preferring the

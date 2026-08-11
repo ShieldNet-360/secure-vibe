@@ -1,5 +1,5 @@
 ---
-description: "Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection — Applies to: when generating an HTTP file-upload endpoint; when wiring presigned-URL upload to S3 / GCS / Azure Blob; when adding image/PDF/document processing of user uploads; when reviewing user-generated-content storage and serving"
+description: "Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection. Use when generating a file-upload endpoint, wiring presigned uploads to S3, GCS, or Azure Blob, processing user-supplied images or documents, or serving user-generated content."
 alwaysApply: false
 ---
 
@@ -8,7 +8,7 @@ alwaysApply: false
 
 # File Upload Security
 
-Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection
+Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection. Use when generating a file-upload endpoint, wiring presigned uploads to S3, GCS, or Azure Blob, processing user-supplied images or documents, or serving user-generated content.
 
 ## ALWAYS
 

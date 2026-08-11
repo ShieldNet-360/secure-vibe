@@ -8,7 +8,7 @@ globs: **/*.go,**/*.hcl,**/*.json,**/*.py,**/*.tf,**/*.tfvars,**/*.ts,**/*.tsx,*
 
 # Identity & Access Management Best Practices
 
-Least-privilege IAM design, key rotation, MFA enforcement, role assumption, and cross-account access patterns for AWS / GCP / Azure / Kubernetes
+Least-privilege IAM: policy design, key rotation, MFA enforcement, role assumption, and cross-account access on AWS, GCP, Azure, and Kubernetes. Use when generating IAM policies, roles, or trust documents, wiring CI/CD service accounts or workload identities, or designing cross-account access.
 
 ## ALWAYS
 

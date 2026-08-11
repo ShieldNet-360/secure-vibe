@@ -9,10 +9,10 @@ import (
 )
 
 // PointerSpec parameterises the per-tool minimal pointer output.
-// The body of the pointer file is identical across tools — it only
-// names the MCP server, the skills/ directory, and the on-disk rule
-// trees. The header line, opening contract, and "edit the source"
-// footer change per tool.
+// The body of the pointer file is identical across tools — it names
+// the skills/ directory, the on-disk rule trees, and the MCP server.
+// The header line, opening contract, and "edit the source" footer
+// change per tool.
 type PointerSpec struct {
 	// OutputFile is the literal filename written under dist/
 	// (e.g. "CLAUDE.md", ".cursorrules", "devin.md"). It appears
@@ -32,9 +32,16 @@ type PointerSpec struct {
 }
 
 // RenderPointer emits the standardised minimal pointer body for the
-// given tool. The output is intentionally short (<4 KiB) and lists
-// only skill IDs grouped by category — the full skill bodies live
-// behind the MCP server and on disk under skills/<id>/SKILL.md.
+// given tool. It is a table of contents, not the content: it lists
+// each skill's ID and description grouped by category, while the
+// bodies stay on disk under skills/<id>/SKILL.md.
+//
+// The output is kept small (<8 KiB) because the host loads this file
+// into context at the start of every session — including sessions
+// that have nothing to do with security — so bytes here are charged
+// to all work, not just the work the skills serve. Descriptions earn
+// their place because without them an agent cannot tell which skill
+// covers a given task; anything beyond them does not.
 //
 // Callers that need the legacy monolithic output (every skill body
 // inlined) should keep their existing path behind a Context flag —
@@ -62,47 +69,61 @@ func RenderPointer(spec PointerSpec, skills []*skill.Skill) string {
 		audience = "this project"
 	}
 	fmt.Fprintf(&b, "Use the local security skills when generating or reviewing\n")
-	fmt.Fprintf(&b, "security-sensitive code in %s. Call the local skills MCP server\n", audience)
-	b.WriteString("before finalizing. They do not replace SAST, SCA, secrets scanning,\n")
-	b.WriteString("or CI policy checks (see Non-goals).\n\n")
+	fmt.Fprintf(&b, "security-sensitive code in %s. They do not replace SAST, SCA,\n", audience)
+	b.WriteString("secrets scanning, or CI policy checks (see Non-goals).\n\n")
 
-	// MCP-first instructions. Keep this in lockstep with the
-	// tool surface listed in internal/mcp/tools.go and the
-	// README MCP server section.
+	// Skills are files, not a service: the index below names every
+	// skill and what it is for, and the bodies sit on disk. Reading
+	// one is a file read, so nothing has to be running and nothing
+	// stands between the agent's judgement and the skill it picks.
+	//
+	// The MCP server is listed second and deliberately scoped to the
+	// things a file cannot do — run a scanner, query the local
+	// vulnerability data, probe a live target. Keep that list in
+	// lockstep with internal/mcp/tools.go and the README.
 	b.WriteString("## How to consult a skill\n\n")
-	b.WriteString("1. Prefer the MCP server when available. Connect to `secure-vibe mcp`\n")
-	b.WriteString("   (stdio JSON-RPC, protocol version `2025-11-25`) and call:\n")
-	b.WriteString("   - `search_skills(query)` to find a relevant skill ID.\n")
-	b.WriteString("   - `get_skill(skill_id, budget)` to fetch the body at\n")
-	b.WriteString("     `minimal`, `compact`, or `full` token budget.\n")
-	b.WriteString("   - `check_dependency(package, version?, ecosystem, format?)`,\n")
-	b.WriteString("     `check_typosquat(package, ecosystem?)`, or\n")
-	b.WriteString("     `scan_dependencies(file_path, format?)` before adding deps.\n")
-	b.WriteString("   - `scan_secrets(text | file_path)` / `check_secret_pattern(text)`\n")
-	b.WriteString("     before committing potential credentials.\n")
-	b.WriteString("   - `scan_github_actions(file_path)` / `scan_dockerfile(file_path)`\n")
-	b.WriteString("     / `gate(file_path, severity_floor?)` /\n")
-	b.WriteString("     `explain_finding(query)` for CI / image / finding triage.\n")
-	b.WriteString("   - `map_compliance_control`, `get_sigma_rule`, `version_status()`\n")
-	b.WriteString("     for controls / Sigma rules / data version respectively.\n")
-	b.WriteString("   - `propose_skill_update` when a skill is wrong or missing knowledge.\n")
-	b.WriteString("   - `list_external_tools` to see which extra CLIs (gitleaks,\n")
-	b.WriteString("     hadolint, …) are installed, then run one via the shell.\n")
-	b.WriteString("2. If the MCP server is not reachable, read the skill source\n")
-	b.WriteString("   directly under `skills/<skill-id>/SKILL.md` and the matching\n")
-	b.WriteString("   rule under `rules/<category>/`.\n\n")
+	b.WriteString("Pick the skill whose description below matches the task, then read\n")
+	b.WriteString("`skills/<skill-id>/SKILL.md` for the rules and `rules/<category>/`\n")
+	b.WriteString("for the matching detection rule. Consult it while writing the code,\n")
+	b.WriteString("not only when reviewing it.\n\n")
+
+	// The LEARN loop used to be triggered by the get_skill response.
+	// Nothing intercepts a file read, so the nudge lives here instead
+	// — once, in context for the whole session.
+	fmt.Fprintf(&b, "%s\n\n", skill.FeedbackHint)
+
+	b.WriteString("## When to call the MCP server\n\n")
+	b.WriteString("Skills are files — you do not need the server to read them. Run\n")
+	b.WriteString("`secure-vibe mcp` (stdio JSON-RPC, protocol `2025-11-25`) for the\n")
+	b.WriteString("things a file cannot do:\n")
+	b.WriteString("- `check_dependency(package, version?, ecosystem, format?)`,\n")
+	b.WriteString("  `check_typosquat(package, ecosystem?)`, or\n")
+	b.WriteString("  `scan_dependencies(file_path, format?)` before adding deps.\n")
+	b.WriteString("- `scan_secrets(text | file_path)` / `check_secret_pattern(text)`\n")
+	b.WriteString("  before committing potential credentials.\n")
+	b.WriteString("- `scan_github_actions(file_path)` / `scan_dockerfile(file_path)`\n")
+	b.WriteString("  / `gate(file_path, severity_floor?)` /\n")
+	b.WriteString("  `explain_finding(query)` for CI / image / finding triage.\n")
+	b.WriteString("- `http_probe` / `oob_listener` to confirm or refute a finding\n")
+	b.WriteString("  against a live target you are authorised to test.\n")
+	b.WriteString("- `map_compliance_control`, `get_sigma_rule`, `version_status()`\n")
+	b.WriteString("  for controls / Sigma rules / data version respectively.\n")
+	b.WriteString("- `propose_skill_update` when a skill is wrong or missing knowledge.\n")
+	b.WriteString("- `list_external_tools` to see which extra CLIs (gitleaks,\n")
+	b.WriteString("  hadolint, …) are installed here, then run one via the shell.\n\n")
 
 	b.WriteString("## Supporting data\n\n")
-	b.WriteString("Not inlined — query via MCP or read the source on disk:\n\n")
+	b.WriteString("Not inlined — read the source on disk, or query via MCP:\n\n")
 	b.WriteString("- `vulnerabilities/` \u2014 `lookup_vulnerability`, `check_dependency`,\n")
 	b.WriteString("  `check_typosquat`\n")
 	b.WriteString("- `dictionaries/security_terms.yaml`, `attack_techniques.yaml`\n")
 	b.WriteString("- `compliance/` \u2014 `map_compliance_control`\n")
 	b.WriteString("- `rules/` \u2014 `get_sigma_rule`\n\n")
 
-	// Skill index grouped by category. Bodies are NOT inlined;
-	// the consumer agent is expected to fetch them via MCP or
-	// read skills/<id>/SKILL.md directly.
+	// Skill index grouped by category. Bodies are NOT inlined; the
+	// consumer agent reads skills/<id>/SKILL.md directly. This index
+	// is the routing surface — it is the only thing the agent sees
+	// before choosing, so each row has to earn its place.
 	b.WriteString("## Available skills\n\n")
 	byCat := map[string][]*skill.Skill{}
 	for _, s := range skills {
@@ -124,7 +145,23 @@ func RenderPointer(spec PointerSpec, skills []*skill.Skill) string {
 		}
 		fmt.Fprintf(&b, "### %s\n\n", display)
 		for _, s := range group {
-			fmt.Fprintf(&b, "- `%s` — %s\n", s.Frontmatter.ID, s.Frontmatter.Title)
+			// The description — not the title — is the routing
+			// surface: it is the only text an agent reads before
+			// deciding whether this skill applies to the task in
+			// front of it. The title is dropped because the ID
+			// already carries it ("api-security" vs "API Security")
+			// and every byte in this file is charged to every
+			// session, security-related or not.
+			//
+			// This is also why a description must state *when* to
+			// reach for the skill, not just what it covers: an agent
+			// choosing between `api-security` and `auth-security`
+			// for a brute-forced login has nothing else to go on.
+			routing := strings.TrimSpace(s.Frontmatter.Description)
+			if routing == "" {
+				routing = s.Frontmatter.Title
+			}
+			fmt.Fprintf(&b, "- `%s` — %s\n", s.Frontmatter.ID, routing)
 		}
 		b.WriteString("\n")
 	}

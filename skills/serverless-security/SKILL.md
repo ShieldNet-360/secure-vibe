@@ -2,7 +2,7 @@
 id: serverless-security
 version: "1.0.0"
 title: "Serverless Security"
-description: "Lambda / Cloud Functions / Azure Functions hardening: IAM, timeouts, secrets, event injection"
+description: "Lambda, Cloud Functions, and Azure Functions hardening: IAM scope, timeouts, secrets, event injection. Use when generating function code, serverless.yml, SAM templates, or the functions framework, or wiring API Gateway, EventBridge, SQS, or S3 triggers."
 category: hardening
 severity: high
 applies_to:

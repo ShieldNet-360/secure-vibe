@@ -2,7 +2,7 @@
 id: frontend-security
 version: "1.2.0"
 title: "Frontend Security"
-description: "Browser-side hardening: XSS, CSP, CORS, SRI, DOM clobbering, iframe sandboxing, Trusted Types"
+description: "Browser-side hardening: XSS, CSP, SRI, DOM clobbering, iframe sandboxing, Trusted Types. Use when generating HTML, JSX, Vue, or Svelte templates, setting response headers in a web app, or adding third-party script tags or CDN resources."
 category: prevention
 severity: high
 applies_to:

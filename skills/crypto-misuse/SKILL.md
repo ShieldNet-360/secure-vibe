@@ -2,7 +2,7 @@
 id: crypto-misuse
 version: "1.0.0"
 title: "Cryptographic Misuse"
-description: "Block weak ciphers, predictable RNG, undersized keys, slow-hash misuse, and non-constant-time comparisons"
+description: "Block weak ciphers, predictable RNG, undersized keys, slow-hash misuse, and non-constant-time comparison. Use when generating code that hashes, encrypts, or signs, code that compares secrets, MACs, or tokens, or config for TLS settings, key sizes, or randomness."
 category: prevention
 severity: critical
 applies_to:

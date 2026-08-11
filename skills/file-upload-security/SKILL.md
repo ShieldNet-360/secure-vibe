@@ -2,7 +2,7 @@
 id: file-upload-security
 version: "1.0.0"
 title: "File Upload Security"
-description: "Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection"
+description: "Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection. Use when generating a file-upload endpoint, wiring presigned uploads to S3, GCS, or Azure Blob, processing user-supplied images or documents, or serving user-generated content."
 category: prevention
 severity: high
 applies_to:

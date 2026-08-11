@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Dependency Audit
 
-Audit project dependencies for known vulnerabilities, malicious packages, and supply chain risks
+Audit dependencies for known vulnerabilities, malicious packages, and supply-chain risk. Use when adding or upgrading a dependency, reviewing package.json, requirements.txt, go.mod, or Cargo.toml, or before merging a PR that touches dependency files.
 
 ## ALWAYS
 

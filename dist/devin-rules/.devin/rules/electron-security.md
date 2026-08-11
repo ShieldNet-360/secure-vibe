@@ -8,7 +8,7 @@ globs: **/*.cjs,**/*.js,**/*.jsx,**/*.mjs,**/*.ts,**/*.tsx
 
 # Electron Desktop Security
 
-Harden Electron apps: renderer trust boundary (nodeIntegration, contextIsolation, sandbox), contextBridge/IPC allowlists, shell.openExternal, navigation guards, deep-link auth, safeStorage
+Harden Electron: renderer trust boundary (nodeIntegration, contextIsolation, sandbox), contextBridge and IPC allowlists, shell.openExternal, navigation guards, deep-link auth, safeStorage. Use when generating main-process code, a preload script, or custom-protocol handlers, or when storing tokens in an Electron app.
 
 ## ALWAYS
 

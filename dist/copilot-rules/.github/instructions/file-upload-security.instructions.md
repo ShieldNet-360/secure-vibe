@@ -7,7 +7,7 @@ applyTo: "**"
 
 # File Upload Security
 
-Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection
+Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection. Use when generating a file-upload endpoint, wiring presigned uploads to S3, GCS, or Azure Blob, processing user-supplied images or documents, or serving user-generated content.
 
 ## ALWAYS
 

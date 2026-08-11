@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Authentication & Authorization Security
 
-JWT, OAuth 2.0 / OIDC, session management, CSRF, password hashing, and MFA enforcement
+JWT, OAuth 2.0 / OIDC, session management, CSRF, password hashing, and MFA. Use when generating login, signup, or password-reset flows, issuing or verifying JWTs, writing OAuth or OIDC client or server code, or wiring session cookies, CSRF tokens, or MFA.
 
 ## ALWAYS
 

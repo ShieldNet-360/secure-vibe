@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Security Regression Tests
 
-Lock every confirmed security fix with a deterministic regression test so CI re-verifies it on every build (no live probing)
+Lock a confirmed security fix behind a deterministic regression test so CI re-verifies it on every build, with no live probing. Use once a finding is confirmed and fixed, when changing authorization, input handling, or secrets code, or when wiring a security gate into CI/CD.
 
 ## ALWAYS
 

@@ -68,8 +68,22 @@ func TestEachFormatterProducesOutput(t *testing.T) {
 
 // TestPerToolDefaultIsPointer locks in the v3 behaviour that every
 // per-tool formatter (everything except universal) emits the minimal
-// pointer body by default — no inlined skill bodies, mentions the
-// MCP server, and stays under 4 KiB.
+// pointer body by default — no inlined skill bodies, and small enough
+// to sit in context for every session.
+//
+// The ceiling started at 4 KiB, when the index held nothing but IDs
+// and the pointer file was how skills reached an agent. Neither is
+// true now: skills install as native skills that the host discovers
+// and loads itself, so the pointer is a fallback for hosts without
+// that support, and its index carries each skill's full description
+// because that description is the whole routing surface.
+//
+// So the ceiling is 16 KiB, and it is guarding something narrower than
+// it used to: it exists to catch skill *bodies* leaking into the
+// index. Rules, examples, and false-positive lists belong in
+// skills/<id>/SKILL.md. If this test starts failing, the fix is
+// almost certainly to move content back into a skill body — not to
+// raise the number again.
 func TestPerToolDefaultIsPointer(t *testing.T) {
 	skills := loadAllSkills(t)
 	perTool := []string{"claude", "cursor", "copilot", "agents", "windsurf", "devin", "cline"}
@@ -79,12 +93,28 @@ func TestPerToolDefaultIsPointer(t *testing.T) {
 			if err != nil {
 				t.Fatalf("compile %s: %v", name, err)
 			}
-			if len(out) >= 4*1024 {
-				t.Errorf("%s default = %d bytes; pointer body should stay under 4 KiB", name, len(out))
+			if len(out) >= 16*1024 {
+				t.Errorf("%s default = %d bytes; pointer body should stay under 16 KiB", name, len(out))
 			}
-			for _, want := range []string{"search_skills", "get_skill", "SAST, SCA", "skills/<skill-id>/SKILL.md"} {
+			for _, want := range []string{
+				"SAST, SCA",
+				// The routing destination: skills are files the
+				// agent opens itself.
+				"skills/<skill-id>/SKILL.md",
+				// A real description, proving the index carries
+				// the routing surface and not just IDs.
+				"Detect and prevent hardcoded secrets",
+			} {
 				if !strings.Contains(out, want) {
 					t.Errorf("%s pointer body missing %q", name, want)
+				}
+			}
+			// Skill discovery must not route through an MCP call.
+			// These tools are gone; a pointer that still advertises
+			// them sends the agent down a dead path.
+			for _, gone := range []string{"search_skills", "get_skill"} {
+				if strings.Contains(out, gone) {
+					t.Errorf("%s pointer body still advertises removed tool %q", name, gone)
 				}
 			}
 		})
@@ -114,23 +144,24 @@ func TestPerToolFullInlineRestoresBodies(t *testing.T) {
 }
 
 // The minimal AGENTS.md is the new default. It is a pointer file
-// directed at LLMs that reaches into the MCP server and skills/
-// directory rather than inlining every skill body. The output
-// MUST stay under 4 KiB and MUST mention the MCP server.
-func TestAgentsMinimalIsUnder4KiB(t *testing.T) {
+// directed at LLMs that names each skill and what it is for, then
+// sends the agent to skills/<id>/SKILL.md for the body rather than
+// inlining every skill. The output MUST stay under 16 KiB — see
+// TestPerToolDefaultIsPointer for what that ceiling is actually
+// guarding against.
+func TestAgentsMinimalIsUnder16KiB(t *testing.T) {
 	skills := loadAllSkills(t)
 	out, _, _, err := Compile(skills, "agents", skill.TierCompact, Context{})
 	if err != nil {
 		t.Fatalf("compile agents: %v", err)
 	}
-	if len(out) >= 4*1024 {
-		t.Errorf("minimal AGENTS.md = %d bytes; must stay under 4 KiB", len(out))
+	if len(out) >= 16*1024 {
+		t.Errorf("minimal AGENTS.md = %d bytes; must stay under 16 KiB", len(out))
 	}
 	for _, want := range []string{
-		"local skills MCP server",
 		"SAST, SCA",
-		"search_skills",
-		"get_skill",
+		"skills/<skill-id>/SKILL.md",
+		"secure-vibe mcp",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("minimal AGENTS.md missing %q", want)
@@ -297,5 +328,29 @@ func TestDeterministicOutput(t *testing.T) {
 	}
 	if a != b {
 		t.Errorf("compile output is not deterministic")
+	}
+}
+
+// TestPointerCarriesFeedbackHint locks in the knowledge-LEARN nudge.
+// It used to ride on every get_skill response, which gave it a natural
+// delivery point: the moment the agent read a skill. Skills are files
+// now and nothing intercepts a file read, so the pointer file has to
+// carry it up front — otherwise an agent that finds a rule wrong just
+// works around it silently and the loop never fires.
+func TestPointerCarriesFeedbackHint(t *testing.T) {
+	skills := loadAllSkills(t)
+	for _, name := range []string{"claude", "cursor", "agents"} {
+		t.Run(name, func(t *testing.T) {
+			out, _, _, err := Compile(skills, name, Registry[name].DefaultTier(), Context{})
+			if err != nil {
+				t.Fatalf("compile %s: %v", name, err)
+			}
+			if !strings.Contains(out, skill.FeedbackHint) {
+				t.Errorf("%s pointer body is missing the LEARN-loop hint", name)
+			}
+			if !strings.Contains(out, "propose_skill_update") {
+				t.Errorf("%s pointer body should name propose_skill_update", name)
+			}
+		})
 	}
 }

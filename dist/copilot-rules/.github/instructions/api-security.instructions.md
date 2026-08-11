@@ -7,7 +7,7 @@ applyTo: "**"
 
 # API Security
 
-Apply OWASP API Top 10 patterns to authentication, authorization, and input validation
+OWASP API Top 10 for HTTP, GraphQL, and gRPC endpoints: object-level authorization (BOLA/IDOR), input validation, route rate limiting, token lifetime, mass assignment. Use when generating or reviewing HTTP handlers, GraphQL resolvers, gRPC service methods, or any API endpoint change.
 
 ## ALWAYS
 

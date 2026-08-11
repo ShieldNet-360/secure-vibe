@@ -1,5 +1,5 @@
 ---
-description: "Apply OWASP Top 10 and CWE Top 25 patterns during code generation and review — Applies to: when generating new code; when reviewing pull requests; when refactoring security-sensitive paths (auth, input handling, file I/O); when adding new HTTP handlers or endpoints"
+description: "OWASP Top 10 and CWE Top 25 patterns applied while code is written, not only when it is reviewed. Use when generating new code, reviewing pull requests, refactoring auth, input handling, or file I/O, or adding new HTTP handlers or endpoints."
 alwaysApply: false
 ---
 
@@ -8,7 +8,7 @@ alwaysApply: false
 
 # Secure Code Review
 
-Apply OWASP Top 10 and CWE Top 25 patterns during code generation and review
+OWASP Top 10 and CWE Top 25 patterns applied while code is written, not only when it is reviewed. Use when generating new code, reviewing pull requests, refactoring auth, input handling, or file I/O, or adding new HTTP handlers or endpoints.
 
 ## ALWAYS
 

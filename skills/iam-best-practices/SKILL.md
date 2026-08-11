@@ -2,7 +2,7 @@
 id: iam-best-practices
 version: "1.1.0"
 title: "Identity & Access Management Best Practices"
-description: "Least-privilege IAM design, key rotation, MFA enforcement, role assumption, and cross-account access patterns for AWS / GCP / Azure / Kubernetes"
+description: "Least-privilege IAM: policy design, key rotation, MFA enforcement, role assumption, and cross-account access on AWS, GCP, Azure, and Kubernetes. Use when generating IAM policies, roles, or trust documents, wiring CI/CD service accounts or workload identities, or designing cross-account access."
 category: prevention
 severity: critical
 applies_to:

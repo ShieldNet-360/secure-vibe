@@ -8,7 +8,7 @@ globs: **/*.dockerfile,**/*.go,**/*.py,**/*.yaml,**/*.yml,**/Dockerfile,**/Docke
 
 # Container Security
 
-Hardening rules for Dockerfile, OCI images, Kubernetes manifests, and Helm charts
+Hardening for Dockerfiles, OCI images, Kubernetes manifests, and Helm charts. Use when generating a Dockerfile or image build, writing Kubernetes, Helm, or Kustomize manifests, or reviewing container changes in a pull request.
 
 ## ALWAYS
 

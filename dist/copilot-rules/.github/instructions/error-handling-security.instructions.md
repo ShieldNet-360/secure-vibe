@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Error-Handling Security
 
-No stack traces / SQL / paths / framework versions in client responses; generic errors out, structured errors in logs
+Keep stack traces, SQL, paths, and framework versions out of client responses: generic errors out, structured errors in logs. Use when generating HTTP, GraphQL, or RPC error handlers, exception, panic, or rescue blocks, or framework default error pages.
 
 ## ALWAYS
 

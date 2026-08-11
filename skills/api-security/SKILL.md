@@ -2,7 +2,7 @@
 id: api-security
 version: "1.3.0"
 title: "API Security"
-description: "Apply OWASP API Top 10 patterns to authentication, authorization, and input validation"
+description: "OWASP API Top 10 for HTTP, GraphQL, and gRPC endpoints: object-level authorization (BOLA/IDOR), input validation, route rate limiting, token lifetime, mass assignment. Use when generating or reviewing HTTP handlers, GraphQL resolvers, gRPC service methods, or any API endpoint change."
 category: prevention
 severity: high
 applies_to:

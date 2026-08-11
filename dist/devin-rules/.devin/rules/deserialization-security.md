@@ -8,7 +8,7 @@ globs: **/*.cjs,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx
 
 # Deserialization Security
 
-Block unsafe deserialization across Java, Python, .NET, PHP, Ruby, Node.js — gadget chains, type allowlisting, safer alternatives
+Block unsafe deserialization in Java, Python, .NET, PHP, Ruby, and Node.js: gadget chains, type allowlisting, safer formats. Use when deserializing anything from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, or BinaryFormatter usage.
 
 ## ALWAYS
 

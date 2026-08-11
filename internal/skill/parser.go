@@ -35,6 +35,21 @@ type TokenBudget struct {
 	Full    int `yaml:"full"`
 }
 
+// FeedbackHint closes the knowledge LEARN loop: a skill is signed and
+// curated, but not infallible, so an agent that finds a rule wrong, missing,
+// or stale should record a correction rather than silently work around it.
+//
+// It used to ride along on every get_skill response, which gave it a natural
+// delivery point — the moment the agent read a skill. Skills are files now
+// and nothing intercepts that read, so it is emitted once into the generated
+// pointer file instead, where it stays in context for the whole session
+// rather than only for skills fetched over RPC.
+//
+// Requiring evidence and routing through human review (see the proposal
+// package) is what keeps a prompt-injectable model from mutating signed
+// knowledge on a whim.
+const FeedbackHint = "Skills are curated but not infallible. If a rule is wrong, missing, or outdated for the code you're working on — whether you notice while reading it or only after a finding it produced fails verification — record a correction with `propose_skill_update` (include evidence). Do not silently act on, or discard, knowledge you could not verify."
+
 // Frontmatter is the typed view of the YAML frontmatter block.
 type Frontmatter struct {
 	ID            string      `yaml:"id"`
@@ -54,9 +69,13 @@ type Frontmatter struct {
 	// ExternalTools lists industry-standard CLIs the skill recommends
 	// running (via the shell) for deeper coverage than the built-in
 	// scanners — e.g. gitleaks for secrets, hadolint for Dockerfiles.
-	// This is the single source of truth: the pointer-file generator
-	// lifts these into the always-loaded CLAUDE.md so the agent sees
-	// them every session without having to fetch the skill body.
+	// This is the single source of truth.
+	//
+	// It is surfaced by the list_external_tools MCP tool rather than
+	// being copied into a generated file, because the useful half of
+	// the answer is not "which CLIs does SecureVibe suggest" — that is
+	// static and sits right here — but "which of them are actually on
+	// this host's PATH", which only a runtime lookup can tell you.
 	ExternalTools []ExternalTool `yaml:"external_tools,omitempty"`
 }
 

@@ -7,7 +7,7 @@ applyTo: "**"
 
 # Protocol Security
 
-TLS 1.2+, mTLS, certificate validation, HSTS, gRPC channel credentials, WebSocket origin checks
+TLS 1.2+, mTLS, certificate validation, HSTS, gRPC channel credentials, and WebSocket origin checks. Use when generating HTTP, gRPC, WebSocket, SMTP, or database clients and servers, configuring TLS in code or platform config, or wiring service-to-service auth.
 
 ## ALWAYS
 

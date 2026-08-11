@@ -7,7 +7,7 @@ applyTo: "**/*.cjs,**/*.go,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx,**
 
 # Serverless Security
 
-Lambda / Cloud Functions / Azure Functions hardening: IAM, timeouts, secrets, event injection
+Lambda, Cloud Functions, and Azure Functions hardening: IAM scope, timeouts, secrets, event injection. Use when generating function code, serverless.yml, SAM templates, or the functions framework, or wiring API Gateway, EventBridge, SQS, or S3 triggers.
 
 ## ALWAYS
 

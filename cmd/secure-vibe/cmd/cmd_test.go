@@ -145,20 +145,57 @@ func TestVersionFormat(t *testing.T) {
 	}
 }
 
-func TestInitGeneratesToolFile(t *testing.T) {
+// init installs skills where an agent auto-discovers them, rather than
+// writing a pointer file that names skills but cannot load one. Both
+// trees are written: `.agents/skills` is the interop convention the
+// ecosystem scans, and `.claude/skills` is required because Claude Code
+// does not read the interop path.
+func TestInitInstallsNativeSkills(t *testing.T) {
 	root := repoRoot(t)
 	tmp := t.TempDir()
 	stdout, _, err := executeRoot(t, "init", "--tool", "cursor", "--library", root, "--out", tmp)
 	if err != nil {
 		t.Fatalf("init: %v\n%s", err, stdout)
 	}
-	out := filepath.Join(tmp, ".cursorrules")
-	info, err := os.Stat(out)
+	for _, dir := range []string{".agents/skills", ".claude/skills"} {
+		entries, err := os.ReadDir(filepath.Join(tmp, dir))
+		if err != nil {
+			t.Fatalf("expected %s: %v", dir, err)
+		}
+		if len(entries) == 0 {
+			t.Fatalf("%s installed no skills", dir)
+		}
+		md := filepath.Join(tmp, dir, entries[0].Name(), "SKILL.md")
+		body, err := os.ReadFile(md)
+		if err != nil {
+			t.Fatalf("expected %s: %v", md, err)
+		}
+		// The frontmatter is the routing surface the host reads.
+		if !strings.Contains(string(body), "description:") {
+			t.Errorf("%s carries no description", md)
+		}
+	}
+	// The pointer file is no longer the delivery mechanism.
+	if _, err := os.Stat(filepath.Join(tmp, ".cursorrules")); err == nil {
+		t.Errorf("init should not write a pointer file by default")
+	}
+}
+
+// --full-inline still produces the legacy monolithic pointer file for
+// operators who depend on it.
+func TestInitFullInlineStillWritesPointerFile(t *testing.T) {
+	root := repoRoot(t)
+	tmp := t.TempDir()
+	stdout, _, err := executeRoot(t, "init", "--tool", "cursor", "--library", root, "--out", tmp, "--full-inline")
 	if err != nil {
-		t.Fatalf("expected %s: %v", out, err)
+		t.Fatalf("init --full-inline: %v\n%s", err, stdout)
+	}
+	info, err := os.Stat(filepath.Join(tmp, ".cursorrules"))
+	if err != nil {
+		t.Fatalf("expected .cursorrules: %v", err)
 	}
 	if info.Size() == 0 {
-		t.Errorf("%s is empty", out)
+		t.Error(".cursorrules is empty")
 	}
 }
 

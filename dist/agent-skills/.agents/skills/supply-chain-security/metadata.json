@@ -2,7 +2,7 @@
   "id": "supply-chain-security",
   "version": "1.1.0",
   "title": "Supply Chain Security",
-  "description": "Defend against typosquats, dependency confusion, and malicious package contributions",
+  "description": "Defend against typosquats, dependency confusion, and malicious package contributions. Use when adding a dependency, reviewing PRs that modify package manifests, setting up a project that uses internal namespaces, or before publishing a package to a public registry.",
   "category": "supply-chain",
   "severity": "critical",
   "applies_to": [

@@ -7,7 +7,7 @@ applyTo: "**/*.yaml,**/*.yml,.github/workflows/**,.gitlab-ci.yml"
 
 # CI/CD Pipeline Security
 
-Harden GitHub Actions, GitLab CI, and similar pipelines against supply-chain attacks, secret exfiltration, and pwn-request style abuses
+Harden GitHub Actions, GitLab CI, and similar pipelines against supply-chain attacks, secret exfiltration, and pwn-request abuse. Use when authoring or reviewing workflow files, adding a third-party action, image, or script, wiring cloud or registry credentials into CI, or triaging a suspected pipeline compromise.
 
 ## ALWAYS
 

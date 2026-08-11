@@ -7,7 +7,7 @@ applyTo: "**"
 
 # CORS Security
 
-Strict CORS configuration: no wildcard with credentials, allowlist-based origins, sensible preflight cache, minimal exposed headers
+Strict CORS: no wildcard with credentials, allowlisted origins, sane preflight cache, minimal exposed headers. Use when generating CORS middleware or framework config, setting CORS headers in API Gateway, CloudFront, or Nginx, or reviewing a cross-origin browser-facing endpoint.
 
 ## ALWAYS
 

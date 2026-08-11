@@ -93,13 +93,40 @@ func initCmd() *cobra.Command {
 					return err
 				}
 			}
-			report, warns, err := compiler.WriteFile(all, tool, tier, ctx, outDir)
-			if err != nil {
-				return err
-			}
 			out := c.OutOrStdout()
-			fmt.Fprintf(out, "wrote %s (%s tier, %d skills, %d openai / %d claude tokens)\n",
-				filepath.Join(outDir, f.OutputName()), tier, len(all), report.Total.OpenAI, report.Total.Claude)
+			var warns []string
+
+			// Skills install as skills. Every current coding agent
+			// discovers a skills directory on its own and loads a
+			// skill's body only when its description matches the task
+			// — the host does the progressive disclosure, so nothing
+			// depends on the agent choosing to go read a file.
+			//
+			// The pointer file (CLAUDE.md, .cursorrules, ...) used to
+			// be the delivery mechanism and is now only emitted with
+			// --full-inline. It could name a skill but never load one:
+			// it ended in an instruction to open
+			// skills/<id>/SKILL.md, and nothing made that happen.
+			// `universal` is not a pointer file — SECURITY-SKILLS.md is
+			// the single-file human reference that inlines every body
+			// on purpose. It keeps the file path either way.
+			if ctx.FullInline || tool == "universal" {
+				report, w, err := compiler.WriteFile(all, tool, tier, ctx, outDir)
+				if err != nil {
+					return err
+				}
+				warns = w
+				fmt.Fprintf(out, "wrote %s (%s tier, %d skills, %d openai / %d claude tokens)\n",
+					filepath.Join(outDir, f.OutputName()), tier, len(all), report.Total.OpenAI, report.Total.Claude)
+			} else {
+				paths, err := compiler.InstallNativeSkills(all, outDir)
+				if err != nil {
+					return err
+				}
+				for _, p := range paths {
+					fmt.Fprintf(out, "installed %d skills to %s/\n", len(all), filepath.Join(outDir, p))
+				}
+			}
 			fmt.Fprintln(out, nextStepHint(tool))
 
 			// Claude Code is the only tool with a Workflow runtime, so drop the

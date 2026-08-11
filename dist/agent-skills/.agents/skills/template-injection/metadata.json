@@ -2,7 +2,7 @@
   "id": "template-injection",
   "version": "1.0.0",
   "title": "Template Injection (SSTI)",
-  "description": "Prevent server-side template injection — user input reaching a template compiler, double-render pipelines, sandbox escapes, and template-driven resource exhaustion",
+  "description": "Prevent server-side template injection: user input reaching a template compiler, double-render pipelines, sandbox escapes, and template-driven resource exhaustion. Use when rendering templates with user-influenced values (emails, PDFs, HTML, config), when a template string is assembled from user input, or when using Jinja2, Twig, Freemarker, ERB, Handlebars, or Go templates.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [

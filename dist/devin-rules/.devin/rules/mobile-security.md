@@ -8,7 +8,7 @@ globs: **/*.cjs,**/*.js,**/*.jsx,**/*.mjs,**/*.ts,**/*.tsx
 
 # Mobile Application Security
 
-Android and iOS hardening: exported components, ATS, keychain, certificate pinning, root/jailbreak detection
+Android and iOS hardening: exported components, ATS, keychain, certificate pinning, root and jailbreak detection. Use when generating Android (Kotlin or Java) code or manifests, iOS (Swift or Objective-C) code, or React Native and Flutter native modules.
 
 ## ALWAYS
 

@@ -2,7 +2,7 @@
   "id": "websocket-security",
   "version": "1.1.0",
   "title": "WebSocket Security",
-  "description": "Secure WebSocket endpoints: Origin validation, auth on handshake, message size/rate limits, wss-only, reconnection backoff",
+  "description": "Secure WebSocket endpoints: Origin validation, auth on handshake, message size and rate limits, wss-only, reconnection backoff. Use when generating a WebSocket, Socket.IO, or SignalR server, wiring real-time messaging, presence, or collaborative editing, or reviewing a /ws endpoint.",
   "category": "prevention",
   "severity": "high",
   "applies_to": [

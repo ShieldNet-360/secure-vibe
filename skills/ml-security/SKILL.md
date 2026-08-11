@@ -2,7 +2,7 @@
 id: ml-security
 version: "1.1.0"
 title: "ML Model Security"
-description: "Model artifact loading (pickle vs safetensors), model & data poisoning, PII in training data, secrets in notebooks, model provenance / lineage"
+description: "Model artifact loading (pickle vs safetensors), model and data poisoning, PII in training data, secrets in notebooks, and model provenance. Use when loading models from disk, a Hub, or S3, building pipelines that ingest user content for training, or writing training, evaluation, or notebook code."
 category: prevention
 severity: high
 applies_to:

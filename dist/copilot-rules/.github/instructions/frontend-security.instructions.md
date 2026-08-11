@@ -7,7 +7,7 @@ applyTo: "**/*.cjs,**/*.js,**/*.jsx,**/*.mjs,**/*.ts,**/*.tsx"
 
 # Frontend Security
 
-Browser-side hardening: XSS, CSP, CORS, SRI, DOM clobbering, iframe sandboxing, Trusted Types
+Browser-side hardening: XSS, CSP, SRI, DOM clobbering, iframe sandboxing, Trusted Types. Use when generating HTML, JSX, Vue, or Svelte templates, setting response headers in a web app, or adding third-party script tags or CDN resources.
 
 ## ALWAYS
 

@@ -203,8 +203,6 @@ func TestToolsListReturnsExpectedTools(t *testing.T) {
 	want := map[string]bool{
 		"lookup_vulnerability":   false,
 		"check_secret_pattern":   false,
-		"get_skill":              false,
-		"search_skills":          false,
 		"scan_secrets":           false,
 		"check_dependency":       false,
 		"check_typosquat":        false,
@@ -267,24 +265,27 @@ func TestToolsCallLookupVulnerability(t *testing.T) {
 	}
 }
 
-func TestToolsCallSearchSkills(t *testing.T) {
+// Skills are files, not a tool call. The server must not offer to
+// serve them: search_skills put a substring matcher in front of the
+// agent's judgement, and get_skill was a round-trip that returned the
+// same bytes a file read would — without verifying the signature
+// either, since that happens in the updater at install time.
+func TestSkillServingToolsAreGone(t *testing.T) {
 	srv := newServer(t)
-	req := mustMarshal(t, map[string]interface{}{
-		"jsonrpc": "2.0",
-		"id":      4,
-		"method":  "tools/call",
-		"params": map[string]interface{}{
-			"name":      "search_skills",
-			"arguments": map[string]string{"query": "secret"},
-		},
-	})
-	resp := srv.HandleLine(req)
-	if resp == nil || resp.Error != nil {
-		t.Fatalf("expected ok response, got %+v", resp)
-	}
-	body, _ := json.Marshal(resp.Result)
-	if !strings.Contains(string(body), "secret-detection") {
-		t.Errorf("expected secret-detection in response, got %s", body)
+	for _, name := range []string{"search_skills", "get_skill"} {
+		req := mustMarshal(t, map[string]interface{}{
+			"jsonrpc": "2.0",
+			"id":      4,
+			"method":  "tools/call",
+			"params": map[string]interface{}{
+				"name":      name,
+				"arguments": map[string]string{"query": "secret", "skill_id": "secret-detection"},
+			},
+		})
+		resp := srv.HandleLine(req)
+		if resp == nil || resp.Error == nil {
+			t.Errorf("%s should no longer be callable; got %+v", name, resp)
+		}
 	}
 }
 

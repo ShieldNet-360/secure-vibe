@@ -2,7 +2,7 @@
 id: saas-security
 version: "1.0.0"
 title: "SaaS Application Security"
-description: "Detect tokens, misconfigurations, and admin red flags for major SaaS platforms (GWS, Atlassian, Notion, HubSpot, Salesforce, BambooHR, Workday, Odoo, chat platforms, Zoom, Calendly, NetSuite)"
+description: "Tokens, misconfigurations, and admin red flags across major SaaS platforms (Google Workspace, Atlassian, Notion, HubSpot, Salesforce, Workday, Zoom, NetSuite and more). Use when wiring a SaaS API key or OAuth token into code, reviewing a connector, webhook, or SCIM bridge, or triaging suspicious SaaS admin activity."
 category: prevention
 severity: critical
 applies_to:

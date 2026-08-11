@@ -49,7 +49,7 @@ does not have a dedicated config file format.
 
 ## API Security (`api-security`)
 
-_Apply OWASP API Top 10 patterns to authentication, authorization, and input validation_
+_OWASP API Top 10 for HTTP, GraphQL, and gRPC endpoints: object-level authorization (BOLA/IDOR), input validation, route rate limiting, token lifetime, mass assignment. Use when generating or reviewing HTTP handlers, GraphQL resolvers, gRPC service methods, or any API endpoint change._
 
 **Always:**
 - Require authentication on every non-public endpoint. Default to authenticated; opt out for genuinely public routes by explicit annotation.
@@ -87,7 +87,7 @@ _Apply OWASP API Top 10 patterns to authentication, authorization, and input val
 
 ## Authentication & Authorization Security (`auth-security`)
 
-_JWT, OAuth 2.0 / OIDC, session management, CSRF, password hashing, and MFA enforcement_
+_JWT, OAuth 2.0 / OIDC, session management, CSRF, password hashing, and MFA. Use when generating login, signup, or password-reset flows, issuing or verifying JWTs, writing OAuth or OIDC client or server code, or wiring session cookies, CSRF tokens, or MFA._
 
 **Always:**
 - For JWT verification, pin the expected algorithm (`RS256`, `EdDSA`, or `ES256`) and verify `iss`, `aud`, `exp`, `nbf`, and `iat`. Reject `alg=none` and any unexpected algorithm.
@@ -120,7 +120,7 @@ _JWT, OAuth 2.0 / OIDC, session management, CSRF, password hashing, and MFA enfo
 
 ## CI/CD Pipeline Security (`cicd-security`)
 
-_Harden GitHub Actions, GitLab CI, and similar pipelines against supply-chain attacks, secret exfiltration, and pwn-request style abuses_
+_Harden GitHub Actions, GitLab CI, and similar pipelines against supply-chain attacks, secret exfiltration, and pwn-request abuse. Use when authoring or reviewing workflow files, adding a third-party action, image, or script, wiring cloud or registry credentials into CI, or triaging a suspected pipeline compromise._
 
 **Always:**
 - Pin every third-party GitHub Action by **commit SHA** (full 40-char), not by tag — tags can be re-pushed. Same applies to GitLab CI `include:` references and reusable workflows. Renovate / Dependabot can keep the SHA pins fresh.
@@ -148,7 +148,7 @@ _Harden GitHub Actions, GitLab CI, and similar pipelines against supply-chain at
 
 ## Compliance Awareness (`compliance-awareness`)
 
-_Map generated code against OWASP, CWE, and SANS Top 25 controls for traceability_
+_Map generated code to OWASP, CWE, and SANS Top 25 controls for audit traceability. Use when writing code in a regulated environment, producing audit-relevant comments or documentation, or refactoring code that crosses a PII, PHI, or PCI boundary._
 
 **Always:**
 - Tag functions that handle PII / PHI / PCI data with a comment indicating the classification (e.g. `// classification: PII`).
@@ -171,7 +171,7 @@ _Map generated code against OWASP, CWE, and SANS Top 25 controls for traceabilit
 
 ## Container Security (`container-security`)
 
-_Hardening rules for Dockerfile, OCI images, Kubernetes manifests, and Helm charts_
+_Hardening for Dockerfiles, OCI images, Kubernetes manifests, and Helm charts. Use when generating a Dockerfile or image build, writing Kubernetes, Helm, or Kustomize manifests, or reviewing container changes in a pull request._
 
 **Always:**
 - Use **multi-stage builds**: separate builder/test stages from the final runtime image so build toolchains and source aren't shipped. The last stage should be `FROM distroless`, `FROM scratch`, `FROM alpine:<digest>`, or another minimal base — pinned by SHA256 digest, not just tag.
@@ -215,7 +215,7 @@ _Hardening rules for Dockerfile, OCI images, Kubernetes manifests, and Helm char
 
 ## CORS Security (`cors-security`)
 
-_Strict CORS configuration: no wildcard with credentials, allowlist-based origins, sensible preflight cache, minimal exposed headers_
+_Strict CORS: no wildcard with credentials, allowlisted origins, sane preflight cache, minimal exposed headers. Use when generating CORS middleware or framework config, setting CORS headers in API Gateway, CloudFront, or Nginx, or reviewing a cross-origin browser-facing endpoint._
 
 **Always:**
 - Use an **allowlist** of origins, not `*`. Reflect the incoming `Origin` header only when it matches a known entry from configuration (or matches a precompiled regex of operator-controlled hostnames).
@@ -240,7 +240,7 @@ _Strict CORS configuration: no wildcard with credentials, allowlist-based origin
 
 ## Cryptographic Misuse (`crypto-misuse`)
 
-_Block weak ciphers, predictable RNG, undersized keys, slow-hash misuse, and non-constant-time comparisons_
+_Block weak ciphers, predictable RNG, undersized keys, slow-hash misuse, and non-constant-time comparison. Use when generating code that hashes, encrypts, or signs, code that compares secrets, MACs, or tokens, or config for TLS settings, key sizes, or randomness._
 
 **Always:**
 - Use the language / platform's cryptographic library. Python: `cryptography`, `secrets`. JavaScript: Web Crypto, `crypto.webcrypto`, Node `crypto`. Go: `crypto/*`, `golang.org/x/crypto`. Java: JCE/Bouncy Castle. .NET: `System.Security.Cryptography`.
@@ -268,7 +268,7 @@ _Block weak ciphers, predictable RNG, undersized keys, slow-hash misuse, and non
 
 ## Database Security (`database-security`)
 
-_Prevent SQL injection, ORM misuse, credential leaks; enforce least-privilege DB users and safe migrations_
+_Prevent SQL injection, ORM misuse, and credential leaks; enforce least-privilege DB users and safe migrations. Use when generating SQL or raw query strings, ORM models or queries, database migration files, or connection strings and pooling config._
 
 **Always:**
 - Use parameterized queries / prepared statements for any SQL that touches user-controlled values. Pass values as parameters, never via string concatenation or formatting (`%s`, `+`, template literals).
@@ -297,7 +297,7 @@ _Prevent SQL injection, ORM misuse, credential leaks; enforce least-privilege DB
 
 ## Dependency Audit (`dependency-audit`)
 
-_Audit project dependencies for known vulnerabilities, malicious packages, and supply chain risks_
+_Audit dependencies for known vulnerabilities, malicious packages, and supply-chain risk. Use when adding or upgrading a dependency, reviewing package.json, requirements.txt, go.mod, or Cargo.toml, or before merging a PR that touches dependency files._
 
 **Always:**
 - Pin dependencies to exact versions in lockfiles (`package-lock.json`, `yarn.lock`, `Pipfile.lock`, `poetry.lock`, `go.sum`, `Cargo.lock`).
@@ -324,7 +324,7 @@ _Audit project dependencies for known vulnerabilities, malicious packages, and s
 
 ## Deserialization Security (`deserialization-security`)
 
-_Block unsafe deserialization across Java, Python, .NET, PHP, Ruby, Node.js — gadget chains, type allowlisting, safer alternatives_
+_Block unsafe deserialization in Java, Python, .NET, PHP, Ruby, and Node.js: gadget chains, type allowlisting, safer formats. Use when deserializing anything from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, or BinaryFormatter usage._
 
 **Always:**
 - Prefer **structural, schema-validated** formats (JSON with a JSON Schema validator, Protobuf, FlatBuffers, MessagePack with an explicit type map) over polymorphic native serializers. The trade-off "save 10 lines of mapping code" is never worth the RCE primitive.
@@ -351,7 +351,7 @@ _Block unsafe deserialization across Java, Python, .NET, PHP, Ruby, Node.js — 
 
 ## Verify Findings (`dynamic-verification`)
 
-_Confirm or refute a vulnerability candidate against a live target with a deterministic probe (the agent runs the probe, respecting authorization and scope)_
+_Confirm or refute a vulnerability candidate against a live target with a deterministic probe, respecting authorization and scope. Use when a SAST or LLM review flags a possible injection or SSRF, when triaging a finding before filing a bug or shipping a fix, or when a verification result turns out wrong._
 
 **Always:**
 - Treat a static-analysis or LLM-review hit as a *candidate*, not a vulnerability, until a probe with a deterministic oracle confirms it against a live target.
@@ -380,7 +380,7 @@ _Confirm or refute a vulnerability candidate against a live target with a determ
 
 ## Electron Desktop Security (`electron-security`)
 
-_Harden Electron apps: renderer trust boundary (nodeIntegration, contextIsolation, sandbox), contextBridge/IPC allowlists, shell.openExternal, navigation guards, deep-link auth, safeStorage_
+_Harden Electron: renderer trust boundary (nodeIntegration, contextIsolation, sandbox), contextBridge and IPC allowlists, shell.openExternal, navigation guards, deep-link auth, safeStorage. Use when generating main-process code, a preload script, or custom-protocol handlers, or when storing tokens in an Electron app._
 
 **Always:**
 - Configure every `BrowserWindow` with `nodeIntegration: false`, `contextIsolation: true`, and `sandbox: true`. The preload + contextBridge is the supported way to give the renderer capabilities — the page never needs Node.
@@ -418,7 +418,7 @@ _Harden Electron apps: renderer trust boundary (nodeIntegration, contextIsolatio
 
 ## Error-Handling Security (`error-handling-security`)
 
-_No stack traces / SQL / paths / framework versions in client responses; generic errors out, structured errors in logs_
+_Keep stack traces, SQL, paths, and framework versions out of client responses: generic errors out, structured errors in logs. Use when generating HTTP, GraphQL, or RPC error handlers, exception, panic, or rescue blocks, or framework default error pages._
 
 **Always:**
 - Catch exceptions at the boundary (HTTP handler, RPC method, message consumer). Log them with full context server-side; return a sanitized error externally.
@@ -444,7 +444,7 @@ _No stack traces / SQL / paths / framework versions in client responses; generic
 
 ## File Upload Security (`file-upload-security`)
 
-_Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection_
+_Validate user uploads: MIME magic bytes, filename sanitization, size limits, separate serving domain, AV scanning, polyglot detection. Use when generating a file-upload endpoint, wiring presigned uploads to S3, GCS, or Azure Blob, processing user-supplied images or documents, or serving user-generated content._
 
 **Always:**
 - Verify **magic bytes** of every upload server-side. `Content-Type` and file extension are attacker-controlled and never sufficient. Use libmagic, `file-type` (Node), `mimetypes-magic` (Python), or Tika.
@@ -472,7 +472,7 @@ _Validate user uploads: MIME magic bytes, filename sanitization, size limits, se
 
 ## Frontend Security (`frontend-security`)
 
-_Browser-side hardening: XSS, CSP, CORS, SRI, DOM clobbering, iframe sandboxing, Trusted Types_
+_Browser-side hardening: XSS, CSP, SRI, DOM clobbering, iframe sandboxing, Trusted Types. Use when generating HTML, JSX, Vue, or Svelte templates, setting response headers in a web app, or adding third-party script tags or CDN resources._
 
 **Always:**
 - Treat all user/URL/storage data as untrusted. Render via framework escaping (`{}` in JSX/Vue/Svelte, `{{ }}` in templating). For raw HTML use a vetted sanitizer (DOMPurify) with a strict allowlist.
@@ -502,7 +502,7 @@ _Browser-side hardening: XSS, CSP, CORS, SRI, DOM clobbering, iframe sandboxing,
 
 ## GraphQL Security (`graphql-security`)
 
-_Defend GraphQL APIs: depth/complexity limits, introspection in production, batching/aliasing abuse, field-level authorization, persisted queries_
+_Defend GraphQL: depth and complexity limits, introspection in production, batching and aliasing abuse, field-level authorization, persisted queries. Use when generating schemas, resolvers, or server config, wiring auth to a GraphQL endpoint, or reviewing a public /graphql endpoint._
 
 **Always:**
 - Enforce a maximum **query depth** (typical: 7–10) and **query complexity** (cost) at the server. A 5-level nested query against a many-to-many relationship can return billions of nodes; without a cost limit, one client crashes the database.
@@ -530,7 +530,7 @@ _Defend GraphQL APIs: depth/complexity limits, introspection in production, batc
 
 ## Infrastructure-as-Code Security (`iac-security`)
 
-_Hardening rules for Terraform, CloudFormation, and Pulumi: state, providers, drift, secrets_
+_Hardening for Terraform, CloudFormation, and Pulumi: state, providers, drift, secrets. Use when generating infrastructure code, reviewing IaC changes in a pull request, or setting up a new cloud account or workspace._
 
 **Always:**
 - Pin every provider/module to an exact version or a pessimistic constraint (`~> 5.42`); never `>= 0` or unpinned `latest`.
@@ -557,7 +557,7 @@ _Hardening rules for Terraform, CloudFormation, and Pulumi: state, providers, dr
 
 ## Identity & Access Management Best Practices (`iam-best-practices`)
 
-_Least-privilege IAM design, key rotation, MFA enforcement, role assumption, and cross-account access patterns for AWS / GCP / Azure / Kubernetes_
+_Least-privilege IAM: policy design, key rotation, MFA enforcement, role assumption, and cross-account access on AWS, GCP, Azure, and Kubernetes. Use when generating IAM policies, roles, or trust documents, wiring CI/CD service accounts or workload identities, or designing cross-account access._
 
 **Always:**
 - Grant the **minimum** permissions required for the workload's stated job (NIST AC-6). Start with a deny-by-default policy and add concrete actions with explicit `Resource` ARNs; never `Action: "*"` combined with `Resource: "*"`.
@@ -592,7 +592,7 @@ _Least-privilege IAM design, key rotation, MFA enforcement, role assumption, and
 
 ## LLM Application Security (`llm-app-security`)
 
-_Securing an app feature that calls an LLM with prompts: prompt injection (direct & indirect), prompt-construction boundaries, RAG context segregation, output handling, system-prompt & secret leakage, tool allowlists, cost limits_
+_Securing a feature that calls an LLM: direct and indirect prompt injection, prompt-construction boundaries, RAG context segregation, output handling, system-prompt and secret leakage, tool allowlists, cost limits. Use when sending prompts to an LLM API, building a RAG pipeline, rendering or executing model output, or exposing an LLM-backed endpoint._
 
 **Always:**
 - Treat every model input — including tool outputs and retrieved documents fed back into the prompt — as untrusted. Indirect prompt injection through a retrieved web page or document is the most common LLM attack in the wild.
@@ -619,7 +619,7 @@ _Securing an app feature that calls an LLM with prompts: prompt injection (direc
 
 ## Logging Security (`logging-security`)
 
-_Prevent secret/PII leaks in logs, log-injection attacks, missing audit trails, weak retention_
+_Prevent secret and PII leaks in logs, log injection, missing audit trails, and weak retention. Use when generating logger calls or structured-logging schemas, wiring log shippers, sinks, retention, and access controls, or specifying audit-logging requirements._
 
 **Always:**
 - Log in a **structured format** (JSON or logfmt) with stable field names. Include `timestamp`, `service`, `version`, `level`, `trace_id`, `span_id`, `user_id` (when authenticated), `request_id`, `event`.
@@ -647,7 +647,7 @@ _Prevent secret/PII leaks in logs, log-injection attacks, missing audit trails, 
 
 ## ML Model Security (`ml-security`)
 
-_Model artifact loading (pickle vs safetensors), model & data poisoning, PII in training data, secrets in notebooks, model provenance / lineage_
+_Model artifact loading (pickle vs safetensors), model and data poisoning, PII in training data, secrets in notebooks, and model provenance. Use when loading models from disk, a Hub, or S3, building pipelines that ingest user content for training, or writing training, evaluation, or notebook code._
 
 **Always:**
 - When loading models, use **safetensors** for PyTorch and Hugging Face; use `weights_only=True` with `torch.load` on PyTorch 2.4+; never load arbitrary `.pkl` / `.pt` files from untrusted sources.
@@ -669,7 +669,7 @@ _Model artifact loading (pickle vs safetensors), model & data poisoning, PII in 
 
 ## Mobile Application Security (`mobile-security`)
 
-_Android and iOS hardening: exported components, ATS, keychain, certificate pinning, root/jailbreak detection_
+_Android and iOS hardening: exported components, ATS, keychain, certificate pinning, root and jailbreak detection. Use when generating Android (Kotlin or Java) code or manifests, iOS (Swift or Objective-C) code, or React Native and Flutter native modules._
 
 **Always:**
 - **Android**: every `<activity>`, `<service>`, `<receiver>`, `<provider>` in `AndroidManifest.xml` either has `android:exported="false"` *or* explicitly declares an intent filter and is intentionally exported. As of Android 12 (API 31), `android:exported` is required when an intent-filter is declared.
@@ -697,7 +697,7 @@ _Android and iOS hardening: exported components, ATS, keychain, certificate pinn
 
 ## Protocol Security (`protocol-security`)
 
-_TLS 1.2+, mTLS, certificate validation, HSTS, gRPC channel credentials, WebSocket origin checks_
+_TLS 1.2+, mTLS, certificate validation, HSTS, gRPC channel credentials, and WebSocket origin checks. Use when generating HTTP, gRPC, WebSocket, SMTP, or database clients and servers, configuring TLS in code or platform config, or wiring service-to-service auth._
 
 **Always:**
 - Default to **TLS 1.3** for new clients and servers; permit TLS 1.2 only for interop with legacy peers. Disable TLS 1.0/1.1, SSLv2/v3.
@@ -726,7 +726,7 @@ _TLS 1.2+, mTLS, certificate validation, HSTS, gRPC channel credentials, WebSock
 
 ## SaaS Application Security (`saas-security`)
 
-_Detect tokens, misconfigurations, and admin red flags for major SaaS platforms (GWS, Atlassian, Notion, HubSpot, Salesforce, BambooHR, Workday, Odoo, chat platforms, Zoom, Calendly, NetSuite)_
+_Tokens, misconfigurations, and admin red flags across major SaaS platforms (Google Workspace, Atlassian, Notion, HubSpot, Salesforce, Workday, Zoom, NetSuite and more). Use when wiring a SaaS API key or OAuth token into code, reviewing a connector, webhook, or SCIM bridge, or triaging suspicious SaaS admin activity._
 
 **Always:**
 - Store SaaS API tokens, OAuth secrets, webhook signing keys, and service-account JSON files in a **secrets manager** (Vault, AWS Secrets Manager, GCP Secret Manager, Doppler, 1Password Connect) — never inline, never `os.Setenv`-from-source, never in CI repo variables (only `secrets.*`).
@@ -761,7 +761,7 @@ _Detect tokens, misconfigurations, and admin red flags for major SaaS platforms 
 
 ## Secret Detection (`secret-detection`)
 
-_Detect and prevent hardcoded secrets, API keys, tokens, and credentials in code_
+_Detect and prevent hardcoded secrets, API keys, tokens, and credentials in code. Use before every commit, when reviewing code that handles credentials, and when writing configuration files or .env templates._
 
 **Always:**
 - Check all string literals longer than 20 characters near keywords: `api_key`, `secret`, `token`, `password`, `credential`, `auth`, `bearer`, `private_key`, `access_key`, `client_secret`, `refresh_token`.
@@ -790,7 +790,7 @@ _Detect and prevent hardcoded secrets, API keys, tokens, and credentials in code
 
 ## Secure Code Review (`secure-code-review`)
 
-_Apply OWASP Top 10 and CWE Top 25 patterns during code generation and review_
+_OWASP Top 10 and CWE Top 25 patterns applied while code is written, not only when it is reviewed. Use when generating new code, reviewing pull requests, refactoring auth, input handling, or file I/O, or adding new HTTP handlers or endpoints._
 
 **Always:**
 - Use parameterized queries / prepared statements for all database access. Never build SQL by string concatenation, even for "trusted" inputs.
@@ -818,7 +818,7 @@ _Apply OWASP Top 10 and CWE Top 25 patterns during code generation and review_
 
 ## Security Regression Tests (`security-regression-tests`)
 
-_Lock every confirmed security fix with a deterministic regression test so CI re-verifies it on every build (no live probing)_
+_Lock a confirmed security fix behind a deterministic regression test so CI re-verifies it on every build, with no live probing. Use once a finding is confirmed and fixed, when changing authorization, input handling, or secrets code, or when wiring a security gate into CI/CD._
 
 **Always:**
 - For every **confirmed and fixed** security finding, add a regression test that pins the secure behaviour, and commit it. The test is the durable, CI-side verification — it re-checks the fix on every build, unlike a one-off live probe.
@@ -844,7 +844,7 @@ _Lock every confirmed security fix with a deterministic regression test so CI re
 
 ## Serverless Security (`serverless-security`)
 
-_Lambda / Cloud Functions / Azure Functions hardening: IAM, timeouts, secrets, event injection_
+_Lambda, Cloud Functions, and Azure Functions hardening: IAM scope, timeouts, secrets, event injection. Use when generating function code, serverless.yml, SAM templates, or the functions framework, or wiring API Gateway, EventBridge, SQS, or S3 triggers._
 
 **Always:**
 - Give each function its own IAM execution role with the minimum permissions needed. Never share roles across functions; never reuse the bootstrap / developer role.
@@ -873,7 +873,7 @@ _Lambda / Cloud Functions / Azure Functions hardening: IAM, timeouts, secrets, e
 
 ## SSRF Prevention (`ssrf-prevention`)
 
-_Defend against Server-Side Request Forgery: cloud metadata blocking, internal IP filtering, DNS rebinding defense, allowlist-based URL fetching_
+_Defend against Server-Side Request Forgery: cloud metadata blocking, internal IP filtering, DNS rebinding defense, allowlisted URL fetching. Use when fetching a client-supplied URL, wiring webhooks, image proxies, PDF renderers, or oEmbed fetchers, or reviewing any HTTP-client wrapper._
 
 **Always:**
 - Validate **every** URL fetched on behalf of a client through an **allowlist** of expected hosts. The allowlist is the only durable defense — block-lists are bypassable through encoding tricks, IPv6 dual-stack, and DNS rebinding.
@@ -902,7 +902,7 @@ _Defend against Server-Side Request Forgery: cloud metadata blocking, internal I
 
 ## Supply Chain Security (`supply-chain-security`)
 
-_Defend against typosquats, dependency confusion, and malicious package contributions_
+_Defend against typosquats, dependency confusion, and malicious package contributions. Use when adding a dependency, reviewing PRs that modify package manifests, setting up a project that uses internal namespaces, or before publishing a package to a public registry._
 
 **Always:**
 - Compute Levenshtein distance against the top-1000 list for the relevant ecosystem whenever proposing a new dependency. Flag any candidate with distance ≤ 2 from a popular package (`axois` vs `axios`, `urlib3` vs `urllib3`, `colours` vs `colors`, `python-dateutil` vs `dateutil` vs `dateutils`).
@@ -930,7 +930,7 @@ _Defend against typosquats, dependency confusion, and malicious package contribu
 
 ## Template Injection (SSTI) (`template-injection`)
 
-_Prevent server-side template injection — user input reaching a template compiler, double-render pipelines, sandbox escapes, and template-driven resource exhaustion_
+_Prevent server-side template injection: user input reaching a template compiler, double-render pipelines, sandbox escapes, and template-driven resource exhaustion. Use when rendering templates with user-influenced values (emails, PDFs, HTML, config), when a template string is assembled from user input, or when using Jinja2, Twig, Freemarker, ERB, Handlebars, or Go templates._
 
 **Always:**
 - Pass user data to a template only as **bound values / context variables**, never concatenated or interpolated into the template **source** string. `render(tmpl, {name})` is safe; `render("Hello " + name)` is SSTI.
@@ -955,7 +955,7 @@ _Prevent server-side template injection — user input reaching a template compi
 
 ## Threat Modeling (`threat-modeling`)
 
-_Review a design or architecture for security flaws — trust boundaries, authorization, data flow, and attack surface — before code is written_
+_Review a design for security flaws (trust boundaries, authorization, data flow, attack surface) before code is written. Use when scaffolding a new feature, service, or endpoint, writing or reviewing a design doc, RFC, or ADR, or introducing a new trust boundary or integration._
 
 **Always:**
 - Start a new feature/service by naming the **assets** (data, funds, credentials, keys, compute) and the **actors** (users, tenants, services, admins, attackers). You cannot secure what you have not named.
@@ -986,7 +986,7 @@ _Review a design or architecture for security flaws — trust boundaries, author
 
 ## WebSocket Security (`websocket-security`)
 
-_Secure WebSocket endpoints: Origin validation, auth on handshake, message size/rate limits, wss-only, reconnection backoff_
+_Secure WebSocket endpoints: Origin validation, auth on handshake, message size and rate limits, wss-only, reconnection backoff. Use when generating a WebSocket, Socket.IO, or SignalR server, wiring real-time messaging, presence, or collaborative editing, or reviewing a /ws endpoint._
 
 **Always:**
 - Validate the **`Origin` header** on the WebSocket upgrade handshake against an allowlist. CORS does **not** apply to WebSockets — the browser will happily upgrade cross-origin and let JavaScript on `attacker.com` open `wss://api.example.com/ws` with the user's cookies (Cross-Site WebSocket Hijacking).
