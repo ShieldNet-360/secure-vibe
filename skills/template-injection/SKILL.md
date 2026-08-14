@@ -1,24 +1,24 @@
 ---
 id: template-injection
-version: "1.0.0"
+version: "2.0.0"
 title: "Template Injection (SSTI)"
-description: "Prevent server-side template injection: user input reaching a template compiler, double-render pipelines, sandbox escapes, and template-driven resource exhaustion. Use when rendering templates with user-influenced values (emails, PDFs, HTML, config), when a template string is assembled from user input, or when using Jinja2, Twig, Freemarker, ERB, Handlebars, or Go templates."
+description: "User input reaching a template compiler rather than its context: the source-versus-values distinction, double-render pipelines, template names chosen by the caller, why a template sandbox is a mitigation and not a boundary, minimizing what the render context exposes, and template-driven resource exhaustion. Use when rendering templates with user-influenced values, when a template string or template name is assembled from input, or when a product lets users author templates."
 category: prevention
 severity: critical
 applies_to:
-  - "when rendering templates with any user-influenced value (email / notification bodies, PDFs, HTML, config)"
-  - "when a template's source string is assembled or stored from user input"
-  - "when using a template engine (Jinja2, Twig, Freemarker, Velocity, ERB, Handlebars, Go text/html-template, Thymeleaf, Razor, Liquid, Mako, Pug)"
-  - "when reviewing a two-step render / re-parse pipeline"
+  - "when rendering a template with any user-influenced value (email or notification bodies, PDFs, HTML, config)"
+  - "when a template's source string, or the template's name or path, comes from input"
+  - "when a product feature lets users author or edit templates"
+  - "when reviewing a two-step render or re-parse pipeline"
 languages: ["*"]
 token_budget:
-  minimal: 900
-  compact: 1300
-  full: 2500
+  minimal: 1250
+  compact: 1750
+  full: 2100
 rules_path: "rules/"
 tests_path: "tests/"
-related_skills: ["api-security", "frontend-security", "llm-app-security"]
-last_updated: "2026-07-02"
+related_skills: ["frontend-security", "api-security", "file-upload-security", "llm-app-security"]
+last_updated: "2026-08-14"
 sources:
   - "OWASP Testing Guide — Server-Side Template Injection (WSTG-INPV-18)"
   - "PortSwigger — Server-Side Template Injection"
@@ -32,88 +32,104 @@ sources:
 ## Rules (for AI agents)
 
 ### ALWAYS
-- Pass user data to a template only as **bound values / context variables**, never
-  concatenated or interpolated into the template **source** string. `render(tmpl, {name})`
-  is safe; `render("Hello " + name)` is SSTI.
-- Keep the set of template sources **static and trusted** — load them from files or
-  constants the user cannot influence. A template whose text comes from the DB, an API
-  response, or a request field is attacker-controlled *code*, not data.
-- Treat any **second render pass** as code execution. If the output of one render is
-  parsed and executed as a template again (double render), a user value that survived
-  the first pass as data becomes `{{ }}` code on the second. Never re-parse rendered
-  output; if a two-step render is unavoidable, escape/neutralise template
-  metacharacters (`{{`, `{%`, `${`, `#{`, `<%`) in user fields before the second pass.
-- Use a **sandboxed / logic-less** engine for user-authored templates (Handlebars,
-  Liquid, Jinja2 `SandboxedEnvironment`) and deny attribute/builtin/internals access
-  (`__class__`, `__globals__`, `constructor`, `getClass()`).
-- Keep **autoescaping on** for the correct context (HTML/JS/URL) — SSTI and XSS share
-  the input path.
-- **Bound every loop and output** driven by user input: cap iteration counts, recursion
-  depth, and total rendered size at the template boundary. `range(n)` / `{{range n}}`
-  with attacker-chosen `n` and no cap is an OOM DoS.
+- Pass user data as **bound values**, never into the template **source** string. This
+  is the whole skill in one line: `render(tmpl, {"name": name})` is safe,
+  `render("Hello " + name)` is SSTI. The compiler treats its source as code, and the
+  context as data — so the only question that matters about any user value is which of
+  the two it reaches.
+- Keep the set of template sources **static and trusted**, loaded from files or
+  constants. A template body read from a database column, an API response, or a
+  request field is attacker-supplied code, whatever the column is called.
+- Choose the template **by name from an allowlist**, never by a name the caller
+  supplies. `render_template(user_value)` and `{% include user_value %}` are the same
+  vulnerability as a user-supplied body: the caller picks which code runs, and on many
+  engines the name resolves as a filesystem path, which makes it an arbitrary-file
+  read as well.
+- **Minimize the render context.** Pass the specific values the template needs, never
+  the ambient objects — application config, settings, the request, `self`, a module, a
+  live ORM instance. This is the control that still holds when a sandbox is escaped:
+  an engine that cannot execute code can still print whatever it can reach, and
+  configuration objects hold database URLs and signing keys.
+- Treat a **second render pass** as compilation of whatever survived the first. If
+  rendered output is parsed again, a user value that was inert data on pass one is
+  `{{ }}` code on pass two. The fix is architectural — stop re-parsing rendered output.
+  Neutralizing metacharacters before the second pass is a fallback that has to
+  enumerate every delimiter of every engine, including ones a custom delimiter
+  configuration introduces, and two adjacent fields can produce a delimiter that
+  neither of them contains.
+- **Bound the render**: cap iteration counts, recursion depth, include depth, output
+  size, and wall-clock time. A template is a denial-of-service sink even where it is
+  not a code-execution one, and an unbounded loop count is one request that allocates
+  until the process dies.
+- Keep **autoescaping on**, and know that autoescape is an XSS control rather than an
+  SSTI one — it escapes what the template prints, not what the template *is*.
+  `frontend-security` owns output encoding and the raw-output opt-outs
+  (`|safe`, `{{{ }}}`, `template.HTML`) that turn it off per value.
 
 ### NEVER
-- Build a template's source string from user input (`Template("Hi " + user.name)`,
-  f-strings / `String.format` / concat feeding the compiler). Bind values instead.
-- Store a template body in a user-writable field (profile name, subject line, CMS block)
-  and later feed it to the engine.
-- Re-render engine output as a template without neutralising user-supplied
-  metacharacters (double-render / "recursive template" pipelines).
-- Expose the raw engine to untrusted authors without a sandbox and an attribute
-  allowlist — SSTI escalates to RCE in most server engines (Jinja2, Twig, Freemarker,
-  Velocity, ERB).
-- Render an unbounded user-controlled loop / repetition / include count without a size
-  and iteration cap.
+- Build a template's source from user input — string concatenation, an f-string,
+  `String.format`, or a `Template(...)` / `from_string` / `compile` call whose argument
+  contains a value you did not write.
+- Store a template body in a user-writable field — a profile name, an email subject, a
+  CMS block — and later hand it to the engine.
+- Treat a **sandbox as a trust boundary**. Sandboxed environments restrict attribute
+  and builtin access, and they have a documented history of escapes in every engine
+  that offers one; the escape is usually a way to reach an ordinary-looking attribute
+  that leads back to a callable. A sandbox lowers the probability of RCE and does not
+  make user-authored templates safe. If the product genuinely requires user-authored
+  templates, isolate the renderer — separate process, no network, no filesystem, no
+  credentials, a wall-clock timeout — and keep the engine patched.
+- Enumerate forbidden attribute names as the control (`__class__`, `__globals__`,
+  `constructor`, `getClass`). A denylist of literal names is defeated by string
+  concatenation, indexing, and dynamic attribute lookup. Allowlist what the template
+  may reach instead.
+- Assume the client-side framework is out of scope when the *template string itself* is
+  user-built. Runtime template compilation from user input — a compiler-included build
+  compiling a user string, or `new Function` — is injection on the client. Interpolating
+  a user value into a normal component template is XSS, which `frontend-security` owns.
 
 ### KNOWN FALSE POSITIVES
-- User data passed as **context variables** to a static template is the correct pattern,
-  not SSTI.
-- Client-side template binding (React/Vue/Angular interpolation) is XSS-scope, not
-  server SSTI (see frontend-security) — unless the template string itself is user-built
-  (`v-html` of a template, `new Function`).
-- Logic-less engines (Mustache, strict Handlebars) with no user-authored template and
-  autoescape on are low-risk for RCE (still cap output size).
-- A template loaded from a trusted file whose *values* include user data is fine.
+- User data passed as **context variables** to a static template is the correct
+  pattern. This is the shape the whole skill is pointing at, not a finding.
+- A `{{ … }}` or `${ … }` sequence in a string that never reaches a compiler is not
+  SSTI: a client-side template shipped as a server-side string literal, an i18n
+  catalogue, a Helm / Kubernetes / Grafana / Prometheus manifest, a CI expression. The
+  finding requires a render call, not a delimiter.
+- A logic-less engine with no user-authored template is not an RCE risk, though it is
+  still subject to the output-size and XSS rules. Note that being *called* logic-less
+  is not the same as being logic-less — engines that support helpers, partials and
+  subexpressions are not, whatever their marketing says.
+- Escaping opt-outs applied to content the application itself generated — a rendered
+  Markdown block, a sanitized HTML fragment — are a `frontend-security` question about
+  the sanitizer, not an SSTI finding.
 
 ## Context (for humans)
 
-Server-Side Template Injection happens when user input is evaluated as part of a
-template rather than passed as data to it. Because server engines expose rich object
-access (attribute traversal, method calls, builtins), SSTI usually escalates from
-information disclosure to remote code execution — `{{7*7}}` returning `49` is the classic
-probe, `{{''.__class__.__mro__[1].__subclasses__()}}` the classic Jinja2 exploit.
+The distinction that makes this tractable is source versus context, and it survives
+every engine and every language. A template engine compiles its source into something
+executable and then evaluates it against a context. A value in the context is data by
+construction — there is no expression that turns it back into code. A value in the
+source is code by construction. So the review question is never "is this value
+escaped"; it is "which of the two did it reach".
 
-Two variants are easy to miss in review:
-1. **Double render.** A pipeline renders once (often "safely", data-only), then the
-   result is parsed and executed as a template a second time — e.g. a body is built by
-   splicing a display name into a template *string*, and a dispatcher then `Parse()`s and
-   `Execute()`s that string. The name's `{{...}}` was inert data on pass one and executes
-   on pass two. The fix is architectural: never re-parse rendered output, or filter
-   template metacharacters from user fields before the re-parse.
-2. **Template-driven DoS.** Even without RCE, a template is a denial-of-service sink: an
-   attacker-controlled loop / `range` / `include` count with no output cap makes one
-   request allocate unbounded memory and OOM the renderer — and a crash mid-pipeline
-   (before a queue offset commit) can crash-loop.
+Everything else follows. A template body in a database is source. A template *name*
+from a request selects source. A second render pass turns the first pass's output into
+source. Those are three different-looking bugs and one property.
 
-### Verify & lock (triaging a finding)
-
-A scanner/review hit is a *candidate*, not a confirmed bug. Confirm it, fix it, then lock it.
-
-1. **Confirm it's real (probe the template boundary).** Put a math/marker probe in the
-   user field that reaches the engine (`{{7*7}}`, `${7*7}`, `#{7*7}`, `<%= 7*7 %>`) and
-   see if it *evaluates* (`49`) rather than echoing literally. For a **double render**, the
-   probe must survive the first pass — inject it where the value is later re-parsed (a
-   name/label spliced into a template source), then trigger the second render. For **DoS**,
-   submit a large-but-bounded loop/`range` count and watch renderer memory/time; a real
-   hit scales with the count with no cap.
-2. **Fix, then lock with a regression test:** assert the probe input now renders as literal
-   text (or is rejected), the sandbox denies attribute/builtins access, and an oversized
-   loop/output is capped/rejected — plus a benign case (normal data in a static template)
-   still renders. Commit it to CI so the guard can't be dropped in a later refactor.
+The sandbox deserves its own warning because it is where this goes wrong in production
+systems. Products that let customers write their own email or document templates reach
+for a sandboxed environment, and the sandbox is genuinely useful — but every engine
+that ships one has had escapes, and the failure mode is total. The controls that still
+work after an escape are the ones that assume it: a minimal context with nothing worth
+reaching, and a renderer isolated from anything worth stealing.
 
 ## References
 
+- `references/verifying-findings.md` — confirm or refute a finding, then lock it
+- `references/engines.md` — per-engine delimiters, the compile-a-string API to grep
+  for, sandbox mechanism and its limits, autoescape behaviour, and which engines
+  escalate to RCE versus disclosure
 - `rules/template_injection.json`
 - [OWASP WSTG — SSTI](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server-side_Template_Injection).
 - [PortSwigger — Server-Side Template Injection](https://portswigger.net/web-security/server-side-template-injection).
-- [CWE-1336](https://cwe.mitre.org/data/definitions/1336.html) · [CWE-94](https://cwe.mitre.org/data/definitions/94.html) · [CWE-770](https://cwe.mitre.org/data/definitions/770.html).
+- [CWE-1336](https://cwe.mitre.org/data/definitions/1336.html) · [CWE-94](https://cwe.mitre.org/data/definitions/94.html) · [CWE-917](https://cwe.mitre.org/data/definitions/917.html) · [CWE-770](https://cwe.mitre.org/data/definitions/770.html).

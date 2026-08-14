@@ -32,7 +32,7 @@ controls:
   - id: "A.8.8"
     title: "Management of technical vulnerabilities"
     description: "Information about technical vulnerabilities of systems in use is obtained and exposure to such vulnerabilities is evaluated and addressed."
-    skills: ["supply-chain-security", "dependency-audit", "container-security"]
+    skills: ["supply-chain-security", "container-security"]
   - id: "A.8.9"
     title: "Configuration management"
     description: "Configurations, including security configurations, of hardware, software, services and networks are established, documented, implemented, monitored and reviewed."

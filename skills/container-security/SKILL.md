@@ -1,6 +1,6 @@
 ---
 id: container-security
-version: "1.5.1"
+version: "1.6.0"
 title: "Container Security"
 description: "Hardening for Dockerfiles, OCI images, Kubernetes manifests, and Helm charts. Use when generating a Dockerfile or image build, writing Kubernetes, Helm, or Kustomize manifests, or reviewing container changes in a pull request."
 category: hardening
@@ -11,12 +11,12 @@ applies_to:
   - "when reviewing container changes in PR"
 languages: ["dockerfile", "yaml", "go", "python"]
 token_budget:
-  minimal: 1800
-  compact: 2200
-  full: 3500
+  minimal: 2400
+  compact: 3100
+  full: 4200
 rules_path: "checklists/"
-related_skills: ["iac-security", "secret-detection", "iam-best-practices", "electron-security"]
-last_updated: "2026-06-21"
+related_skills: ["iac-security", "secret-detection", "iam-best-practices", "supply-chain-security"]
+last_updated: "2026-08-12"
 sources:
   - "CIS Docker Benchmark v1.6"
   - "CIS Kubernetes Benchmark v1.9"
@@ -37,15 +37,18 @@ external_tools:
 
 ### ALWAYS
 - Use **multi-stage builds**: separate builder/test stages from the final runtime
-  image so build toolchains and source aren't shipped. The last stage should be
-  `FROM distroless`, `FROM scratch`, `FROM alpine:<digest>`, or another minimal
-  base — pinned by SHA256 digest, not just tag.
+  image so build toolchains and source aren't shipped. The last stage should be a
+  minimal base — `gcr.io/distroless/<variant>`, `scratch`, or a versioned `-slim` /
+  `-alpine` variant — pinned by SHA256 digest, not just tag. Two bases have nothing
+  to pin: `scratch`, and a reference to an earlier stage in the same file
+  (`FROM base`), which is pinned on that stage's own `FROM` line.
   <!-- pattern: { id: dkr-multi-stage, severity: high, check: llm } -->
   <!-- pattern: { id: dkr-pinned-base-digest, severity: high, cwe: 1357, check: deterministic } -->
-- Run as a non-root user: `USER <uid>` (numeric UID >= 10000 for K8s `runAsNonRoot`
-  policies to be enforceable). Set USER explicitly on the **final stage** —
-  omitting USER entirely leaves the container running as root by default,
-  which is the same as `USER root`.
+- Run as a non-root user: set `USER` explicitly on the **final stage**, as a **number**
+  not a name. Omitting it leaves the container running as root. K8s `runAsNonRoot`
+  rejects UID 0 and cannot resolve a username, so `USER appuser` fails at startup with
+  "image has non-numeric user"; any non-zero UID passes, and 10000+ by convention also
+  avoids colliding with host accounts.
   <!-- pattern: { id: dkr-missing-user-directive, severity: critical, cwe: 250, check: deterministic } -->
   <!-- pattern: { id: dkr-non-root-user, severity: critical, cwe: 250, check: deterministic } -->
 - Use **`npm ci`** (and equivalents `pnpm install --frozen-lockfile`,
@@ -56,30 +59,45 @@ external_tools:
 - Add a `.dockerignore` excluding `.git`, `node_modules`, `.env`, `*.pem`, `*.key`,
   `target/`, `.terraform/`, `dist/`, `coverage/`.
   <!-- pattern: { id: dkr-dockerignore-exists, severity: high, check: llm } -->
-- Enable **BuildKit** (`DOCKER_BUILDKIT=1` or `# syntax=docker/dockerfile:1`) for
-  `--mount=type=secret` support and better cache isolation.
+- Build with **BuildKit** (default since Docker Engine 23; `DOCKER_BUILDKIT=1` on
+  older engines) so `RUN --mount=type=secret,id=<name>` is available for build-time
+  credentials. `# syntax=docker/dockerfile:1` selects the frontend and does **not**
+  enable BuildKit by itself.
   <!-- pattern: { id: dkr-build-with-buildkit, severity: low, check: llm } -->
 - Emit an **SBOM** (`docker buildx --sbom=true` / `syft`) and attach it to the
   image so downstream scanners can audit the dependency set.
   <!-- pattern: { id: dkr-sbom-emitted, severity: medium, check: llm } -->
-- Pin **apt** packages and clean lists in the same layer: `apt-get install -y
-  --no-install-recommends pkg=1.2.3 && rm -rf /var/lib/apt/lists/*`. Unpinned
-  installs make image contents non-reproducible.
+- Pin **apt** packages and clean lists in the same layer: `apt-get update &&
+  apt-get install -y --no-install-recommends pkg=1.2.3 && rm -rf
+  /var/lib/apt/lists/*`. The `update` must be in that same `RUN` — without it there
+  are no package lists; in an earlier layer it goes stale behind the build cache.
   <!-- pattern: { id: dkr-apt-version-pin, severity: medium, cwe: 1357, check: deterministic } -->
-- Set explicit `HEALTHCHECK` for long-running services and matching
-  `livenessProbe` / `readinessProbe` / `startupProbe` in K8s.
+- Set explicit `HEALTHCHECK` for long-running services, and separately set
+  `livenessProbe` / `readinessProbe` / `startupProbe` in K8s. Kubernetes never runs
+  the image's `HEALTHCHECK` — probes are the only mechanism there, so neither one
+  covers the other.
   <!-- pattern: { id: dkr-healthcheck-defined, severity: medium, check: llm } -->
-- Set resource `requests` and `limits` on every container (CPU and memory).
-- Drop all Linux capabilities then add back only what's needed:
-  `securityContext.capabilities.drop: [ALL]`.
-- Apply a seccomp profile (`RuntimeDefault` at minimum) and AppArmor / SELinux
-  where available.
-- Mark filesystem read-only: `readOnlyRootFilesystem: true`; use `emptyDir`
-  volumes for the few paths that must be writable.
-- Scan every image in CI (Trivy, Grype, Snyk, or your registry's scanner) and
-  fail builds on CRITICAL or HIGH severity findings.
+- Set resource `requests` and `limits` on every container (CPU and memory). Without a
+  memory limit, one container can exhaust the node and take down every pod scheduled
+  beside it — the limit is what bounds a runaway's blast radius to its own container.
+- Harden at the **container-level** `securityContext`
+  (`spec.containers[].securityContext`): `capabilities.drop: [ALL]` then add back only
+  what's needed, `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false`.
+  These three exist **only** at container level — under the pod's `spec.securityContext`
+  they are silently ignored while the manifest still applies, so the control vanishes
+  with nothing to show for it. Use `emptyDir` for paths that must stay writable.
+- Apply a seccomp profile (`seccompProfile.type: RuntimeDefault` at minimum) and
+  AppArmor / SELinux where available. This one — like `runAsNonRoot` and
+  `runAsUser` — may be set on the pod and inherited by its containers.
+- Scan every image in CI (Trivy, Grype, Snyk, or your registry's scanner) and triage
+  findings on severity, reachability and fix availability together. Fail the build on
+  fixable CRITICAL / HIGH findings; a **material vulnerability with no published fix
+  needs mitigation or a recorded risk acceptance, not an automatic pass** — "unfixable"
+  is remediation information, not a reason it stopped mattering.
   <!-- pattern: { id: dkr-image-scan-required, severity: high, check: llm } -->
-- Pull base images by SHA256 digest in production manifests, not by mutable tag.
+- Set `automountServiceAccountToken: false` on every workload that does not call the
+  Kubernetes API. The default mounts a real ServiceAccount token into the container,
+  so an RCE in an app that never needed cluster access still hands the attacker one.
 - For **multi-tenant** workloads (per-user/per-customer sessions on shared
   infra), isolate tenants at the **kernel boundary**: a separate VM — or
   gVisor / Kata — per tenant, never just separate containers on one shared
@@ -90,16 +108,20 @@ external_tools:
   authenticated broker API** that performs the few operations a client may
   request (start/stop *my* session). The client must never hold direct daemon
   or cluster access.
+- Consult `iam-best-practices` for cluster RBAC and the identity a workload runs as,
+  and `supply-chain-security` for base-image provenance. This skill owns the
+  container's own configuration, not what it inherits.
 
 ### NEVER
 - Run containers as root or with `privileged: true` / `allowPrivilegeEscalation:
   true` outside of explicit, audited system pods (e.g., CNI plugins).
-- Use **end-of-life base images**. As of mid-2026 this includes `node:< 18`,
-  `python:< 3.10`, `alpine:< 3.17`, `debian:< 11 (bullseye)`,
-  `ubuntu:< 20.04`, `centos:*`, `ruby:< 3.1`, and any non-LTS Node/Python
-  release. EOL images stop receiving security patches; a maintained
-  image with no public CVEs is still safer than an EOL one.
-  Pin via `endoflife.date/<runtime>` if the runtime is unfamiliar.
+- Use a base image that is **past its vendor's end-of-life date**, or any
+  non-LTS release of a runtime that ships an LTS line. EOL images stop
+  receiving security patches, so a maintained image with open CVEs is
+  still safer than an EOL one with none. Resolve the date against
+  `endoflife.date/<runtime>` rather than from memory — a version that was
+  supported when this rule was written may not be today. A dated snapshot
+  of the common runtimes is in `references/eol-base-images.md`.
   <!-- pattern: { id: dkr-eol-base-image, severity: critical, cwe: 1104, check: llm } -->
 - Mount the host docker socket (`/var/run/docker.sock`) inside an application
   container. It's effectively root on the host.
@@ -126,20 +148,32 @@ external_tools:
   remote script to a shell is arbitrary remote code at build time. Download,
   verify a pinned SHA-256, then execute.
   <!-- pattern: { id: dkr-no-curl-pipe-sh, severity: critical, cwe: 829, check: deterministic } -->
-- Use `latest`, `stable`, `slim`, or unversioned tags as the final image base —
-  builds become non-reproducible and quietly pick up CVEs.
+- Use an **unversioned** tag as the final image base — `latest`, `stable`, or a bare
+  variant like `python:slim` / `node:alpine`. Builds become non-reproducible and
+  quietly pick up CVEs. The *versioned* variants (`python:3.12-slim`,
+  `node:20-alpine`) are the recommended minimal bases: it is the missing version that
+  makes a tag mutable, not the variant name.
   <!-- pattern: { id: dkr-explicit-latest-tag, severity: high, check: deterministic } -->
-- Use `ADD <url>` to fetch remote resources during build (use `curl --fail` with
-  a checksum verify and `RUN` instead, or vendor the artifact).
+- Use `ADD <url>` to fetch a remote resource **unverified**. Either
+  `ADD --checksum=sha256:<hash> <url>` (Dockerfile frontend 1.6+), or `RUN curl
+  --fail` plus an explicit checksum step, or vendor the artifact.
   <!-- pattern: { id: dkr-no-add-remote, severity: medium, check: deterministic } -->
-- Disable `automountServiceAccountToken` when the workload needs the K8s API,
-  but DO disable it (`automountServiceAccountToken: false`) when it doesn't.
 - Use `hostNetwork: true`, `hostPID: true`, or `hostIPC: true` for application
   pods.
 - Run pods in the `kube-system` namespace, or any namespace without a
   `NetworkPolicy` and PodSecurity admission policy.
 
 ### KNOWN FALSE POSITIVES
+- A **builder stage** legitimately runs as root, installs a toolchain, and skips apt
+  version pins — it is discarded and never shipped. These rules target the *final*
+  stage.
+- `FROM scratch` and `FROM <earlier-stage>` are not unpinned bases: neither can carry
+  a tag, and the stage reference is pinned on its own `FROM` line.
+- A base-image CVE with no published upstream fix should not hold the build red
+  indefinitely — but route it to mitigation or a recorded exception rather than
+  dropping it, and re-check when the base image next moves.
+- `latest` in a `docker-compose.dev.yml` or a throwaway local build is not a
+  production reproducibility problem.
 - Operators that legitimately need cluster-admin access (kubelet, CSI drivers,
   CNI plugins) require elevated privileges; they belong in `kube-system` or a
   dedicated namespace with auditing, not in application namespaces.
@@ -178,42 +212,14 @@ tenant's escape compromises all of them. The container hardening flags
 blast radius is multi-tenant — isolate at the VM/kernel boundary, and never let
 a client touch the daemon directly.
 
-
-### Verify & lock (triaging a finding)
-
-A scanner/review hit (hadolint, trivy, a flagged Dockerfile/manifest line) is a
-*candidate*, not a confirmed bug. Confirm it against the **built artifact**, fix
-it, then lock it so the regression can't sneak back through CI.
-
-1. **Confirm it's real (build & inspect, don't just read the Dockerfile).** Build
-   the image and interrogate the runtime, not the source text — many findings are
-   false until proven on the artifact:
-   - *Root user*: `docker inspect -f '{{.Config.User}}' img` empty or `0`/`root`,
-     or `docker run --rm img id` reports `uid=0`. Real if it runs as root; FP if
-     `USER` is a numeric UID >= 10000.
-   - *`:latest`/unpinned or EOL base*: check the final `FROM` resolves to a
-     mutable tag (`latest`, `slim`, `stable`) or an EOL runtime instead of a
-     `@sha256:` digest.
-   - *Secrets in layers*: `docker history --no-trunc img` (or `dive`) shows a
-     token in `ENV`/`ARG`/`COPY`. Present in any layer = real, even if `--squash`'d.
-   - *`curl … | sh`*: an unpinned remote script piped to a shell in a `RUN`.
-   - *Privileged / host namespaces*: `docker inspect` / pod spec shows
-     `privileged`, `allowPrivilegeEscalation`, mounted `docker.sock`,
-     `hostNetwork/PID/IPC`, or a writable root FS (`readOnlyRootFilesystem` unset).
-   FP if the artifact already shows the hardened property, or it's a documented
-   system-pod exception (CNI/CSI, debug pod).
-2. **Fix, then lock with a regression test** (a CI config-test — dev's call on
-   unit vs. integration). Assert the property on the built image, e.g. `docker
-   inspect`/`docker run id` shows non-root USER >= 10000, the final base is digest-
-   pinned and not EOL, `docker history` contains no secret, root FS is read-only,
-   and no `privileged`/host namespaces; add a benign baseline that passes. A
-   hadolint or `trivy image --exit-code 1` gate counts. Commit it to CI so the
-   guard can't be silently dropped.
-
 ## References
 
-- `checklists/dockerfile_hardening.yaml`
+- `references/verifying-findings.md` — confirm or refute a finding, then lock it
+- `references/eol-base-images.md` — dated snapshot of EOL runtimes; check endoflife.date for the current answer
 - `checklists/k8s_pod_security.yaml`
+- The nine deterministic `dkr-*` checks live in the scanner
+  (`internal/tools/library_scanners.go`), not in a checklist file — run them with
+  `secure-vibe scan` or the `scan_dockerfile` tool.
 - [CIS Docker Benchmark](https://www.cisecurity.org/benchmark/docker).
 - [CIS Kubernetes Benchmark](https://www.cisecurity.org/benchmark/kubernetes).
 - [NIST SP 800-190](https://csrc.nist.gov/publications/detail/sp/800-190/final).

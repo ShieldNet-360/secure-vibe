@@ -7,33 +7,32 @@ applyTo: "**/*.cjs,**/*.go,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx,**
 
 # Serverless Security
 
-Lambda, Cloud Functions, and Azure Functions hardening: IAM scope, timeouts, secrets, event injection. Use when generating function code, serverless.yml, SAM templates, or the functions framework, or wiring API Gateway, EventBridge, SQS, or S3 triggers.
+What a function-as-a-service platform changes: an execution environment reused between invocations so /tmp and module globals outlive a request, an event envelope that is attacker-influenced whichever trigger delivered it, encrypted-at-rest configuration that the control-plane API still returns in cleartext, and concurrency as the boundary between an incident and a bill. Use when generating Lambda, Cloud Functions, or Azure Functions code, serverless.yml or SAM templates, or wiring API Gateway, EventBridge, SQS, or S3 triggers.
 
 ## ALWAYS
 
-- Give each function its own IAM execution role with the minimum permissions needed. Never share roles across functions; never reuse the bootstrap / developer role.
-- Set a concrete function timeout (≤ 30s for synchronous APIs, ≤ 15min for background jobs). Defaults like 6s or 900s are footguns in different directions.
-- Set reserved or provisioned concurrency limits per function to avoid bill blow-outs and to keep one noisy tenant from starving the rest of the account.
-- Pull secrets at cold-start from a secret manager (AWS Secrets Manager / GCP Secret Manager / Azure Key Vault) **with caching**, not from plaintext environment variables.
-- Validate every event payload against a schema before any code that touches it. Lambda doesn't care that the event arrived from "your" SQS queue — it could be a poison message.
-- Enable structured logging that redacts known secret patterns (delegate to the `logging-security` skill).
-- Enable X-Ray / OpenTelemetry tracing and CloudWatch / Cloud Monitoring alerts on error rate, throttle count, duration p95.
-- Use a VPC for functions that touch a private database or service; otherwise the function gets full outbound internet, which is rarely desirable.
+- Treat the **execution environment as reused**. The platform freezes it when the handler returns and thaws it for the next invocation, which may serve a different tenant. So a module-level global holding per-request state — a decrypted payload, an authorization decision, a tenant id, a connection bound to one caller's credentials — is visible to the next request. Cache only what is safe to share, and reset or scope everything else inside the handler.
+- Treat **`/tmp` as shared, persistent, and finite**. It is the only writable path, it survives across invocations in the same environment, and a fixed filename written for one user is readable by the next. Use a per-invocation subdirectory, delete it before returning, and never read back a path without having written it in the same invocation.
+- Validate the **whole event, envelope included**. The trigger's identity is not authentication: an S3 object key is chosen by whoever can PUT to the bucket, SQS message attributes and EventBridge `detail` are producer-supplied, and an API Gateway authorizer context is only as trustworthy as the authorizer. Validate against an explicit schema before any code touches the payload, and where a function has more than one trigger, check the source discriminant and route by allowlist.
+- Give each function its **own execution role** with only the permissions its stated job needs. `iam-best-practices` owns policy scope and the escalation paths; what is serverless-specific is one role per function, never shared, because a shared role gives every function the union of what any of them needs.
+- Set concurrency deliberately, and know which control you are reaching for. **Reserved** concurrency caps a function's parallel executions and is the denial-of-wallet control; **provisioned** concurrency pre-initialises environments to remove cold starts and *bills for them whether or not they are used*. Reserved capacity is also drawn from a shared account pool, so setting it per function is a decision about the account, not just that function.
+- Bound the **retry and failure path**. Asynchronous invocations are retried by the platform, so one poison event becomes repeated executions, repeated spend, and repeated side effects if the handler is not idempotent. Configure the retry count, the maximum event age, and a dead-letter queue or failure destination — and for a batch source, report partial batch failures rather than failing the whole batch.
+- Decide what the handler **returns on a message it could not process**. Returning success deletes the message and loses the data; raising on every message creates an infinite retry loop feeding a queue nobody drains. Both are silent.
+- Set a timeout that reflects the work, and know it holds a concurrency slot for its whole duration — which is what makes a long timeout an amplifier during an attack rather than merely a slow response.
 
 ## NEVER
 
-- Use `arn:aws:iam::*:role/*` (wildcard PassRole), `*:*` action/resource, or `iam:*` permissions on a function role.
-- Put secrets in environment variables in plaintext (use Secrets Manager references / `aws_lambda_function.environment` with `kms_key_arn`).
-- Pass user-controlled strings to `exec`, `os.system`, `child_process`, `subprocess.Popen(shell=True)` — function URLs become RCE shortcuts when someone shells out.
-- Trust the Lambda function URL or API Gateway resource as authentication. Function URLs with `AUTH_TYPE=NONE` are unauthenticated; require IAM, Cognito, or a Lambda authorizer.
-- Disable `aws_lambda_function.code_signing_config_arn` for production functions; sign and verify on deploy.
-- Use the `latest` image tag for container-image functions; pin by digest.
-- Use long-lived static AWS access keys to call AWS from Lambda — use the execution role.
-- Skip validation of S3 / SQS / EventBridge event payloads — assume any caller can post any shape, even if the trigger is "trusted".
+- Rely on **encryption at rest** to keep a configuration value secret. Encrypting a function's environment variables protects the stored bytes; the control-plane API that reads a function's configuration still returns them in cleartext to anyone with permission to call it, and they appear in the deploy artifact and the IaC state file. Fetch the secret from a secret manager at initialisation and cache it with a TTL, or store ciphertext and decrypt in the handler.
+- Expose a **function URL or HTTP trigger with authentication turned off** and treat the obscurity of the URL as the control. Every platform has an unauthenticated setting and every platform makes it the easy one. `api-security` owns what authenticating the endpoint means; the reference has the per-platform setting names.
+- Pass event-derived strings to a shell — `os.system`, `subprocess` with `shell=True`, `child_process.exec`. An S3 object key reaches a converter this way as readily as an HTTP parameter does; the trigger type does not change the sink.
+- Attach a **long-lived static access key** to a function to call its own cloud. The execution role already provides credentials, and a static key in the environment is the one credential the platform cannot rotate.
+- Put a function in a private subnet and assume it can still reach the services it needs. Network attachment is not an egress control — a subnet with a NAT route has full outbound internet — and a subnet *without* one cannot reach the secret manager, so the hardened function times out on its first initialisation.
+- Log the whole event. `print(json.dumps(event))` at the top of a handler publishes authorization headers, authorizer context and message attributes to the log group. `logging-security` owns the rule; this is the line that generates it.
 
 ## KNOWN FALSE POSITIVES
 
-- Custom CloudFormation / Lambda resource handlers (`cfn-response`) sometimes legitimately need broad permissions for short-lived setup.
-- Cold-start warmer hacks (pinging the function on a CloudWatch Events schedule) are not, themselves, a security issue.
-- Step Functions iterators with thousands of map states are not an "untracked concurrency" problem if the StateMachine has its own concurrency cap.
+- A **cold-start warmer** on a schedule is an operational choice, not a finding.
+- A function that legitimately needs elevated permissions for a **bounded setup task** — a custom infrastructure resource, a one-off migration — is not a least-privilege violation while it is gated and revoked on completion. A bootstrap role that survives bootstrap is a finding again.
+- A long timeout on a function whose work genuinely takes that long is correct. The finding is a timeout nobody chose, or one set to the platform maximum to avoid thinking about it.
+- Caching a secret, a client, or a database connection in a module-level global is the intended pattern and is why environment reuse exists. The finding is *request* state in the same place — and a cached secret still needs a TTL, or it outlives its rotation.
 

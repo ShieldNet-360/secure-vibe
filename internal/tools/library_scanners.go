@@ -659,7 +659,7 @@ var dockerfileChecks = []dockerfileCheck{
 		id:       "dkr-non-root-user",
 		severity: "critical",
 		title:    "Final USER is root (explicit or implicit)",
-		fix:      "Add `USER <non-root-uid>` near the end of the Dockerfile (uid >= 10000 satisfies K8s runAsNonRoot).",
+		fix:      "Add `USER <numeric-non-root-uid>` near the end of the Dockerfile. Use a number, not a name — K8s `runAsNonRoot` cannot verify a username and fails the container.",
 		pattern:  regexp.MustCompile(`(?im)^\s*USER\s+(?:0|root)\b`),
 	},
 	{
@@ -787,6 +787,12 @@ func (l *Library) ScanDockerfile(filePath string) (*ScanDockerfileResult, error)
 			// digest". Skip the rule when the line already pins to
 			// a digest or to an explicit non-latest tag.
 			if c.id == "dkr-pinned-base-digest" {
+				// `FROM scratch` and `FROM <earlier-stage>` carry no tag
+				// because there is nothing to pin, not because the
+				// author forgot.
+				if dockerfilePinExempt(ast) {
+					continue
+				}
 				if strings.Contains(line, "@sha256:") {
 					continue
 				}
@@ -884,7 +890,7 @@ func (l *Library) ScanDockerfile(filePath string) (*ScanDockerfileResult, error)
 			})
 			flagged[key("dkr-explicit-latest-tag")] = true
 		}
-		if !hasDigest && !hasTag && !flagged[key("dkr-pinned-base-digest")] {
+		if !hasDigest && !hasTag && !dockerfilePinExempt(ast) && !flagged[key("dkr-pinned-base-digest")] {
 			out.Findings = append(out.Findings, DockerfileFinding{
 				RuleID:     "dkr-pinned-base-digest",
 				Severity:   "high",
@@ -905,7 +911,7 @@ func (l *Library) ScanDockerfile(filePath string) (*ScanDockerfileResult, error)
 				Severity:   "critical",
 				Confidence: "confirmed",
 				Title:      "Final stage sets no USER — container runs as root by default",
-				Fix:        "Add `USER <non-root-uid>` (uid >= 10000) near the end of the final stage.",
+				Fix:        "Add `USER <numeric-non-root-uid>` near the end of the final stage. Use a number, not a name — K8s `runAsNonRoot` cannot verify a username and fails the container.",
 				Line:       final.Line,
 				Snippet:    snippet,
 			})
@@ -946,6 +952,47 @@ func lookupRawLine(lines []string, idx int) string {
 // looksLikeUntaggedFROM returns true if a FROM line has no `:` after
 // the image name. Used to disambiguate `FROM golang:1.22` (tagged,
 // accept) from `FROM golang` (untagged, flag).
+// dockerfilePinExempt reports whether the final stage's base is one that
+// cannot carry a tag or digest, so `dkr-pinned-base-digest` must not fire
+// on it. Two bases qualify:
+//
+//   - `scratch`, the reserved empty base. It is never pulled from a
+//     registry and has no tag or digest to pin.
+//   - a reference to an earlier stage in the same file (`FROM base`,
+//     where an earlier `FROM node:20@sha256:… AS base` declared it). The
+//     pin lives on that stage's own FROM line; repeating it here is not
+//     possible.
+//
+// Both are patterns container-security actively recommends, so flagging
+// them reports a `high` finding against a correctly-written Dockerfile.
+func dockerfilePinExempt(df *parsers.Dockerfile) bool {
+	if df == nil {
+		return false
+	}
+	final := df.FinalStage()
+	if final == nil {
+		return false
+	}
+	base := strings.TrimSpace(final.BaseImage)
+	if base == "" {
+		return false
+	}
+	if strings.EqualFold(base, "scratch") {
+		return true
+	}
+	for _, st := range df.Stages {
+		// A stage can only reference an alias declared before it, and
+		// this only ever runs against the final stage.
+		if st.Index == final.Index {
+			continue
+		}
+		if st.Alias != "" && strings.EqualFold(st.Alias, base) {
+			return true
+		}
+	}
+	return false
+}
+
 func looksLikeUntaggedFROM(line string) bool {
 	fields := strings.Fields(strings.TrimSpace(line))
 	for i, f := range fields {

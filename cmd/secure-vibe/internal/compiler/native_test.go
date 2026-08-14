@@ -210,3 +210,44 @@ func TestNativeSkillMDFrontmatterIsValidYAML(t *testing.T) {
 		}
 	}
 }
+
+// A skill's references/ directory has to travel with it. The SKILL.md
+// names those files so the agent knows they exist, and a name that
+// resolves to nothing is worse than no name at all — it sends the agent
+// looking for material the install never received.
+func TestNativeBundleShipsReferences(t *testing.T) {
+	skills := loadAllSkills(t)
+	outDir := t.TempDir()
+	if err := WriteNativeBundles(skills, outDir); err != nil {
+		t.Fatalf("WriteNativeBundles: %v", err)
+	}
+	checked := 0
+	for _, s := range skills {
+		refs := listReferences(s)
+		if len(refs) == 0 {
+			continue
+		}
+		checked++
+		for _, bundle := range DefaultNativeBundles {
+			dir := filepath.Join(outDir, bundle.Subdir, bundle.InstallPath, s.Frontmatter.ID)
+			body, err := os.ReadFile(filepath.Join(dir, "SKILL.md"))
+			if err != nil {
+				t.Fatalf("%s/%s: %v", bundle.Subdir, s.Frontmatter.ID, err)
+			}
+			for _, r := range refs {
+				if !strings.Contains(string(body), "references/"+r) {
+					t.Errorf("%s/%s: SKILL.md does not name references/%s",
+						bundle.Subdir, s.Frontmatter.ID, r)
+				}
+				p := filepath.Join(dir, "references", r)
+				if _, err := os.Stat(p); err != nil {
+					t.Errorf("%s/%s: SKILL.md names references/%s but the file was not shipped",
+						bundle.Subdir, s.Frontmatter.ID, r)
+				}
+			}
+		}
+	}
+	if checked == 0 {
+		t.Skip("no skill declares references/ yet")
+	}
+}

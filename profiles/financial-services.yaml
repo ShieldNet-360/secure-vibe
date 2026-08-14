@@ -21,7 +21,6 @@ skills:
   - container-security
   - iac-security
   - serverless-security
-  - compliance-awareness
   - iam-best-practices
 controls:
   - control_id: "PCI-DSS 3.5.1"

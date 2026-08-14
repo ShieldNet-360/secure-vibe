@@ -1,6 +1,6 @@
 {
   "id": "cicd-security",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "CI/CD Pipeline Security",
   "description": "Harden GitHub Actions, GitLab CI, and similar pipelines against supply-chain attacks, secret exfiltration, and pwn-request abuse. Use when authoring or reviewing workflow files, adding a third-party action, image, or script, wiring cloud or registry credentials into CI, or triaging a suspected pipeline compromise.",
   "category": "prevention",
@@ -17,11 +17,10 @@
     "*"
   ],
   "token_budget": {
-    "minimal": 1200,
-    "compact": 1500,
+    "minimal": 1350,
+    "compact": 1750,
     "full": 2200
   },
-  "rules_path": "checklists/",
   "related_skills": [
     "supply-chain-security",
     "secret-detection",

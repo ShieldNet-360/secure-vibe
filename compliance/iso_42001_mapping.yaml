@@ -41,4 +41,4 @@ controls:
   - id: "A.10.2"
     title: "Allocation of responsibilities with suppliers and third parties"
     description: "Security responsibilities for third-party AI components, models and dependencies are defined and the supply chain is assessed."
-    skills: ["supply-chain-security", "dependency-audit"]
+    skills: ["supply-chain-security"]

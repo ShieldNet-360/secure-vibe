@@ -1,30 +1,30 @@
 {
   "id": "logging-security",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "title": "Logging Security",
-  "description": "Prevent secret and PII leaks in logs, log injection, missing audit trails, and weak retention. Use when generating logger calls or structured-logging schemas, wiring log shippers, sinks, retention, and access controls, or specifying audit-logging requirements.",
+  "description": "Keep secrets and personal data out of logs at the call site rather than relying on redaction, neutralize log and field injection, record audit events that survive, and treat log read access as data access. Use when generating logger calls or structured-logging schemas, wiring log shippers, sinks, retention, and access controls, or specifying audit-logging requirements.",
   "category": "prevention",
   "severity": "high",
   "applies_to": [
     "when generating logger calls or structured-logging schemas",
     "when wiring log shippers, sinks, retention, and access controls",
+    "when granting access to a log store",
     "when reviewing requirements for audit logging"
   ],
   "languages": [
     "*"
   ],
   "token_budget": {
-    "minimal": 1000,
-    "compact": 1100,
-    "full": 2400
+    "minimal": 1100,
+    "compact": 1500,
+    "full": 1900
   },
-  "rules_path": "rules/",
   "related_skills": [
     "secret-detection",
     "error-handling-security",
-    "compliance-awareness"
+    "api-security"
   ],
-  "last_updated": "2026-07-02",
+  "last_updated": "2026-08-12",
   "sources": [
     "OWASP Logging Cheat Sheet",
     "CWE-532 — Insertion of Sensitive Information into Log File",

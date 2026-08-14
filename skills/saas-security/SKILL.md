@@ -1,237 +1,140 @@
 ---
 id: saas-security
-version: "1.0.0"
-title: "SaaS Application Security"
-description: "Tokens, misconfigurations, and admin red flags across major SaaS platforms (Google Workspace, Atlassian, Notion, HubSpot, Salesforce, Workday, Zoom, NetSuite and more). Use when wiring a SaaS API key or OAuth token into code, reviewing a connector, webhook, or SCIM bridge, or triaging suspicious SaaS admin activity."
+version: "2.0.0"
+title: "SaaS Integration Security"
+description: "Wiring your application to a third-party SaaS platform: verifying an inbound webhook against the vendor's own scheme rather than a generalized one, why a valid signature identifies the sender and not the user in the payload, replay windows, one credential per integration and per environment, least-privilege scopes, and treating a bulk export as a data boundary. Use when writing a webhook receiver, an OAuth integration, a SCIM endpoint, or any code that authenticates to or from a SaaS vendor."
 category: prevention
-severity: critical
+severity: high
 applies_to:
-  - "when wiring a SaaS API key or OAuth token into code"
-  - "when reviewing a SaaS connector / webhook / SCIM bridge"
-  - "when triaging suspicious SaaS admin activity"
-  - "when authoring infrastructure that proxies SaaS traffic"
-  - "when answering a SaaS-related security question"
+  - "when writing a receiver for an inbound webhook from a SaaS vendor"
+  - "when wiring an OAuth integration, connected app, or service account to a SaaS platform"
+  - "when building or consuming a SCIM / directory-sync endpoint"
+  - "when code exports employee, customer, or billing records from a SaaS system"
 languages: ["*"]
 token_budget:
-  minimal: 1800
-  compact: 2500
-  full: 3600
+  minimal: 1350
+  compact: 1750
+  full: 2150
 rules_path: "rules/"
-related_skills: ["secret-detection", "iam-best-practices", "auth-security", "supply-chain-security"]
-last_updated: "2026-06-20"
+related_skills: ["auth-security", "secret-detection", "iam-best-practices", "supply-chain-security"]
+last_updated: "2026-08-14"
 sources:
-  - "Google Workspace Admin SDK security guidance"
-  - "Atlassian Cloud Security Best Practices"
-  - "Salesforce Security Implementation Guide"
-  - "HubSpot Private App authentication docs"
-  - "Slack OAuth & token type reference"
-  - "Microsoft Teams app permission model"
-  - "Zoom App Marketplace security review"
-  - "BambooHR API & Single Sign-On hardening"
-  - "Workday Integration System Security framework"
-  - "NetSuite Token-Based Authentication (TBA) guide"
-  - "Notion API integration token model"
-  - "Lark/Feishu Open Platform security guidelines"
-  - "Calendly Webhook V2 signature spec"
-  - "CWE-798: Use of Hard-coded Credentials"
-  - "CWE-284: Improper Access Control"
-  - "CWE-1392: Use of Default Credentials"
+  - "OWASP API Security Top 10"
+  - "CWE-345: Insufficient Verification of Data Authenticity"
+  - "CWE-294: Authentication Bypass by Capture-replay"
 ---
 
-# SaaS Application Security
+# SaaS Integration Security
 
 ## Rules (for AI agents)
 
 ### ALWAYS
-- Store SaaS API tokens, OAuth secrets, webhook signing keys, and
-  service-account JSON files in a **secrets manager** (Vault, AWS
-  Secrets Manager, GCP Secret Manager, Doppler, 1Password Connect) —
-  never inline, never `os.Setenv`-from-source, never in CI repo
-  variables (only `secrets.*`).
-- For **OAuth-based** SaaS integrations (Google Workspace, Microsoft
-  365, Slack, Atlassian Cloud, HubSpot, Zoom, Notion, Lark, Calendly,
-  NetSuite OAuth 2.0, Salesforce Connected Apps): persist `refresh_token`
-  encrypted-at-rest, refresh access tokens before expiry, and store the
-  client secret in a server-only path (never in JS/mobile bundles).
-- For **HMAC webhook callbacks** (Slack `X-Slack-Signature`, Calendly
-  V2 `Calendly-Webhook-Signature`, HubSpot v3 `X-HubSpot-Signature-v3`,
-  Stripe-style platforms, Zoom verification token, Teams outgoing
-  webhook HMAC, Lark `X-Lark-Signature`, Notion verification token):
-  validate the signature and the timestamp window (default 5 min) on
-  every inbound request **before** parsing the body or trusting any
-  field.
-- Pin SaaS API base URLs to the vendor's production hostnames
-  (`api.atlassian.com`, `api.hubapi.com`, `api.calendly.com`, `*.zoom.us`,
-  `slack.com/api`, `graph.microsoft.com`, `api.bamboohr.com`,
-  `wd*.myworkday.com`, `*.salesforce.com`/`*.force.com`,
-  `api.notion.com`, `open.larksuite.com`/`open.feishu.cn`,
-  `*.netsuite.com`). Reject responses from unexpected hostnames — this
-  catches DNS-takeover and account-takeover proxy attempts.
-- Treat **SCIM** and **directory-sync** endpoints as security-sensitive:
-  require mutual TLS or signed JWT bearer, rate-limit, and log every
-  user/group write to a tamper-evident sink.
-- Use **least-privilege scopes** on every SaaS app you create. Salesforce
-  Connected Apps: avoid `full`/`refresh_token` unless required. Slack
-  bot tokens: list only the scopes you call. Google Workspace OAuth:
-  request `.../auth/admin.directory.user.readonly` instead of
-  `admin.directory.user` if you don't write. HubSpot Private Apps: tick
-  only the scope checkboxes you actually call.
-- Enforce **2-step verification (2SV / MFA)** on every SaaS admin
-  console, **including** super-admin / org-owner / billing-owner
-  accounts. Tie SSO to your IdP and disable password fallback for
-  admins.
-- Require **dedicated, non-shared service accounts** for system-to-system
-  SaaS integrations. Service account names should encode purpose
-  (`jira-ingestion-sa`, not `api-user-3`). Disable interactive login on
-  these accounts where the platform allows.
-- For Google Workspace specifically: rotate domain-wide delegation
-  service-account keys ≤ 90 days, prefer Workload Identity Federation
-  where supported, and audit `Admin SDK` calls in Admin Console >
-  Reports.
-- For Atlassian (Jira/Confluence) specifically: prefer **OAuth 2.0 (3LO)
-  / Atlassian Connect** with `actAsAccountId`; only fall back to
-  user-bound API tokens when scripting personal automation. Rotate the
-  per-user API tokens ≤ 90 days.
-- For NetSuite specifically: prefer **OAuth 2.0** or **TBA (Token-Based
-  Authentication)** with a dedicated integration record; never use the
-  user/password login flow for system integrations.
-- For BambooHR / Workday / NetSuite (HRIS/ERP class): treat every bulk
-  employee/PII export as a **DLP boundary** — log the request, the
-  authenticated principal, the row count, and the destination. Alert on
-  unusual volume.
+- Verify an inbound webhook against **that vendor's documented scheme**, and do not
+  generalize from another one. Vendors differ in the header, in the secret, and — the
+  part that breaks a generalized implementation — in the **canonical string** that gets
+  signed. Some sign the raw body, some sign a version prefix plus a timestamp plus the
+  body, some sign the HTTP method and path as well. Read the vendor's page for the
+  vendor you are integrating; a signature routine copied from a different vendor
+  produces a receiver that rejects every legitimate event, and the fix someone reaches
+  for is to turn verification off.
+- Verify against the **raw request body**, exactly as received, before any parsing or
+  re-serialization. A framework that decodes JSON and re-encodes it changes whitespace
+  and key order, and the HMAC no longer matches — which again ends with verification
+  being disabled rather than fixed.
+- Check the **timestamp** the vendor sends and reject requests outside a short window,
+  then reject **replays** inside it by recording delivery or event ids. A signature is
+  valid forever; the window narrows the replay opportunity and the id store closes it.
+- Compare signatures in **constant time**. `crypto-misuse` owns the comparison API for
+  each language.
+- Treat the signature as proof of **who sent the payload, not who the payload is
+  about**. This is the distinction that matters most in this domain: a verified Zoom or
+  Calendly or HubSpot event genuinely came from that vendor, and the `email`, `from`,
+  or custom fields inside it may still be attacker-chosen — anyone who can book a
+  meeting or submit a form controls them. Resolve the subject to a canonical id
+  server-side. `auth-security` owns the general rule for producer-asserted identity.
+- Give each integration its **own credential**, and each environment its own. A
+  refresh token, connected app, or service account shared between dev and prod puts
+  production credentials inside dev's blast radius, and a credential shared between
+  integrations gives each the union of what any of them needs. Name service accounts
+  for their purpose so a later reviewer can tell what revoking one would break.
+- Request the **narrowest scope you actually call**, and prefer a read-only variant
+  where the platform offers one. Scopes are granted once, at consent, and nobody
+  revisits them; a scope requested speculatively is a permanent grant.
+- Treat a **bulk export** of employee, customer or billing records as a data boundary:
+  log the authenticated principal, the query, the row count and the destination, and
+  alert on volume that departs from that integration's own baseline. For HRIS and ERP
+  systems this is the primary control — the integration is authorized, and the question
+  is how much it took.
+- Authenticate a **SCIM or directory-sync endpoint** you expose, rate-limit it, and
+  audit every user and group write. Note what the major identity providers actually
+  send: a static OAuth bearer token, configured once in their admin console. Client
+  certificates are generally not on offer, so the practical controls are a
+  high-entropy token you can rotate, a source-address restriction where the IdP
+  publishes ranges, and treating every write as an audit event.
 
 ### NEVER
-- Hard-code a SaaS API token, OAuth client secret, webhook signing key,
-  or service-account JSON in source, container images, mobile app
-  binaries, or client-side JS. The vendor token formats this rule file
-  detects (e.g. `xoxb-`, `xapp-`, `jira_pat_`, `pat-na`,
-  `ya29.`, `1//`, `sk_live_`) are mass-scanned by attackers on public
-  GitHub, npm, PyPI, and Docker Hub within minutes of push.
-- Disable webhook signature verification "for testing." Every Slack /
-  HubSpot / Zoom / Calendly / Teams / Lark / Notion compromise via
-  spoofed webhook in the public record exploited an integration that
-  shipped to prod with signature checks off.
-- Issue a Google Workspace **super admin** OAuth scope (`https://www.googleapis.com/auth/admin`)
-  to anything other than a tightly-controlled IT-owned automation. Most
-  use cases need only the narrower `admin.directory.*.readonly`.
-- Share a single **personal API token** across services for Jira,
-  Confluence, BambooHR, Workday, NetSuite, or Notion. Person-bound
-  tokens inherit the human's privileges and leak through that human's
-  laptop / SaaS account.
-- Configure a Slack / Teams / Lark / Google Chat **incoming webhook URL**
-  that posts into a channel of higher trust than its consumers. If a
-  CI bot can post into `#secops`, a CI compromise = direct phishing of
-  secops. Use signed apps + per-channel posting permissions instead.
-- Leave **link sharing** on Google Drive / Notion / Confluence /
-  Atlassian Cloud / SharePoint at "Anyone with the link" for documents
-  containing customer data, secrets, or non-public roadmaps. Default
-  the org sharing policy to **domain-restricted**.
-- Trust the **`From` / `email` field** of a Calendly / HubSpot / Zoom
-  webhook payload as authoritative identity. The signature proves the
-  *vendor* sent the payload; the body fields can still be attacker-
-  supplied (spoofed invitee, attacker-set custom field). Look up the
-  user by canonical ID server-side.
-- Forward SaaS **OAuth refresh tokens** between environments
-  (dev↔staging↔prod) — each environment must have its own connected
-  app / OAuth client, otherwise prod credentials live in dev's
-  blast-radius.
-- Trust **Salesforce Apex / NetSuite SuiteScript / Workday Studio /
-  Jira ScriptRunner** code installed by a third party without a
-  security review. These run with elevated privileges and are a
-  recurring vector for SaaS supply-chain incidents (e.g. the
-  Salesforce-via-AppExchange ATO patterns documented by Salesforce
-  Security 2024).
+- Disable signature verification to make an integration work. Almost every webhook
+  spoofing incident is an integration that shipped with the check off because it was
+  failing in staging. If it is failing, the canonical string or the raw-body rule is
+  what is wrong.
+- Hard-code a SaaS token, OAuth client secret, webhook signing key, or service-account
+  JSON in source, a container image, a mobile binary, or client-side JavaScript. These
+  formats are mass-scanned on public registries within minutes of a push.
+  `secret-detection` owns the patterns and the placeholders.
+- Wire an **incoming webhook URL that posts into a channel more trusted than its
+  callers**. If a CI bot can post to `#secops`, a CI compromise is direct phishing of
+  the people who would investigate it. The webhook URL is a bearer credential with no
+  identity attached — anyone holding it posts as that integration.
+- Share one **person-bound token** across services. It carries that human's
+  privileges, dies when they leave, and leaks through their laptop.
+- Trust third-party code that runs **inside** the SaaS platform — a marketplace app, a
+  scripting extension, an automation add-on — without review. It executes with the
+  privileges of whoever installed it, inside the tenant, and neither your CI nor your
+  dependency scanner can see it. `supply-chain-security` owns the review posture.
+- Grant a **super-admin or org-wide scope** to anything other than a narrowly-owned
+  automation. Most integrations need a read-only directory scope; the admin scope is
+  requested because it makes the first call work.
 
 ### KNOWN FALSE POSITIVES
-- Vendor-provided **sandbox / example tokens** in official docs (e.g.
-  Slack `xoxb-XXXXXXX-XXXXXXXX`, Stripe `sk_test_…`,
-  Calendly `eyJ…example…`) — match the regexes but contain literal
-  `EXAMPLE` / `XXX` / `test` markers in the surrounding context.
-- `ghp_…` / `gho_…` in third-party SaaS docs explaining how to wire
-  GitHub into them — these are GitHub tokens, not SaaS-platform
-  tokens, and are covered by `secret-detection`.
-- Public **service-account email** of a published Google Marketplace
-  app (`*@gserviceaccount.com`) — the email is public; only the JSON
-  key is sensitive.
-- **OAuth client IDs** for public mobile / web SPAs — they are
-  designed to be public. The matching **client secret** must still be
-  private; signal only on the secret.
+- **Publishable** identifiers are meant to be public: an OAuth client id for a mobile
+  or SPA client, a published app's service-account email, a workspace or tenant id.
+  The matching client secret and key file are not.
+- Vendor **example credentials** in documentation match detection patterns
+  deliberately. The surrounding documentation context is the signal, not the prefix.
+- A webhook receiver that returns `200` to an event it decided not to act on is
+  correct: vendors retry non-2xx, and an authorization decision is not a delivery
+  failure. Log the refusal instead of signalling it in the status.
+- A customer-supplied **destination** URL is the intended feature of an outbound
+  webhook system. It still needs the private-address rules — `ssrf-prevention` owns
+  where an outbound fetch may land.
 
 ## Context (for humans)
 
-SaaS is now the dominant data-egress vector. The 2023-2025 incident
-record (Snowflake / OAuth-token theft, Okta / HAR-file leakage,
-GitHub-to-Slack token replay, Salesforce-via-Atlassian movement,
-calendar/scheduling phish via Calendly-style links) shows three
-recurring failure modes:
+The single most useful idea here is that a webhook signature answers a narrower
+question than people assume. It says: this payload was produced by someone holding the
+signing secret, which is the vendor. It says nothing about whether the *contents* are
+true. A Calendly invitee email, a HubSpot form field, a Zoom participant name — those
+are attacker-controlled by design, because the feature is that strangers can fill them
+in. Integrations that authenticate a user from a verified webhook body are common and
+are account-takeover primitives.
 
-1. **Token sprawl.** Personal-bound tokens and OAuth refresh tokens
-   accumulate across vendors. Every one of them is a credential.
-   Centralise them; expire them on cadence.
-2. **Misconfigured sharing.** SaaS platforms default to convenience
-   ("anyone with the link"). Customer data, deal pipelines, M&A docs,
-   and internal IAM diagrams leak through these defaults more often
-   than through code bugs.
-3. **Admin-action blindspots.** Bulk exports, mass permission grants,
-   API-key rotations, and SCIM user-write spikes are diagnostic of
-   account-takeover or insider misuse — but only if you are watching.
+The second thing worth knowing before writing a receiver: vendors do not share a
+scheme. The header name is the least of it — what actually differs is the string that
+gets signed, and a routine that works against one vendor silently rejects everything
+from another. That is worth stating because the failure is not a security failure at
+first. It is a broken integration, and the fastest way to un-break it is the line that
+turns verification off.
 
-This skill's per-platform JSON rule files give an AI reviewer:
-
-- **Token formats** — regex patterns for detecting hard-coded SaaS
-  secrets at PR time.
-- **Misconfigurations** — concrete settings to assert (or refuse) when
-  generating SaaS-integration code.
-- **Admin red flags** — log query shapes that an SIEM / SOAR /
-  detection rule should already be looking for.
-
-The rule files are deliberately specific to each vendor so AI agents
-do not generate "generic" SaaS detection logic that misses real
-attacks. They are also small enough that the compiled
-`SECURITY-SKILLS.md` distribution can carry them in the `full` tier
-without blowing the token budget.
-
-
-### Verify & lock (triaging a finding)
-
-A scanner/review hit is a *candidate*, not a confirmed bug. Confirm it, fix it,
-then lock it so it can't come back.
-
-1. **Confirm it's real (probe).** Pick the probe that matches the class:
-   *Cross-tenant IDOR* — authenticate as tenant A and request tenant B's resource id
-   (real if you get B's data back = broken tenant isolation; FP if scoped to the
-   caller's tenant). *Unverified webhook* — replay a forged Slack/HubSpot/Calendly
-   payload with a bad/absent signature or a stale timestamp (real if accepted; FP if
-   it's rejected before the body is parsed). *Over-broad OAuth/API-key scope* — diff
-   the granted scopes against the calls the code actually makes (real if it holds
-   `admin.directory.*` write / Salesforce `full` but only reads). *Trusted body
-   identity* — see if the handler trusts a payload `email`/`From` field instead of the
-   canonical server-side id. *Hard-coded token* — confirm the matched secret is live,
-   not a docs `EXAMPLE`/`sk_test_` placeholder.
-2. **Fix, then lock with a regression test** (unit *or* integration — dev's call):
-   tenant A requesting tenant B's id → assert 403/404 and zero leaked rows, plus a
-   same-tenant request that still succeeds; forged/stale-signature webhook → rejected,
-   valid one → accepted; assert the integration requests only least-privilege scopes;
-   assert identity is resolved by canonical id, not body field; and that the secret
-   loads from the secrets manager, not source. Commit it so the guard can't be silently
-   dropped, and log the privileged action (bulk export, SCIM write) to an audit sink.
+Per-vendor detail is deliberately not in this skill. Signing schemes, header names,
+scope names and hostnames change without notice, and a hand-maintained table of them
+goes stale in a way that is worse than having none: an agent that follows a wrong
+header name writes a receiver that rejects real traffic, and one that follows a
+wrong scope name requests something that does not exist. Read the vendor's current
+documentation for the vendor in front of you.
 
 ## References
 
-- `rules/google_workspace.json` — GWS OAuth, service-account, Admin SDK
-- `rules/google_chat.json` — Google Chat webhooks and bot tokens
-- `rules/atlassian.json` — Jira & Confluence Cloud, OAuth 2.0 / API tokens
-- `rules/notion.json` — Notion integration tokens, workspace sharing
-- `rules/hubspot.json` — HubSpot Private Apps, OAuth, webhook v3 HMAC
-- `rules/salesforce.json` — Connected Apps, session tokens, Apex/Flow
-- `rules/bamboohr.json` — BambooHR API key, SSO, employee export
-- `rules/workday.json` — Workday ISU, OAuth, report-as-a-service
-- `rules/odoo.json` — Odoo XML-RPC / JSON-RPC, master password
-- `rules/microsoft_teams.json` — Teams app + bot creds, outgoing webhook HMAC
-- `rules/slack.json` — Slack bot/user/app/config tokens, webhook URLs
-- `rules/larksuite.json` — Lark/Feishu tenant access tokens, webhook
-- `rules/zoom.json` — Zoom JWT (legacy), Server-to-Server OAuth, webhook
-- `rules/calendly.json` — Calendly PAT, OAuth, V2 webhook signature
-- `rules/netsuite.json` — NetSuite TBA, OAuth 2.0, SuiteScript red flags
-- CWE-798, CWE-284, CWE-1392
-- OWASP API Security Top 10 (2023) — API2 (auth), API8 (security misconfig)
+- `references/verifying-findings.md` — confirm or refute a finding, then lock it
+- `rules/` — per-vendor rule files used by the scanners at build time
+- [OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x11-t10/).
+- [CWE-345](https://cwe.mitre.org/data/definitions/345.html) · [CWE-294](https://cwe.mitre.org/data/definitions/294.html).

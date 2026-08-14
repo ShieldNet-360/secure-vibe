@@ -15,9 +15,9 @@
     "*"
   ],
   "token_budget": {
-    "minimal": 860,
+    "minimal": 960,
     "compact": 1350,
-    "full": 3100
+    "full": 3200
   },
   "related_skills": [
     "secure-code-review",

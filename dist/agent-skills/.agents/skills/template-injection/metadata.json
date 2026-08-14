@@ -1,32 +1,31 @@
 {
   "id": "template-injection",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Template Injection (SSTI)",
-  "description": "Prevent server-side template injection: user input reaching a template compiler, double-render pipelines, sandbox escapes, and template-driven resource exhaustion. Use when rendering templates with user-influenced values (emails, PDFs, HTML, config), when a template string is assembled from user input, or when using Jinja2, Twig, Freemarker, ERB, Handlebars, or Go templates.",
+  "description": "User input reaching a template compiler rather than its context: the source-versus-values distinction, double-render pipelines, template names chosen by the caller, why a template sandbox is a mitigation and not a boundary, minimizing what the render context exposes, and template-driven resource exhaustion. Use when rendering templates with user-influenced values, when a template string or template name is assembled from input, or when a product lets users author templates.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [
-    "when rendering templates with any user-influenced value (email / notification bodies, PDFs, HTML, config)",
-    "when a template's source string is assembled or stored from user input",
-    "when using a template engine (Jinja2, Twig, Freemarker, Velocity, ERB, Handlebars, Go text/html-template, Thymeleaf, Razor, Liquid, Mako, Pug)",
-    "when reviewing a two-step render / re-parse pipeline"
+    "when rendering a template with any user-influenced value (email or notification bodies, PDFs, HTML, config)",
+    "when a template's source string, or the template's name or path, comes from input",
+    "when a product feature lets users author or edit templates",
+    "when reviewing a two-step render or re-parse pipeline"
   ],
   "languages": [
     "*"
   ],
   "token_budget": {
-    "minimal": 900,
-    "compact": 1300,
-    "full": 2500
+    "minimal": 1250,
+    "compact": 1750,
+    "full": 2100
   },
-  "rules_path": "rules/",
-  "tests_path": "tests/",
   "related_skills": [
-    "api-security",
     "frontend-security",
+    "api-security",
+    "file-upload-security",
     "llm-app-security"
   ],
-  "last_updated": "2026-07-02",
+  "last_updated": "2026-08-14",
   "sources": [
     "OWASP Testing Guide — Server-Side Template Injection (WSTG-INPV-18)",
     "PortSwigger — Server-Side Template Injection",

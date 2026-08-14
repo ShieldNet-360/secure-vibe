@@ -1,13 +1,14 @@
 {
   "id": "ml-security",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "title": "ML Model Security",
-  "description": "Model artifact loading (pickle vs safetensors), model and data poisoning, PII in training data, secrets in notebooks, and model provenance. Use when loading models from disk, a Hub, or S3, building pipelines that ingest user content for training, or writing training, evaluation, or notebook code.",
+  "description": "The model and data artifacts: checkpoint formats that execute code on load, provenance for a model you did not train, training-data poisoning and the ingestion controls that bound it, PII that survives into weights, and notebooks that commit their own output. Use when loading a model from disk, a Hub, or object storage, ingesting user content for training or fine-tuning, or writing training, evaluation, or notebook code.",
   "category": "prevention",
-  "severity": "high",
+  "severity": "critical",
   "applies_to": [
-    "when generating code that loads ML models from disk / Hub / S3",
-    "when generating data pipelines that ingest user content for training / fine-tuning",
+    "when generating code that loads an ML model from disk / a Hub / object storage",
+    "when generating data pipelines that ingest user or third-party content for training",
+    "when fine-tuning on data that contains personal or regulated information",
     "when generating ML notebooks or training / evaluation scripts"
   ],
   "languages": [
@@ -15,21 +16,20 @@
     "jupyter"
   ],
   "token_budget": {
-    "minimal": 700,
-    "compact": 900,
-    "full": 1800
+    "minimal": 1200,
+    "compact": 1700,
+    "full": 2050
   },
-  "rules_path": "rules/",
   "related_skills": [
+    "deserialization-security",
     "llm-app-security",
-    "secret-detection",
     "supply-chain-security",
-    "deserialization-security"
+    "secret-detection"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-14",
   "sources": [
     "NIST AI 100-2 (Adversarial Machine Learning)",
     "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
-    "CWE-502, CWE-1039, CWE-1395"
+    "CWE-502 — Deserialization of Untrusted Data"
   ]
 }

@@ -12,9 +12,9 @@ applies_to:
   - "when a verification result turns out wrong and the PoC or skill needs fixing"
 languages: ["*"]
 token_budget:
-  minimal: 860
+  minimal: 960
   compact: 1350
-  full: 3100
+  full: 3200
 related_skills: ["secure-code-review", "ssrf-prevention", "api-security", "security-regression-tests"]
 last_updated: "2026-07-09"
 sources:
@@ -58,6 +58,10 @@ sources:
   guidance was itself wrong (bad oracle, mis-mapped class, missing caveat) →
   record it with `propose_skill_update` so the knowledge is fixed, not just this
   run.
+- Once a verdict is **confirmed** and the fix lands, graduate the proof into a
+  committed regression test — `security-regression-tests` owns that step, including
+  how a timing delta or an out-of-band callback becomes something CI can run offline.
+  A live probe confirms a finding once; only the committed test keeps it fixed.
 
 ### NEVER
 - Send an attack payload at a host you are not explicitly authorized to test —
@@ -180,6 +184,7 @@ so the fix stays verified in CI — no PoC is wasted.
 
 ## References
 
+- `references/oracles-by-class.md` — which probe proves each vulnerability class, and the three signals that look like proof but are not
 - [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/).
 - [OWASP Top 10 2021](https://owasp.org/Top10/).
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security).

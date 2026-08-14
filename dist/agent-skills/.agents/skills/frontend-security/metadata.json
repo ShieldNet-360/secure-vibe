@@ -1,14 +1,16 @@
 {
   "id": "frontend-security",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "title": "Frontend Security",
-  "description": "Browser-side hardening: XSS, CSP, SRI, DOM clobbering, iframe sandboxing, Trusted Types. Use when generating HTML, JSX, Vue, or Svelte templates, setting response headers in a web app, or adding third-party script tags or CDN resources.",
+  "description": "Browser-side hardening: XSS and safe text binding, per-sink URL policy, DOM clobbering, nonce-based CSP, Trusted Types, subresource integrity, iframe capability minimization, postMessage validation, and where client state may live. Use when generating HTML, JSX, Vue, or Svelte templates, setting response headers in a web app, embedding third-party scripts or frames, or storing anything client-side.",
   "category": "prevention",
   "severity": "high",
   "applies_to": [
     "when generating HTML / JSX / Vue / Svelte templates",
     "when wiring up response headers in a web app",
-    "when adding third-party script tags or CDN resources"
+    "when adding third-party script tags, CDN resources, or embedded frames",
+    "when passing messages between windows, frames, or workers",
+    "when storing state client-side"
   ],
   "languages": [
     "html",
@@ -20,21 +22,23 @@
     "svelte"
   ],
   "token_budget": {
-    "minimal": 1000,
-    "compact": 1350,
-    "full": 2800
+    "minimal": 1650,
+    "compact": 2250,
+    "full": 2900
   },
-  "rules_path": "rules/",
   "related_skills": [
     "cors-security",
     "auth-security",
-    "logging-security"
+    "api-security"
   ],
-  "last_updated": "2026-07-03",
+  "last_updated": "2026-08-12",
   "sources": [
     "OWASP XSS Prevention Cheat Sheet",
     "OWASP Content Security Policy Cheat Sheet",
+    "OWASP DOM Clobbering Prevention Cheat Sheet",
+    "OWASP HTML5 Security Cheat Sheet",
+    "W3C Trusted Types specification",
     "CWE-79: Improper Neutralization of Input During Web Page Generation",
-    "MDN Trusted Types"
+    "CWE-346: Origin Validation Error"
   ]
 }

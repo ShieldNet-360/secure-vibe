@@ -12,7 +12,7 @@ secure-vibe list --category supply-chain
 ```
 
 Decide which skill IDs you want to ship. A typical baseline is:
-`secret-detection,dependency-audit,supply-chain-security,secure-code-review,api-security`.
+`secret-detection,supply-chain-security,secure-code-review,api-security`.
 
 ## 2. Generate one IDE file per tool you support
 

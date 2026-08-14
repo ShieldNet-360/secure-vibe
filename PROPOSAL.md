@@ -90,7 +90,7 @@ token_budget:
   full: 1800                       # tokens for full variant
 rules_path: "rules/"               # relative path to machine-readable rules
 tests_path: "tests/"               # relative path to test corpus
-related_skills: ["dependency-audit", "supply-chain-security"]
+related_skills: ["supply-chain-security", "secret-detection"]
 last_updated: "2026-05-12"
 sources:
   - "OWASP Secrets Management Cheat Sheet"

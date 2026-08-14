@@ -1,6 +1,6 @@
 {
   "id": "container-security",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "title": "Container Security",
   "description": "Hardening for Dockerfiles, OCI images, Kubernetes manifests, and Helm charts. Use when generating a Dockerfile or image build, writing Kubernetes, Helm, or Kustomize manifests, or reviewing container changes in a pull request.",
   "category": "hardening",
@@ -17,18 +17,17 @@
     "python"
   ],
   "token_budget": {
-    "minimal": 1800,
-    "compact": 2200,
-    "full": 3500
+    "minimal": 2400,
+    "compact": 3100,
+    "full": 4200
   },
-  "rules_path": "checklists/",
   "related_skills": [
     "iac-security",
     "secret-detection",
     "iam-best-practices",
-    "electron-security"
+    "supply-chain-security"
   ],
-  "last_updated": "2026-06-21",
+  "last_updated": "2026-08-12",
   "sources": [
     "CIS Docker Benchmark v1.6",
     "CIS Kubernetes Benchmark v1.9",

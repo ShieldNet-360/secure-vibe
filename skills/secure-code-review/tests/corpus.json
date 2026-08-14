@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "description": "Test corpus for the secure-code-review skill. Each fixture is a classic injectable code pattern this review checklist would flag; schema-driven means the runner smoke-validates shape while detect marks code that violates a NEVER (eval of user input, command injection, SSRF, SQL string-building) and ignore marks the safe form (allowlists, parameterized queries, no shell, validated outbound URLs).",
+  "description": "Test corpus for the secure-code-review skill. Schema-driven: the runner smoke-validates fixture shape, while `detect` marks code violating a NEVER this skill owns — a shell or evaluator parsing user input, a path built from input without canonicalization, or cardholder data persisted locally. Query building and outbound fetches are graded by database-security and ssrf-prevention respectively.",
   "fixtures": [
     {
       "id": "eval-user-input",
@@ -15,28 +15,34 @@
       "reason": "User input is concatenated into a shell command run by child_process.exec; 'host=8.8.8.8; rm -rf /' executes attacker commands. Violates the NEVER 'Pass user input directly to child_process'. CWE-78 OS Command Injection."
     },
     {
-      "id": "ssrf-unvalidated-url",
-      "text": "import requests\nfrom flask import request\n\n@app.route('/fetch')\ndef fetch():\n    target = request.args.get('url')  # e.g. http://169.254.169.254/latest/meta-data/\n    return requests.get(target).text",
-      "expected": "detect",
-      "reason": "An attacker-supplied URL is fetched server-side with no scheme/host allowlist, letting them reach internal services and the cloud metadata endpoint. Fails the ALWAYS 'Validate input at the trust boundary'. CWE-918 SSRF."
-    },
-    {
       "id": "ping-host-allowlist",
       "text": "const { execFile } = require('child_process');\nconst net = require('net');\n\napp.get('/ping', (req, res) => {\n  const host = req.query.host;\n  if (net.isIP(host) === 0) return res.status(400).send('invalid');\n  execFile('ping', ['-c', '1', host], (err, stdout) => res.send(stdout));\n});",
       "expected": "ignore",
       "reason": "Input is validated to be a literal IP, and execFile passes args as a vector with no shell, so no metacharacters are interpreted. Follows the ALWAYS input-validation rule; no command injection. CWE-78 mitigated."
     },
     {
-      "id": "parameterized-query",
-      "text": "from flask import request\n\n@app.route('/user')\ndef get_user():\n    uid = request.args.get('id')\n    cur.execute('SELECT name, email FROM users WHERE id = %s', (uid,))\n    return jsonify(cur.fetchone())",
-      "expected": "ignore",
-      "reason": "Uses a parameterized query (bound placeholder), so user input cannot alter SQL structure. Follows the ALWAYS 'Use parameterized queries' rule; no SQL injection. CWE-89 mitigated."
+      "id": "pan-cvv-storage-detect",
+      "text": "async function saveCard(req) {\n  // store card so we can re-bill the customer\n  await db.payments.insert({\n    userId: req.user.id,\n    pan: req.body.cardNumber,\n    cvv: req.body.cvv,\n    expiry: req.body.expiry,\n  });\n}",
+      "expected": "detect",
+      "reason": "Stores the full PAN and CVV in the application database, violating NEVER 'Store payment card numbers, CVVs, or full magnetic-stripe data in your own database'. CWE-311 (Missing Encryption of Sensitive Data)."
     },
     {
-      "id": "ssrf-allowlisted-fetch",
-      "text": "import requests\nfrom urllib.parse import urlparse\nfrom flask import request\n\nALLOWED = {'images.example.com', 'cdn.example.com'}\n\n@app.route('/fetch')\ndef fetch():\n    target = request.args.get('url')\n    p = urlparse(target)\n    if p.scheme != 'https' or p.hostname not in ALLOWED:\n        return 'forbidden', 403\n    return requests.get(target, timeout=5).text",
+      "id": "pan-cvv-storage-ignore",
+      "text": "async function saveCard(req) {\n  // classification: PCI — card data never touches our DB\n  const token = await stripe.tokens.create({ card: req.body.card });\n  // CVV is used once for tokenization and never persisted\n  await db.payments.insert({\n    userId: req.user.id,\n    cardToken: token.id,\n    last4: token.card.last4,\n  });\n}",
       "expected": "ignore",
-      "reason": "Outbound URL is constrained to https and a host allowlist before the request, blocking access to internal/metadata addresses. Follows the ALWAYS trust-boundary validation rule; SSRF mitigated."
+      "reason": "Sends card data to a tokenization service and persists only an opaque token plus last4, with the CVV never stored. Satisfies the tokenization rule and the classification-comment rule."
+    },
+    {
+      "id": "path-traversal-join",
+      "expected": "detect",
+      "text": "app.get('/download', (req, res) => { const p = path.join('/var/app/exports', req.query.name); res.sendFile(p); });",
+      "reason": "The caller-supplied segment is joined onto a trusted base with no canonicalization, so `../../etc/passwd` escapes the export directory (CWE-22). path.join normalizes separators; it does not confine the result."
+    },
+    {
+      "id": "path-traversal-resolved-and-confined",
+      "expected": "ignore",
+      "text": "const BASE = fs.realpathSync('/var/app/exports'); app.get('/download', (req, res) => { const p = fs.realpathSync(path.resolve(BASE, req.query.name)); if (!p.startsWith(BASE + path.sep)) return res.status(400).end(); res.sendFile(p); });",
+      "reason": "Resolved to a real absolute path first, then confined to the base directory — the canonicalize-then-check order, which also closes the symlink case a string check misses."
     }
   ]
 }

@@ -1,32 +1,31 @@
 {
   "id": "secret-detection",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "title": "Secret Detection",
-  "description": "Detect and prevent hardcoded secrets, API keys, tokens, and credentials in code. Use before every commit, when reviewing code that handles credentials, and when writing configuration files or .env templates.",
+  "description": "Keeping credentials out of source, and what to do once one is in: rotate before removing, because deleting the line does not un-leak it. Covers where a secret may live, safe .env templates, why a client-reachable config value is public, and running a scanner rather than eyeballing for patterns. Use when writing code that reads a credential, creating config or .env templates, before committing, or after discovering a secret in a repository.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [
-    "before every commit",
-    "when reviewing code that handles credentials",
-    "when writing configuration files",
-    "when creating .env or config templates"
+    "when generating code that reads or passes a credential",
+    "when creating .env, config templates, or CI secret wiring",
+    "before committing, and when reviewing a diff that touches credentials",
+    "after finding a credential in source, history, or a log"
   ],
   "languages": [
     "*"
   ],
   "token_budget": {
-    "minimal": 950,
-    "compact": 1400,
-    "full": 2700
+    "minimal": 1150,
+    "compact": 1700,
+    "full": 2050
   },
-  "rules_path": "checklists/",
-  "tests_path": "tests/",
   "related_skills": [
-    "dependency-audit",
-    "supply-chain-security",
-    "saas-security"
+    "logging-security",
+    "cicd-security",
+    "container-security",
+    "supply-chain-security"
   ],
-  "last_updated": "2026-07-02",
+  "last_updated": "2026-08-14",
   "sources": [
     "OWASP Secrets Management Cheat Sheet",
     "CWE-798: Use of Hard-coded Credentials",

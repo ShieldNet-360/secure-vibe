@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "version": "2026.08.11.1",
-  "released_at": "2026-08-11T00:00:00Z",
-  "signature": "ed25519:nd1pNLDvz34IL+KlC4dr60FHrtlDkzJ3oi/tBVoex7ywXBKG1s+jYr00HQ4+G8+i9NVvk3aAFaHaOsXLF8kIBw==",
+  "version": "2026.08.14.1",
+  "released_at": "2026-08-14T00:00:00Z",
+  "signature": "TBD",
   "public_key_id": "vibe-guard-release-2026-06",
   "description": "Root manifest with SHA-256 checksums for every distributable file. Ed25519 signature is applied out-of-band at release time (see SIGNING.md).",
   "files": [
@@ -14,8 +14,8 @@
     },
     {
       "path": "compliance/iso_27001_mapping.yaml",
-      "sha256": "5c03bd29822b39de8b9488cf5b2f53f5c821b9fe5dba6527865cfb95967fd1ee",
-      "size": 5527,
+      "sha256": "fe106ebda2164ea4c14ac3bdc721fd4d6b34fb08589cdf8b80874d976a5fb1f8",
+      "size": 5507,
       "action": "unchanged"
     },
     {
@@ -32,14 +32,14 @@
     },
     {
       "path": "compliance/iso_42001_mapping.yaml",
-      "sha256": "b9d1cc17ce653a2b6854a028300b090494296f25e818218a3e26ffc59c51f044",
-      "size": 2812,
+      "sha256": "0c4284b80da67979c510ada2dadb120a7c622fc1473ee5536a3cd5c5417a1ce9",
+      "size": 2792,
       "action": "unchanged"
     },
     {
       "path": "compliance/pci_dss_mapping.yaml",
-      "sha256": "0ec365a11550963af0ba7817802ebf465da42f5e12d1eee8bfc0e30ea41d5ba5",
-      "size": 3739,
+      "sha256": "2e8aa5fb53db9c2e89b0bc9fd65be1d1bba9912cb18d23b8fc381dbcf2287fdc",
+      "size": 3761,
       "action": "unchanged"
     },
     {
@@ -50,8 +50,8 @@
     },
     {
       "path": "dictionaries/attack_techniques.yaml",
-      "sha256": "5020b59d3cb2d699c55d976fbf5942cfcf6372ce34514794abe3299a37d95546",
-      "size": 8229,
+      "sha256": "62a764f2c75e48fc9622f5fef5ede5685f4fe9d2281fe226238a3c6b9090b713",
+      "size": 8129,
       "action": "unchanged"
     },
     {
@@ -74,1448 +74,2048 @@
     },
     {
       "path": "dist/.clinerules",
-      "sha256": "c56fa46494dd3c1257f878758038ffed2711fd249ce6a4b233c9225e454ab398",
-      "size": 12745,
+      "sha256": "a1edb9ee3c5c76e5fd27c39259d80ea136940d46ff6df2ceed01995b4ee2089c",
+      "size": 15903,
       "action": "unchanged"
     },
     {
       "path": "dist/.cursorrules",
-      "sha256": "8d069f101ee884d5094ae9bd855f824cebf7c8426584abdcc0cd83fec23bc8ec",
-      "size": 12736,
+      "sha256": "cb9f6a7db4f49fd8b6c7e2c27cdc1a5814eb4f11a3fb0fd5d1c0d6062127f000",
+      "size": 15894,
       "action": "unchanged"
     },
     {
       "path": "dist/AGENTS.md",
-      "sha256": "0d22fbf68ea9dd263eee4c372ddee4fbd4e26625fdc06a78f802b2086e4d2e2d",
-      "size": 12691,
+      "sha256": "2e2e1805e245c72edf8209838416dcad8a576d3eb82210de0532846dd3a85bbb",
+      "size": 15849,
       "action": "unchanged"
     },
     {
       "path": "dist/CLAUDE.md",
-      "sha256": "8beb785511392c1ed9f7d79e1202aa985f0c3f0f8739a55519c05b4639e7825a",
-      "size": 12681,
+      "sha256": "470ed2f8d5eba0e8d0b448e6800e94ee5a530100cedbb6d862b7e123464f4b90",
+      "size": 15839,
       "action": "unchanged"
     },
     {
       "path": "dist/SECURITY-SKILLS.md",
-      "sha256": "1cf7057acf3b74d6e59a1c30e37ddd1cf8bf177b81de12bf19346646446ff89c",
-      "size": 135897,
+      "sha256": "89638580abbab6eb345f8de7361881e9e9dbf89b1223bc4e8206f2a535322f3e",
+      "size": 183122,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/api-security/SKILL.md",
-      "sha256": "19380cc2f56eb17f1464dd12c729eec1e8092a7d844f78a9be916388f87d84ab",
-      "size": 6300,
+      "sha256": "94d50f7387e477ca7e788e3d09f1399280ffecc1a4dd51979443626d87bb6536",
+      "size": 4615,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/api-security/metadata.json",
-      "sha256": "e12b5682919a5c79e5707c2d9be73705dd857ce5fb9e091f72cf74a3d678852b",
-      "size": 1076,
+      "sha256": "92ef2603ee887a4dcee6e191456664e5b11b66d0bcddcc7c48a2c25988f671e1",
+      "size": 1105,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/api-security/references/verifying-findings.md",
+      "sha256": "3cafabce7084517480caa074473df2c63ca42c533f09c7ab78c2a0150ffec5ca",
+      "size": 2236,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/auth-security/SKILL.md",
-      "sha256": "0a96c08ed6284cc8b8d9ef015ce52038424ecc9a3200f13d269928499e319215",
-      "size": 3940,
+      "sha256": "db2b60eb95b2b53ff2aff3164a7d74e51fff345fd9445ee5442c3ea114031338",
+      "size": 6779,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/auth-security/metadata.json",
-      "sha256": "5d7bc56d90056feae6ad7e28c081f9014cc3a4589918540c213bd8e637bd655b",
-      "size": 1212,
+      "sha256": "7826d2488c998e08084bd7b3510ac7136e7baecf2490ddf239bd40652f299e14",
+      "size": 1565,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/auth-security/references/verifying-findings.md",
+      "sha256": "287f30e4efadf0f3f0d5a2e7a29b819e369d553289b22299474f458dbe91d4a7",
+      "size": 4338,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/cicd-security/SKILL.md",
-      "sha256": "49cc38cb29c045401f8531c8d87f01302dd27b3040ae2e4e6fdbb53139132268",
-      "size": 4555,
+      "sha256": "72e7608868db0fcc95893dbcf4710414e3ca95d4d33f1b873725f94ef72b652b",
+      "size": 5751,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/cicd-security/metadata.json",
-      "sha256": "380d38f038a1babd80df62967a71a72e5650105332ffd08f95357dccd203e1df",
-      "size": 1345,
+      "sha256": "983e97544435ada373bddc38efb7b7c826e19c9c6f1dbbaa6179e4b1eae87c3e",
+      "size": 1314,
       "action": "unchanged"
     },
     {
-      "path": "dist/agent-skills/.agents/skills/compliance-awareness/SKILL.md",
-      "sha256": "a6152ff54baa7f1df4140d2b5cf6873a82e703f2c946e54ad004a0fa3c7167f3",
-      "size": 2424,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/compliance-awareness/metadata.json",
-      "sha256": "d9fd979ad95817fda263ed53494201d91c9d2bff99d647908f55f5d6d842846f",
-      "size": 1032,
+      "path": "dist/agent-skills/.agents/skills/cicd-security/references/verifying-findings.md",
+      "sha256": "632a3b67eb08b48dc294357eb04bfdf6e6d088ea5fdc3168c3b67c5c48881f57",
+      "size": 3879,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/container-security/SKILL.md",
-      "sha256": "facbc57d51658488392f35c6b00b124e05acf3beb6bdf1d93256936dd4601775",
-      "size": 7339,
+      "sha256": "7c19229930d741edcb8cf8e28832a11fe68a62e0cbd3c76e62579a8e54de2fb6",
+      "size": 10216,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/container-security/metadata.json",
-      "sha256": "ed5cd0898a3afe1ef7685dace97c602bdfd49406fc103eb7c9f765cf70004e13",
-      "size": 1089,
+      "sha256": "a2398bafc8eb75f7a0ea6b0de5fcb281da568edb1096bdfc349d4fbd0566ccea",
+      "size": 1062,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/container-security/references/eol-base-images.md",
+      "sha256": "bec1257d369342a9e8e238f374fb3d0f51d7ab3444541dc713f16ba3ad2cf485",
+      "size": 1644,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/container-security/references/verifying-findings.md",
+      "sha256": "78286b48da35c98b276a0cf4ecbbb70c04d4cfaea7dc006f575ee223d0b7b5fe",
+      "size": 3962,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/cors-security/SKILL.md",
-      "sha256": "ab65bd745643f19e538604f89d9a164daab0551a54b370a17fd99ac048582b95",
-      "size": 3482,
+      "sha256": "8407a8b5123d88250e986703f34f52211bcd44e1603f594882c9e5e564c2c2a1",
+      "size": 5055,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/cors-security/metadata.json",
-      "sha256": "f2aa5cab8cf5d0a129880f5c07dc275c1d9fd1e26b5ef9a72b3d26d492355660",
-      "size": 1056,
+      "sha256": "d8c0bd2884c3f5f30a591657c36783190440e3d308984ff04b93dccdb77592ab",
+      "size": 1040,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/cors-security/references/verifying-findings.md",
+      "sha256": "712788a38e4deb038b08849e92d4a6082d1850f32b677e63680e4ad2e39e6ef8",
+      "size": 3778,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/crypto-misuse/SKILL.md",
-      "sha256": "5fe548fbfef51939b2052571ab1f190ed94780f989d2137a28e47a50b1e5e569",
-      "size": 3473,
+      "sha256": "f5c4bde3f302a34cc5c046ec2f6f0bdecfd6d56ada7b19070659f9651cb53bce",
+      "size": 7168,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/crypto-misuse/metadata.json",
-      "sha256": "8779d197557de4a80c2314c98627ae42f6c7448b36bb9d80fab0584ff0cd9255",
-      "size": 1063,
+      "sha256": "c9603e1d1f35c635a5268e8e767a5c4b33ca64cc857175019d4f4abb6ee2356b",
+      "size": 1113,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/crypto-misuse/references/verifying-findings.md",
+      "sha256": "73146b334d32222af1986c41cb8faf43c94c705cab7b4c47cb0f48b7b5cbb927",
+      "size": 4833,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/database-security/SKILL.md",
-      "sha256": "3d82db91cb6f196ea13e4ba787f488ca3a3bc9ae413afb233043325a3dcdd958",
-      "size": 3664,
+      "sha256": "5fcb044a91fc6db5c875857bf9f190503c6d2bc4d43da44c714271e62707e6fd",
+      "size": 6783,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/database-security/metadata.json",
-      "sha256": "8e91fec346fcab0e07bce3065dda3ec6b5d1812a705bd0e40e0519005b9201d9",
-      "size": 1234,
+      "sha256": "8c26d30346e98e1dd2d0bada55dd187a520c4cd49bf3eeaa1e7af1ee650bde0d",
+      "size": 1427,
       "action": "unchanged"
     },
     {
-      "path": "dist/agent-skills/.agents/skills/dependency-audit/SKILL.md",
-      "sha256": "6b08d7ec573aaa05b819f21a7196108bd465a0ac775dfa6757d1d72c25cfb666",
-      "size": 3390,
+      "path": "dist/agent-skills/.agents/skills/database-security/references/orm-safe-query-examples.md",
+      "sha256": "e61446ab38261bfef60f6a53d732e4736c458ff6715ffa9a56d4cf50408a3106",
+      "size": 4806,
       "action": "unchanged"
     },
     {
-      "path": "dist/agent-skills/.agents/skills/dependency-audit/metadata.json",
-      "sha256": "f33688a86373b9f8092dedf7ac831e94753fb23056c96e6fe2d0765e3c99a9d7",
-      "size": 1097,
+      "path": "dist/agent-skills/.agents/skills/database-security/references/verifying-findings.md",
+      "sha256": "6346eaddd3cf9ce391005c123b82242ddb5d6f6a018a2a9e5ddf543d8bdd7d38",
+      "size": 2331,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/deserialization-security/SKILL.md",
-      "sha256": "e96f0f510079545e1ef2cdd6112dfb11eaa112e6b712d3487b67df882f4cd2c7",
-      "size": 4707,
+      "sha256": "51015c1f501c29523543ba73093f241ad62ef54d062a28c9b38caf94afec5b71",
+      "size": 4602,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/deserialization-security/metadata.json",
-      "sha256": "105a799e2f604d23c556f64a07b0d981333147385631c9ed29d18758f0264256",
-      "size": 1352,
+      "sha256": "bff5fcb3a7d1d8d55f587b0dc7a9db7ffc8a39c9d49c7d37251107639d7ddefb",
+      "size": 1450,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/deserialization-security/references/dotnet.md",
+      "sha256": "69eb37f79e26d6436ea0cf7c7414f6ee499fcc9f10e0e5675047bccc20402ea2",
+      "size": 1945,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/deserialization-security/references/java.md",
+      "sha256": "2fc5d75622dd04c42db73e2b58837602d4346dafbdda14ab0f90545ba1f6803e",
+      "size": 3581,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/deserialization-security/references/php-ruby.md",
+      "sha256": "58e3a16fb2a8bac1afc43b7e09f2e7f4faf8266048896c776231cf1fae0ad62c",
+      "size": 2481,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/deserialization-security/references/python.md",
+      "sha256": "f4ecbce36c70abf6acf24be5b65a7ea9a8a3c4a300c012744fd58f787e6c11b1",
+      "size": 2670,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/deserialization-security/references/verifying-findings.md",
+      "sha256": "fae1d51d7bc452bb0cff8dc7d9681bd9fec6752edec7a379fcd6a106fa7e9405",
+      "size": 3764,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/deserialization-security/references/xml.md",
+      "sha256": "7f79802793d40c550b5db156237dfde55b1dd8286207815e5745c1f8b2bde1d0",
+      "size": 3409,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/dynamic-verification/SKILL.md",
-      "sha256": "24c9c40ac48cf24a100035eafd140d895f8c96d1d914effd7ebd02e4fe59d3bf",
-      "size": 4648,
+      "sha256": "19b0ce3fd5d7937589972dc9b7447e8dfd28e7131ec9e5ecd4d0aef5a1a16d4b",
+      "size": 5076,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/dynamic-verification/metadata.json",
-      "sha256": "9c989d905c505cfe6002dea5213962334bb46c241af75a7c63757e9ddc65b923",
+      "sha256": "7d43bc5b76975a15fcb24071f9f6dfb904a7abc7527b8ed12ba3d97ab5a3afa8",
       "size": 1191,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/dynamic-verification/references/oracles-by-class.md",
+      "sha256": "a8f08d79b572d919593ecfed2af5df9e1e8643143d2bc2feacab4317ccb589b8",
+      "size": 4524,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/electron-security/SKILL.md",
-      "sha256": "7aa9e55170658ed2ea3918dd5ff26589a37df80c4d8ceb5ee46b0025ae05b5d2",
-      "size": 6489,
+      "sha256": "e803050dc7d7de43d65655fdc272b47e1ee575c26d61603709bb096f99d85c2e",
+      "size": 7910,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/electron-security/metadata.json",
-      "sha256": "0a53bc94e0098119bff7dc4b970a51f6de43e6c8e0de6e76e58e69164d523c87",
-      "size": 1428,
+      "sha256": "1deb53c3cec2a4e1f17908ddc92dbf0e70f4fd82f4c0f72410e6cbe37b8e54a3",
+      "size": 1521,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/electron-security/references/electron-hardening.md",
+      "sha256": "4f43b281ae1b3ba054cfe093e86fc4713128233ed6557b794c8d41510ff5a95f",
+      "size": 4627,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/electron-security/references/verifying-findings.md",
+      "sha256": "92926011fb74e9236ca3e4891352622bf650f39fb72718a1aaf66aee21dde0eb",
+      "size": 4345,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/error-handling-security/SKILL.md",
-      "sha256": "e9421fa0c427cd3d2d155debad40e490f32ae1e284ce1ebfd8ef96d3f533bfc0",
-      "size": 3415,
+      "sha256": "b9bb785d37e76ae685ea429868ed858ced242a3a1fc3e2abab6d25a7f890f681",
+      "size": 4505,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/error-handling-security/metadata.json",
-      "sha256": "0a22df833e0e7aa31a70ef80a2d98006877cc5e00d6950e2f46e872895a6858c",
-      "size": 1063,
+      "sha256": "31d8b3a3b43c166189e24c90adc0e3704709772192f15b9c841b690f5a3f9b7b",
+      "size": 1214,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/error-handling-security/references/framework-error-pages.md",
+      "sha256": "76eb9db30f715d52b78a19beaa68f6e44c779c2d2db68ee9e2368a2a8c452093",
+      "size": 3863,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/error-handling-security/references/verifying-findings.md",
+      "sha256": "20de08015d12490b4935a5804268a30d30603670fb35a8ceaca3beee2f304888",
+      "size": 3206,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/file-upload-security/SKILL.md",
-      "sha256": "a89218d2bee52469e7da14b561ab91751241db54bc560fbfd55fd68624fdbeb4",
-      "size": 4943,
+      "sha256": "5146a1271bad662ec100d5481f1818af3509824e614ca7643453276188792b6d",
+      "size": 6535,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/file-upload-security/metadata.json",
-      "sha256": "152f21d075b8d1e44b600f9c3f59c8471cdee8ad2a6073b988f9b0c0f26b16a6",
-      "size": 1244,
+      "sha256": "064dc817a358c0d1532ce94a0ab100c95b72bf117ff081a82b9d67c46e0450e4",
+      "size": 1423,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/file-upload-security/references/direct-upload.md",
+      "sha256": "388bd818708d59fdfe255596dacec58478d966394ee75ac0e40b4439648fd0e1",
+      "size": 3112,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/file-upload-security/references/format-handling.md",
+      "sha256": "a778c30b6a57593173e298ff1cc410f70fd46ca79181fe754594bb4159f464c0",
+      "size": 4597,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/file-upload-security/references/verifying-findings.md",
+      "sha256": "8de6f7a956c1baa23687b88bd534e19c64dd3fcaa3aea27bf80f2db9118f0222",
+      "size": 3517,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/frontend-security/SKILL.md",
-      "sha256": "519f007c68a36740aa59ea702696ba2a506a363be4ccf72969f290a66beaf668",
-      "size": 4329,
+      "sha256": "0c765d2083a9bbbef44221bffb7bec14131c5ef2829e637a7adca8706df9c0d3",
+      "size": 7513,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/frontend-security/metadata.json",
-      "sha256": "b358d6dc66492a7801efe9b8ccf43f571bd9e462e482e437438e24d68e7b5ea8",
-      "size": 1144,
+      "sha256": "64d9819cbf83721e00494bb1b72fd105836a0761b52f27328130f1b829262dd7",
+      "size": 1545,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/frontend-security/references/browser-controls.md",
+      "sha256": "fb7cd3620358b4dcfe6357b056a7abc4a7b06c5e7ff5a8debcafef296fc0674b",
+      "size": 6071,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/frontend-security/references/verifying-findings.md",
+      "sha256": "873134e7fb0c252a648cc554b52c90a2fc14e9d87583c046fcba19c0f62fcbd8",
+      "size": 3363,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/graphql-security/SKILL.md",
-      "sha256": "f5c82956dde79eec70df78e68ac7632829b0286c95c5d29ee54d1e7a15773845",
-      "size": 4216,
+      "sha256": "136b471af794c281f6787a4bbc6569d26c95b584cd35bbb304b105ce91e23734",
+      "size": 5857,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/graphql-security/metadata.json",
-      "sha256": "7884b342f251353b6d98e280b606fb745d47df480c646b73433c4676607eae85",
-      "size": 1248,
+      "sha256": "006f737f70d8633bf083ccc544baea1f11ac60b718f42168ffc0a6791ff25886",
+      "size": 1373,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/graphql-security/references/graphql-limits.md",
+      "sha256": "47f9cb70988d8b684830ed6352a28e52809bb964987d160dd20af7d0ac83cb79",
+      "size": 4810,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/graphql-security/references/verifying-findings.md",
+      "sha256": "6ec23ec4629d2a89b41acba5712dced780c07a55a0944c47c8c9fefff7f1edee",
+      "size": 3332,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/iac-security/SKILL.md",
-      "sha256": "6028cacfe0a3f9c46ef3c603b45b022d00d42957d5a810fb4b99bd427123b670",
-      "size": 3424,
+      "sha256": "58ecc29142d1c86a2403438a49bd9103db4ea02902b1d1d5d45694478e48e612",
+      "size": 5312,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/iac-security/metadata.json",
-      "sha256": "d3d2ca3bddf7ed25bddb53275bf1445a9ba96b00c339625e5354f50e52ffafd8",
-      "size": 1087,
+      "sha256": "bbff73807a732334096a81dc5aa561f9e2ee91613822080726095ede51f0e792",
+      "size": 1299,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/iac-security/references/backends-and-state.md",
+      "sha256": "c029317798f863efe47ce11ec0e44f0a14282c14fac230bd8090604e6e55f297",
+      "size": 4291,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/iac-security/references/verifying-findings.md",
+      "sha256": "ecf3c0613dacdaacd7a5ceeab64fb04ade3e0b41e6fcaeeba181f6882e22ab64",
+      "size": 3440,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/iam-best-practices/SKILL.md",
-      "sha256": "8a072b8d1dfca40cb0d44a58a7ad8866d29605d8361ae29af29831fdd471263d",
-      "size": 4975,
+      "sha256": "a6c94b3cd3c7a2f028d1bb8b27356f9f902738eac5c76f86af2ab0005ecef29d",
+      "size": 6699,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/iam-best-practices/metadata.json",
-      "sha256": "c4933a8b7d6789015f54c9d840171b30abb1a1ff9731813f5e501c0889537c60",
-      "size": 1458,
+      "sha256": "15da69814738b1c5c95173736df846b218bca1655628b15d66fee9853864ecab",
+      "size": 1480,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/iam-best-practices/references/escalation-paths.md",
+      "sha256": "cd2ab00ee1ce4081a3eba9154c25d9fa19f072c44171cd3c3b4a2a465b084b6b",
+      "size": 4769,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/iam-best-practices/references/verifying-findings.md",
+      "sha256": "db6e0aae768727e35511ee080d8088d15cb1cef8b6e6578c604ba137415227c2",
+      "size": 3174,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/llm-app-security/SKILL.md",
-      "sha256": "1eaca9b05686540f304e783f508ae7dbe6828b5719e26a109361f73ca4745ff5",
-      "size": 3856,
+      "sha256": "1a8d101095695597234c388a5e0d8e9a0299129e529050f4477d0555a9e7ea22",
+      "size": 6670,
       "action": "unchanged"
     },
     {
       "path": "dist/agent-skills/.agents/skills/llm-app-security/metadata.json",
-      "sha256": "4b020e402a111ea8e8045fda78a985f2ca1c2de0e479da5385294995d3436c2d",
-      "size": 1373,
+      "sha256": "4bcb3519bf4b7fd9ae7a160fd7cdf6da6e2ec56ca64f568cdc457b93bbdc524a",
+      "size": 1559,
       "action": "unchanged"
     },
     {
-      "path": "dist/agent-skills/.agents/skills/logging-security/SKILL.md",
-      "sha256": "346e4b304e2fd9f08779e0c2c230b8d752f04f2df6ed791dfc2bc59abc5e57f3",
-      "size": 3799,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/logging-security/metadata.json",
-      "sha256": "b42948d7ecd0ac720b6486813429b46d3464db0618e9d4f9e385758cf703c1a5",
-      "size": 1153,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/ml-security/SKILL.md",
-      "sha256": "5957e7b2ec5b36354609b43042af3de3d43a3a73be7cf2b35ad85a7f1ae79a7f",
-      "size": 2680,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/ml-security/metadata.json",
-      "sha256": "99ef6c808fd9209443e1460d5aebce4a3ba98e2b8ac4bb46191848afa17686bc",
-      "size": 1195,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/mobile-security/SKILL.md",
-      "sha256": "fd2aac599b98efe64470a52d0a89fce56dca37e8584d135a4a4d5e6fa652c83d",
-      "size": 4362,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/mobile-security/metadata.json",
-      "sha256": "351b7c30508761a5f94d131fe9b861af1d80de21f0b64ce860143c2f6fcad61c",
-      "size": 1278,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/protocol-security/SKILL.md",
-      "sha256": "7bf8bd1e1df8f905ca214bb39da4c89e5247b3502318fbe74204401edc7a94cc",
-      "size": 3678,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/protocol-security/metadata.json",
-      "sha256": "ea493ce9c9d1bb3bebeddbc67841ae965efd99bbb839c0bae03f686bc96477a0",
-      "size": 1120,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/saas-security/SKILL.md",
-      "sha256": "b48cf152fcff2dbb54c63e6fb4efc3eba308827c06dc6934bedcc8ce4436ea15",
-      "size": 7542,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/saas-security/metadata.json",
-      "sha256": "b71c3981f7083c2db0cef6eaab056cea6aa04d412c9b2a1c1fa4f90fe704604b",
-      "size": 1869,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/secret-detection/SKILL.md",
-      "sha256": "a862233d3fc6b2402eac3c73cba38935d0b5dc909c88feb77a7ee09cc9bd5290",
-      "size": 3837,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/secret-detection/metadata.json",
-      "sha256": "f519c79cbd345d5451c9ad0f64d1472b0a121ba8abd9ea653c4a16006e65b075",
-      "size": 1059,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/secure-code-review/SKILL.md",
-      "sha256": "6fcb3b80af865fe461cf2c14dcd6c9262c855f2df94e10ea63e422902b2ee6d8",
-      "size": 3179,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/secure-code-review/metadata.json",
-      "sha256": "342fac15d86d2abfba9cc5b48e6c7cc4276c4169c84cfc304fb5c1de4869ebfc",
-      "size": 993,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/security-regression-tests/SKILL.md",
-      "sha256": "0a731d555ed8391e469b2229f299c8a7b6b352b9a0aab0b4e399f71ddf04f714",
-      "size": 3135,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/security-regression-tests/metadata.json",
-      "sha256": "5e4ecc154958dc4cae61321b708166549b5683dfd81b4c6496643cbcacf8e9b7",
-      "size": 1030,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/serverless-security/SKILL.md",
-      "sha256": "cb5c619ba184e42b00234d338a69edf128e69d34518825680032f8ac9174dd48",
-      "size": 3466,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/serverless-security/metadata.json",
-      "sha256": "c634d98ce69d0c7708cb6e536561909edd033fa559af20eca460624be6d0e8d1",
-      "size": 1189,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/ssrf-prevention/SKILL.md",
-      "sha256": "1698379c40ec43d0fcc7c7a3c171608b5be8d652337d9fd625312cf4d8956253",
-      "size": 5172,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/ssrf-prevention/metadata.json",
-      "sha256": "afde827e8f34099f8bc89638bf63cc215b9d0bbe628cc964c0ff7ecd88f0b1d3",
-      "size": 1254,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/supply-chain-security/SKILL.md",
-      "sha256": "6c1c7df3f0a3f5dd88c8af2222b4c8e71001a2016f10dc4cf40e9431c98de3d9",
-      "size": 4008,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/supply-chain-security/metadata.json",
-      "sha256": "97728927117587c10c3de9cef1ef81643a42e85e6bfa554d75aaacd33614072d",
-      "size": 1154,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/template-injection/SKILL.md",
-      "sha256": "25898c65c2ce2678af98451da1acf4b6911d206326185ccdfd220679443bd2ff",
-      "size": 3761,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/template-injection/metadata.json",
-      "sha256": "a0aafce0126e17ea026e81d240e7afc385684e7d525fd17163d76ee2ff978051",
-      "size": 1622,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/threat-modeling/SKILL.md",
-      "sha256": "5821d1f7ad6213ea62c77cffb8e5d989eea2cabe915b3f17ade52913f404a5af",
-      "size": 5500,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/threat-modeling/metadata.json",
-      "sha256": "bf0a3a0d7cd79ae0cea7e0f9259013b94a342e7fb2c9d7d9bf2327a2d750bfcf",
-      "size": 1172,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/websocket-security/SKILL.md",
-      "sha256": "47f82c5ffa1b0c5827c6b38e05668638f49016fba40f3bf89d090570009de47f",
-      "size": 4952,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/agent-skills/.agents/skills/websocket-security/metadata.json",
-      "sha256": "f53f9cd07ea1ae451678608506dc57cf0d938e78440b11d69e9bbf427049ea80",
-      "size": 1252,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/api-security/SKILL.md",
-      "sha256": "1e6e85b5437d57aa9496a5ba86fbac1bb1fe6bc49f0257f35c065e1e614fee8f",
-      "size": 6275,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/api-security/metadata.json",
-      "sha256": "e12b5682919a5c79e5707c2d9be73705dd857ce5fb9e091f72cf74a3d678852b",
-      "size": 1076,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/auth-security/SKILL.md",
-      "sha256": "f249b45edd6527da75f5b7509b762911fb15a6aee209afb593d9b714340bb588",
-      "size": 3915,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/auth-security/metadata.json",
-      "sha256": "5d7bc56d90056feae6ad7e28c081f9014cc3a4589918540c213bd8e637bd655b",
-      "size": 1212,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/cicd-security/SKILL.md",
-      "sha256": "dda6e1537f35e6426d35e9c2ec3a0a6359aa399c64c38e0b893f146e9de5e36e",
-      "size": 4530,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/cicd-security/metadata.json",
-      "sha256": "380d38f038a1babd80df62967a71a72e5650105332ffd08f95357dccd203e1df",
-      "size": 1345,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/compliance-awareness/SKILL.md",
-      "sha256": "f6ee5ee2992b0c7996a29590298965054c3a3afa05820a1cb98a5be98ac76f86",
-      "size": 2399,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/compliance-awareness/metadata.json",
-      "sha256": "d9fd979ad95817fda263ed53494201d91c9d2bff99d647908f55f5d6d842846f",
-      "size": 1032,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/container-security/SKILL.md",
-      "sha256": "05c9a7d13badd927bab1bc8c97d0740928b1f1fad0aaabcb08267d19d131b4ef",
-      "size": 7314,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/container-security/metadata.json",
-      "sha256": "ed5cd0898a3afe1ef7685dace97c602bdfd49406fc103eb7c9f765cf70004e13",
-      "size": 1089,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/cors-security/SKILL.md",
-      "sha256": "e24e817a7e9453fe1610f80c324353236634714c059208219fea922c187dca76",
-      "size": 3457,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/cors-security/metadata.json",
-      "sha256": "f2aa5cab8cf5d0a129880f5c07dc275c1d9fd1e26b5ef9a72b3d26d492355660",
-      "size": 1056,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/crypto-misuse/SKILL.md",
-      "sha256": "c36083f17f4eafe627bab46f6eab7d1e79e8b69d0fd2aa037bcb2dae11901048",
-      "size": 3448,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/crypto-misuse/metadata.json",
-      "sha256": "8779d197557de4a80c2314c98627ae42f6c7448b36bb9d80fab0584ff0cd9255",
-      "size": 1063,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/database-security/SKILL.md",
-      "sha256": "fa847825a094c8d74d9a08d46fc371b623cd231777d08228d0b5715a19f6b681",
-      "size": 3639,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/database-security/metadata.json",
-      "sha256": "8e91fec346fcab0e07bce3065dda3ec6b5d1812a705bd0e40e0519005b9201d9",
-      "size": 1234,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/dependency-audit/SKILL.md",
-      "sha256": "b37dae703e463e9e43b3bb1dd36ff6690256756192e989d343926368d707c44d",
-      "size": 3365,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/dependency-audit/metadata.json",
-      "sha256": "f33688a86373b9f8092dedf7ac831e94753fb23056c96e6fe2d0765e3c99a9d7",
-      "size": 1097,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/deserialization-security/SKILL.md",
-      "sha256": "b273bb688d84ed2d8c1714aa36e39d3de703ea4933aa5c1d2c766b9c8f51b665",
-      "size": 4682,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/deserialization-security/metadata.json",
-      "sha256": "105a799e2f604d23c556f64a07b0d981333147385631c9ed29d18758f0264256",
-      "size": 1352,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/dynamic-verification/SKILL.md",
-      "sha256": "a5fb7d6203c545a5d17ec425c0bf01f5046ee4984170e19e8eecb7d58bd1c5f4",
-      "size": 4623,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/dynamic-verification/metadata.json",
-      "sha256": "9c989d905c505cfe6002dea5213962334bb46c241af75a7c63757e9ddc65b923",
-      "size": 1191,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/electron-security/SKILL.md",
-      "sha256": "9aca93dd9ea55c474e9c0fb368fd21bf338508b8bee178c3455cb55cfb452849",
-      "size": 6464,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/electron-security/metadata.json",
-      "sha256": "0a53bc94e0098119bff7dc4b970a51f6de43e6c8e0de6e76e58e69164d523c87",
-      "size": 1428,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/error-handling-security/SKILL.md",
-      "sha256": "504cd7b2bc5cea23067234a5fa993ae247b74d279bdf7cfcd1f8853a3d99effc",
-      "size": 3390,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/error-handling-security/metadata.json",
-      "sha256": "0a22df833e0e7aa31a70ef80a2d98006877cc5e00d6950e2f46e872895a6858c",
-      "size": 1063,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/file-upload-security/SKILL.md",
-      "sha256": "be29052c8869fe2f290bad16f932af145dea5a235425fa30566b6675facae022",
-      "size": 4918,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/file-upload-security/metadata.json",
-      "sha256": "152f21d075b8d1e44b600f9c3f59c8471cdee8ad2a6073b988f9b0c0f26b16a6",
-      "size": 1244,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/frontend-security/SKILL.md",
-      "sha256": "70fa11abf425cacb2b453523b09096637845f5271f12372f4b3921c30b5ca599",
-      "size": 4304,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/frontend-security/metadata.json",
-      "sha256": "b358d6dc66492a7801efe9b8ccf43f571bd9e462e482e437438e24d68e7b5ea8",
-      "size": 1144,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/graphql-security/SKILL.md",
-      "sha256": "274aec239a5b2b2cbb5b4081bb94fffa574e202b15a7ca5a0c377e67db5d1adc",
-      "size": 4191,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/graphql-security/metadata.json",
-      "sha256": "7884b342f251353b6d98e280b606fb745d47df480c646b73433c4676607eae85",
-      "size": 1248,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/iac-security/SKILL.md",
-      "sha256": "0116c509fcc1b5b9a89d63d06fc3e2237b6cf30b71c44ecff0c63b439a69c952",
-      "size": 3399,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/iac-security/metadata.json",
-      "sha256": "d3d2ca3bddf7ed25bddb53275bf1445a9ba96b00c339625e5354f50e52ffafd8",
-      "size": 1087,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/iam-best-practices/SKILL.md",
-      "sha256": "faa0d7316eabcd48b4b45be8f9667c86e788115e916150cc8f0eba1f6326ebfb",
-      "size": 4950,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/iam-best-practices/metadata.json",
-      "sha256": "c4933a8b7d6789015f54c9d840171b30abb1a1ff9731813f5e501c0889537c60",
-      "size": 1458,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/llm-app-security/SKILL.md",
-      "sha256": "06ef5dff7b720b1fd49b3d6c508b4663c4902b9ecccd6fc1c1ae66928b850f82",
-      "size": 3831,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/llm-app-security/metadata.json",
-      "sha256": "4b020e402a111ea8e8045fda78a985f2ca1c2de0e479da5385294995d3436c2d",
-      "size": 1373,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/logging-security/SKILL.md",
-      "sha256": "0d4a90b5342c044fcebd598c728f98057369c97f97b4e521bd7572d0f002dc0c",
-      "size": 3774,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/logging-security/metadata.json",
-      "sha256": "b42948d7ecd0ac720b6486813429b46d3464db0618e9d4f9e385758cf703c1a5",
-      "size": 1153,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/ml-security/SKILL.md",
-      "sha256": "73bd0d03491f4224bc7a50294ee33495f0c43d99025294c2868caa35b40f0fb1",
-      "size": 2655,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/ml-security/metadata.json",
-      "sha256": "99ef6c808fd9209443e1460d5aebce4a3ba98e2b8ac4bb46191848afa17686bc",
-      "size": 1195,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/mobile-security/SKILL.md",
-      "sha256": "f079178a73b8c581d44655c0db7682703d1b6327680a8b1f37c0afb42cf837e3",
-      "size": 4337,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/mobile-security/metadata.json",
-      "sha256": "351b7c30508761a5f94d131fe9b861af1d80de21f0b64ce860143c2f6fcad61c",
-      "size": 1278,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/protocol-security/SKILL.md",
-      "sha256": "540b7b1550fd1b2af1dc817a56b81a1e57cc9d29bed17cd41bb2edc4a0182859",
-      "size": 3653,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/protocol-security/metadata.json",
-      "sha256": "ea493ce9c9d1bb3bebeddbc67841ae965efd99bbb839c0bae03f686bc96477a0",
-      "size": 1120,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/saas-security/SKILL.md",
-      "sha256": "d55a96de04f0e9b8f8da0bc87a9d6115f37fad9b9a47793cea6bc21c0caeabe4",
-      "size": 7517,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/saas-security/metadata.json",
-      "sha256": "b71c3981f7083c2db0cef6eaab056cea6aa04d412c9b2a1c1fa4f90fe704604b",
-      "size": 1869,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/secret-detection/SKILL.md",
-      "sha256": "ef2898774c74ed1000ba527dd887427c5e76e54ff43675820423b9dd58766670",
-      "size": 3812,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/secret-detection/metadata.json",
-      "sha256": "f519c79cbd345d5451c9ad0f64d1472b0a121ba8abd9ea653c4a16006e65b075",
-      "size": 1059,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/secure-code-review/SKILL.md",
-      "sha256": "e43c0513fc83f1b4da5d0182d13eed644592adb79082b4fc7111ee2da409577d",
-      "size": 3154,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/secure-code-review/metadata.json",
-      "sha256": "342fac15d86d2abfba9cc5b48e6c7cc4276c4169c84cfc304fb5c1de4869ebfc",
-      "size": 993,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/security-regression-tests/SKILL.md",
-      "sha256": "a6d0b94652a5e90d4ac5c12c320702e60ee4f47d5d769c380abefbbf68bd4d17",
-      "size": 3110,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/security-regression-tests/metadata.json",
-      "sha256": "5e4ecc154958dc4cae61321b708166549b5683dfd81b4c6496643cbcacf8e9b7",
-      "size": 1030,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/serverless-security/SKILL.md",
-      "sha256": "647490098a76b5f984f419f8af6972d289d5e58b35b36d3753f657b6f0db012d",
-      "size": 3441,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/serverless-security/metadata.json",
-      "sha256": "c634d98ce69d0c7708cb6e536561909edd033fa559af20eca460624be6d0e8d1",
-      "size": 1189,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/ssrf-prevention/SKILL.md",
-      "sha256": "9bc561a5f64c7374f030ad7a8a1f6fe3e4a2150b7bc9594d862317e6f6c18c0e",
-      "size": 5147,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/ssrf-prevention/metadata.json",
-      "sha256": "afde827e8f34099f8bc89638bf63cc215b9d0bbe628cc964c0ff7ecd88f0b1d3",
-      "size": 1254,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/supply-chain-security/SKILL.md",
-      "sha256": "e062cebbcba7254acf7a389a985272e362e239379bc313347d0d2cf24713670e",
-      "size": 3983,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/supply-chain-security/metadata.json",
-      "sha256": "97728927117587c10c3de9cef1ef81643a42e85e6bfa554d75aaacd33614072d",
-      "size": 1154,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/template-injection/SKILL.md",
-      "sha256": "e6cb99f69c7008dfa0ad0c56d679a7ef67d81fd3208feae846d8c407f34b3b0c",
-      "size": 3736,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/template-injection/metadata.json",
-      "sha256": "a0aafce0126e17ea026e81d240e7afc385684e7d525fd17163d76ee2ff978051",
-      "size": 1622,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/threat-modeling/SKILL.md",
-      "sha256": "1f25d7e2071bad8d042cf3d9bd3b3133d3c37ce50477d6a0155c40cca01f99f9",
-      "size": 5475,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/threat-modeling/metadata.json",
-      "sha256": "bf0a3a0d7cd79ae0cea7e0f9259013b94a342e7fb2c9d7d9bf2327a2d750bfcf",
-      "size": 1172,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/websocket-security/SKILL.md",
-      "sha256": "47b3f0230cdd61adacfd613c13edf7c43fb2be8b15ac052e5f1a6a081113fdaf",
-      "size": 4927,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/claude-skills/.claude/skills/websocket-security/metadata.json",
-      "sha256": "f53f9cd07ea1ae451678608506dc57cf0d938e78440b11d69e9bbf427049ea80",
-      "size": 1252,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-instructions.md",
-      "sha256": "84f863001ce4f9e64919bc110db7a54acf1afc3fb431428f5227e9ee4b2d3fbe",
-      "size": 12701,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/api-security.instructions.md",
-      "sha256": "0d8c1045466277e06a6c1b0d85c657933ff24f265919e1e10e41ef9d04a01d18",
-      "size": 5969,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/auth-security.instructions.md",
-      "sha256": "6ff38d46de5628cfd0d1f15f4483cfab53e678d20c4eb9e720108f2df03322bf",
-      "size": 3637,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/cicd-security.instructions.md",
-      "sha256": "0298c294bcbd976a1169e218bb83feb701fa82a06137584da33d180464a195e2",
-      "size": 4244,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/compliance-awareness.instructions.md",
-      "sha256": "cdb0c4cfd801eddd60efacd3b2e22384ce12f9f2c786d455dbc22f518159084d",
-      "size": 2123,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/container-security.instructions.md",
-      "sha256": "d624121d464c548eb90b02cb895f88daccf68a24e543c4fe8cc155ae379b531d",
-      "size": 7138,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/cors-security.instructions.md",
-      "sha256": "7fc131702dedb1aff06e994aa2ce249a2eba33af6f9c8e7fcef83d919bd1e5e4",
-      "size": 3155,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/crypto-misuse.instructions.md",
-      "sha256": "3cc0638266eb6ff59b7dcd8a5664ff0e5d16780b091a91121d66b32d648c7508",
-      "size": 3163,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/database-security.instructions.md",
-      "sha256": "fa7d10919ad42817557c61ef4d253162d395ad353f89312c248ac2348d7ed1de",
-      "size": 3430,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/dependency-audit.instructions.md",
-      "sha256": "a5e2feb2f748b1a29fd519d2c98d2b08a27860d4b5316f7651fe88620c067261",
-      "size": 3089,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/deserialization-security.instructions.md",
-      "sha256": "dd425bc59a7142c5423e587e66ddb17a1fd8f2167c4d5c9a60049db69e18bde3",
-      "size": 4384,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/dynamic-verification.instructions.md",
-      "sha256": "296f4b3d6b4b0261c67148ece1b9aeb8d78cbb7d030ad175eb8b62f55ddaf822",
-      "size": 4288,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/electron-security.instructions.md",
-      "sha256": "9c921d413c1c9bf173af74721d695ca2affa1fc0d47da841d6948663bcf1c9a7",
-      "size": 6169,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/error-handling-security.instructions.md",
-      "sha256": "c7ad00b06d5fe2beaa6328f33a524e2754105c1182412d6ead9d51089b927429",
-      "size": 3104,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/file-upload-security.instructions.md",
-      "sha256": "98d662ff1b9eb65174629e3c0094efd9ab26c220cb124eca3ae49e6b62551863",
-      "size": 4577,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/frontend-security.instructions.md",
-      "sha256": "e726d8a5fbdf3844648dcb4b4aa0d26b244bbd49b65ba26fcf4fc88a6de37555",
-      "size": 4090,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/graphql-security.instructions.md",
-      "sha256": "6afa8bc418174830a05f1b289d11c332f4b7bad6ff0d78e58c0ef5979d7d351e",
-      "size": 3948,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/iac-security.instructions.md",
-      "sha256": "dd8054731b82d67386129041e930a6cabde6ad7a149d9fc4018876305eeae80c",
-      "size": 3249,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/iam-best-practices.instructions.md",
-      "sha256": "06f0dbfdd2103af810569f1f90d68cb5ed3980ee23e0133540853b4705956059",
-      "size": 4716,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/llm-app-security.instructions.md",
-      "sha256": "5c15d3fa8d5ea21a436d7ad1c7c69f93a9e09eb98a3f4fe0cc4c0b27380a9a5e",
-      "size": 3454,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/logging-security.instructions.md",
-      "sha256": "60275bb9f1c9e279274cce8f5e1234b00b3f3878dcc9110d1ca59dc6485ceee1",
-      "size": 3488,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/ml-security.instructions.md",
-      "sha256": "3d4042ba0c926e76d943030ed035e4b44f16bb40b1c2694ce85703086402f7a8",
-      "size": 2342,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/mobile-security.instructions.md",
-      "sha256": "8279f2b124523377ee9d8b0f09aff48080d323c34b5da56af3f68b1231d23965",
-      "size": 4107,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/protocol-security.instructions.md",
-      "sha256": "e9ba457394dc4a86a9a11dd67a7963ef2c0778aab964f557a79d3e1484941a1c",
-      "size": 3365,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/saas-security.instructions.md",
-      "sha256": "aa484d24ec6bad94713af640959bef70e2595ed5bb19b6d960011e74f0eb0262",
-      "size": 7177,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/secret-detection.instructions.md",
-      "sha256": "c5e92ae3f7664fea331a64a4a04e56bd5550ec5ccde601a88818d61ccdfbf6c9",
-      "size": 3579,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/secure-code-review.instructions.md",
-      "sha256": "181c11f46862261c62a99103fc64cbe87c31dea951f994c363d769f0111ff242",
-      "size": 2885,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/security-regression-tests.instructions.md",
-      "sha256": "d46d2e06399ac96a25e64221e79c419ee1a35ed360875289afacc5fcf2d73a4e",
-      "size": 2800,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/serverless-security.instructions.md",
-      "sha256": "2c53a73df226a06a27c759823ee5b1b7c2e7b163852875ceb61edd4838c4d565",
-      "size": 3243,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/ssrf-prevention.instructions.md",
-      "sha256": "c74e7ad0a47f5acb0540b8cf0b49b00bcc252ed3d53cf28e9d44dd6f58c79f89",
-      "size": 4836,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/supply-chain-security.instructions.md",
-      "sha256": "dd3bb6a0413fb0938b7346b9ae79afa67d2deeb6705c49e424f3cd9d5b9ed780",
-      "size": 3687,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/template-injection.instructions.md",
-      "sha256": "c0a5ab536dd163cddce4dc484fcda2d3740b3cc2ead515c6fde294ad6d96db56",
-      "size": 3331,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/threat-modeling.instructions.md",
-      "sha256": "7e435c04db41504c67ce0527685265054c1813a54bc55a8dae228a82691aa630",
-      "size": 5173,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/copilot-rules/.github/instructions/websocket-security.instructions.md",
-      "sha256": "1105215d5f47ce0ad1d65185e54ff61ce1c7be800a0045a14af53a8e1e17ed2e",
-      "size": 4681,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/api-security.mdc",
-      "sha256": "c7752729422d614aa0c8061084736c7c071592e1846e741ede4732f03a425959",
-      "size": 6266,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/auth-security.mdc",
-      "sha256": "6c028612e10bd1ae319818a79fb52c819e1be9db8fec7fdf38dd718968aaf8ce",
-      "size": 3905,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/cicd-security.mdc",
-      "sha256": "808f95d8c256c2c9a4e30f29d012e021995ab8d0701efe5fe77fcfc8d6c90227",
-      "size": 4582,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/compliance-awareness.mdc",
-      "sha256": "654b737fb8a7e299c01892897eae7b95f78c8ee349705c489ecabf208a22881e",
-      "size": 2382,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/container-security.mdc",
-      "sha256": "ff73bffb2b9f49b472c7ab1d153fcd7728af51da54b88681b70944f10f2e710b",
-      "size": 7387,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/cors-security.mdc",
-      "sha256": "b383b15f6b12c48fb591d84fbbe5ed24ff8e617e0de259d1a1961c90fd5f3e53",
-      "size": 3447,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/crypto-misuse.mdc",
-      "sha256": "49b4ee63dd88c03d4bf14ab5748a6c48e37ba741bf67434a921ee963cd1f8f76",
-      "size": 3438,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/database-security.mdc",
-      "sha256": "eae7d2920200807910eba82d9e3af81c632ef2cdf66ff9fa2a4642416d7cbc7e",
-      "size": 3700,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/dependency-audit.mdc",
-      "sha256": "027b9bda7ba573e5bc32fdcae729c91b517db1e7f2a6f77bf789dfc906f7f443",
-      "size": 3352,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/deserialization-security.mdc",
-      "sha256": "26b2b125bc815da047f747b21a2a10f64ea4bc66c4d409ca48fedc9d8119a39a",
-      "size": 4728,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/dynamic-verification.mdc",
-      "sha256": "370f1680ec13d527f025873fa6966316937930e2279d1a240351e5e90657cb9c",
-      "size": 4606,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/electron-security.mdc",
-      "sha256": "31664bf622b9256f488e7e7d8a249f65990ab790b0e4bae38c9bbde15c66a77a",
-      "size": 6509,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/error-handling-security.mdc",
-      "sha256": "e2f5902be7ce0d59a1b79327c8cef572322b5c10caf955b3cd9730c19fb43d37",
-      "size": 3370,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/file-upload-security.mdc",
-      "sha256": "ab9bc3574daa27f991b7f1c37d292ebddda358d2ee318b4a5fbe1ade0b02bf77",
-      "size": 4901,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/frontend-security.mdc",
-      "sha256": "08ca52d6fbc73a92928db9e2b8f213314f336ccc4dc91a8ed07ef60c91e932dd",
-      "size": 4349,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/graphql-security.mdc",
-      "sha256": "81f46698545b11e0c459eace435760f3612d37dc4bfad59ac9677db742eb3d45",
-      "size": 4253,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/iac-security.mdc",
-      "sha256": "f01b67f29014e6f38e4418dc46077d008231e8b3e722d0092440f4ba2e160759",
-      "size": 3488,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/iam-best-practices.mdc",
-      "sha256": "d2a09a87de820fec3fecf8831050d61a86e47593e1ac866843f5c916ccdbdf5f",
-      "size": 5033,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/llm-app-security.mdc",
-      "sha256": "128d5f5cda42ed8979534aa8bcb6a5da0ffb98503aa9a7cccc08cd8d2e26822a",
-      "size": 3893,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/logging-security.mdc",
-      "sha256": "4f34265600a49512d00d02e87bf3275a2fa48c1f00ddd42df2c60c39224b8e1f",
-      "size": 3761,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/ml-security.mdc",
-      "sha256": "e6c94dd61c63f50004545b0473ce91657e8f875e679a6d1d0a77c6f552f1b7df",
-      "size": 2662,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/mobile-security.mdc",
-      "sha256": "7881c2aa4eff58269cacae180bd3c5a63f19546c98c287e1c5074f9fc4c326ab",
-      "size": 4384,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/protocol-security.mdc",
-      "sha256": "753e4e5b7e253f983d636f907232dc06477aa78005f4427cf8fff97145aaed23",
-      "size": 3639,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/saas-security.mdc",
-      "sha256": "02e34b745346c277e7ae55c2d15a84131c04462942576b249c988f07bd824519",
-      "size": 7507,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/secret-detection.mdc",
-      "sha256": "059e4da8cf188be41f6fb544678ce1cd754a034c99c3a5631593aeb31f0fff39",
-      "size": 3799,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/secure-code-review.mdc",
-      "sha256": "c085efb03ba9e07774bf1d1cb31ffa56285cd30690ae2155489e5a6cee2e755f",
-      "size": 3139,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/security-regression-tests.mdc",
-      "sha256": "aeb64314b8ea67e9b1ca0375bfadf1f6d2f077667a0584512bccf5f8d303714e",
-      "size": 3088,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/serverless-security.mdc",
-      "sha256": "77efd076310f9fa782facf875891be6e4a0728a7bb3b57e1b8d890de3991cf95",
-      "size": 3519,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/ssrf-prevention.mdc",
-      "sha256": "6507dc4beb0baded30dae2b6c1493a61a87c2af77297618ef1d3f7b4e98bc0e6",
-      "size": 5135,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/supply-chain-security.mdc",
-      "sha256": "91603bfada44e71472fcd004c139c8ab636e66488b8d351f1223b8cc39d04005",
-      "size": 3965,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/template-injection.mdc",
-      "sha256": "aab294830c677d396a6347256136e382551b537d68675b422ee9d00c07ee1bfd",
-      "size": 3721,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/threat-modeling.mdc",
-      "sha256": "182a84cf3b83534c0eadf3528617751a224899656462e2c7bed7a95add55b427",
-      "size": 5463,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/cursor-rules/.cursor/rules/websocket-security.mdc",
-      "sha256": "34c5213fcabf1e523d41425d2057d068cc490c11791bb4580099ecc035e1c2fb",
-      "size": 4987,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/api-security.md",
-      "sha256": "126426870b2820921829742dd116dea1c692d472438b52f9b6a7d7201b965375",
-      "size": 6270,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/auth-security.md",
-      "sha256": "93bd41210080909ef171401532b597ab95e4b926ee21982103e36faf254988cd",
-      "size": 3909,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/cicd-security.md",
-      "sha256": "6dd36a0c72e9fa1f5c9e1bad007e8e1340423afd81267754ca245a6df58120ba",
-      "size": 4245,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/compliance-awareness.md",
-      "sha256": "841f8dd2842f3262c18e12a304ac9164d7d63137f322cc0d2f930d6e427eda64",
-      "size": 2386,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/container-security.md",
-      "sha256": "45bab621850fc98b3449f756699531da0b609891e8a5d81bda7daa3e6280601f",
-      "size": 7139,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/cors-security.md",
-      "sha256": "63b3ab5bd8f5acfd42c80642e0ed8794920c0598435182a68e83ac8ef98ee9e6",
-      "size": 3451,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/crypto-misuse.md",
-      "sha256": "d73857bac75302cd67fe64db71e0adbc26a5d9a007953a2ead2f0448daa6baae",
-      "size": 3442,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/database-security.md",
-      "sha256": "eb6114cad734dd7cf07ae3e4d4ae073bbb7f9fc259cb62fee1f51cede5e803b3",
-      "size": 3431,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/dependency-audit.md",
-      "sha256": "3b042e8f7ac3a32fd2a82c99283435b5c9041a10ef154fd8728499dd5e395c3d",
-      "size": 3356,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/deserialization-security.md",
-      "sha256": "e31d8f29dc2394a1521776dcd62fd943161380f7cf380c855e94cd52b328827f",
-      "size": 4385,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/dynamic-verification.md",
-      "sha256": "7e88b405c220325485dfbaa65b9c1b18347c3ff7d92f8b83504f947358812718",
-      "size": 4610,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/electron-security.md",
-      "sha256": "a42cb3b44412aeb11534c00c1c61aeba20e9a7f3516ae49c11cc050711da64e5",
-      "size": 6170,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/error-handling-security.md",
-      "sha256": "301320d7b01dccb17a0f63289f20ef81033e937b9a91e6b124df603725e15f4f",
-      "size": 3374,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/file-upload-security.md",
-      "sha256": "5cbc0fde69413775971f67982354dcd44887167cb50b6fdc0d31c3cda402a848",
-      "size": 4905,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/frontend-security.md",
-      "sha256": "f65fcb04751fa2ff5da3d4dca68742abfda439324cf79ededad92061b01a3614",
-      "size": 4091,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/graphql-security.md",
-      "sha256": "ca297911be42e285e3c65988c42df0ab2398adcbadc96459b67896c3a5c49bb8",
-      "size": 3949,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/iac-security.md",
-      "sha256": "562747269e08350d4b3566641c53279b518a2fe00c1c36dca58c54cda7ab24f1",
-      "size": 3250,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/iam-best-practices.md",
-      "sha256": "efa3c8b35762876908f9f3ebecff2ec4533d133eb13692f9f79054006c70d468",
-      "size": 4717,
-      "action": "unchanged"
-    },
-    {
-      "path": "dist/devin-rules/.devin/rules/llm-app-security.md",
-      "sha256": "601a5b4e49af71c2c98154b6edfb69b15f956c75c15b841bb0a3e9709bf69e26",
+      "path": "dist/agent-skills/.agents/skills/llm-app-security/references/verifying-findings.md",
+      "sha256": "7efad05732efed584ea21185c4e3e2760a9fea90e9660c84bf4672d10062b0ea",
       "size": 3520,
       "action": "unchanged"
     },
     {
+      "path": "dist/agent-skills/.agents/skills/logging-security/SKILL.md",
+      "sha256": "2b8ef2999219ec6770c72f4d35e26ea04614450b2ee538e589ad3e0b5c315149",
+      "size": 5472,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/logging-security/metadata.json",
+      "sha256": "a50199470b8a6da984d1e2a3b07c4fd40c8b66276f1855912bd39d8b84a302f9",
+      "size": 1273,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/logging-security/references/verifying-findings.md",
+      "sha256": "94d773f3e90cbd0c7fd7640629762e8e1a9740fdb69345b6000f644f34145944",
+      "size": 3877,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/ml-security/SKILL.md",
+      "sha256": "336de8ffb1ef865c195fe9c010a820c80433c9d07d9ba157b2be95c852f4f5ce",
+      "size": 6376,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/ml-security/metadata.json",
+      "sha256": "c87c6f12ec65a8a5fde25e3608afe9f37930e25941da5ba8cd795f5a6b32b1fe",
+      "size": 1417,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/ml-security/references/artifacts-and-provenance.md",
+      "sha256": "443503c704d5335049ee2c1a74ff9f23d11c5d42592a0fa7072415940b4e2498",
+      "size": 6384,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/ml-security/references/verifying-findings.md",
+      "sha256": "19f8fd17dc7145a9577ffc06d184be281b85737010f8b2548ff9fc207a2028d8",
+      "size": 3592,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/mobile-security/SKILL.md",
+      "sha256": "5a420addd958ec5b62238e1e959fb59c83e553bffd87549dcbdd8a221eb12c4c",
+      "size": 7568,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/mobile-security/metadata.json",
+      "sha256": "cb894254d803fa90135ae266ae7f67fc14fc1776984467316331abffcdc22e03",
+      "size": 1657,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/mobile-security/references/platform-specifics.md",
+      "sha256": "f75606a6338b121ff25dee548d88e2a2aacee47b7864450fd9e6805574aab2db",
+      "size": 5691,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/mobile-security/references/verifying-findings.md",
+      "sha256": "1a403dbc3c4fff5bfaec515e31aca1f49b8247cc8bae5379fa06f66f3af6b044",
+      "size": 4191,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/protocol-security/SKILL.md",
+      "sha256": "49947269c076810393e7c2408c072050a95a7597a39bddbdae12e5a2c4be9882",
+      "size": 6057,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/protocol-security/metadata.json",
+      "sha256": "834a9152ffe45ee77d48252974a9c69f114b1d04a4501c72d6117c2577bca90b",
+      "size": 1384,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/protocol-security/references/tls-configuration.md",
+      "sha256": "af610afd1dcdec75da725ae42f050627601e246eb409e50951a218b042dc2efc",
+      "size": 9194,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/protocol-security/references/verifying-findings.md",
+      "sha256": "6b9ff7b0e11a29c4953c58cb046df5ed38d07e92cb844755efbcb4717b280b01",
+      "size": 4018,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/saas-security/SKILL.md",
+      "sha256": "ce06a8ba0863553edbbfc833641c4a9ee94ead2cb0547757513e945d7426159b",
+      "size": 7022,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/saas-security/metadata.json",
+      "sha256": "307171710791ab43ec44ddcccb23783ebf49a52fea2edbc31e471e0258379133",
+      "size": 1439,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/saas-security/references/vendor-specifics.md",
+      "sha256": "b849e430704ef9d4a983e356e70a5303ba87adcbb07a7e551b4a30c8fc51c6b3",
+      "size": 3963,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/saas-security/references/verifying-findings.md",
+      "sha256": "75017368471282b6a5332a66345672ccf43fb72bc80c05518b88e94bcca3e188",
+      "size": 4746,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/secret-detection/SKILL.md",
+      "sha256": "7daa8df0a0f972aa9b5c01f9646f3cb04d41976189b23a978db7a50a6a7dc524",
+      "size": 5785,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/secret-detection/metadata.json",
+      "sha256": "e631c633b4625c38abf59944b1e15c51104e3a81cf0485e628bf3a83a3b3f172",
+      "size": 1367,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/secret-detection/references/verifying-findings.md",
+      "sha256": "5234c06f1742a55b6156654cf008d87334f441996abc6b92bdf2a30fe5c3f741",
+      "size": 2512,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/secure-code-review/SKILL.md",
+      "sha256": "846e6e0ec465f7e2451c70867053892109d134eb131de62afa8138c6e6c2d3b2",
+      "size": 5372,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/secure-code-review/metadata.json",
+      "sha256": "10ebb0622cd6ccb3e29ef22dc3f3241b222d686241332b42afaac5f113f0c206",
+      "size": 1437,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/secure-code-review/references/verifying-compliance-findings.md",
+      "sha256": "532db43fb4c071a95aef5d4581b57eeb366b3c717056e9560624551f5b6368b1",
+      "size": 3971,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/secure-code-review/references/verifying-findings.md",
+      "sha256": "57116b7691597b26c934786d264781a5a13a5052e2b630e9aeece3e90a1fa91f",
+      "size": 3310,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/security-regression-tests/SKILL.md",
+      "sha256": "3d856ac4e4aaaaf53c5baf75b4d391271e8d05149889e1b7fb850cc3cae27200",
+      "size": 6193,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/security-regression-tests/metadata.json",
+      "sha256": "ab3c867164e32ebbf34dd480b4ffa89896d3d45a06deecadd692a528b094b0eb",
+      "size": 1233,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/security-regression-tests/references/test-by-class.md",
+      "sha256": "4eb865b1bf91c6756118576c3bbc805dbd5bda2a4b1a22c23765e9a13cdb0a0c",
+      "size": 5810,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/security-regression-tests/references/where-verification-runs.md",
+      "sha256": "fb627ab6303527862a7622f4a92f5bffff8d3a2c930dc776c616aaf176b5aef9",
+      "size": 2175,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/serverless-security/SKILL.md",
+      "sha256": "28ae045943bdd4b7c9c8128c7a9c99d6534e5095d8f4418950f8afe7d8568230",
+      "size": 7056,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/serverless-security/metadata.json",
+      "sha256": "b20fa9e638852432823e1683a61dae85798cbbda5a1c1061f6a79c677a7fc4b8",
+      "size": 1542,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/serverless-security/references/platform-settings.md",
+      "sha256": "479232fb80bb0fe89c7f13f5860b520c55bd075bb06e757a77942f4096070452",
+      "size": 7479,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/serverless-security/references/verifying-findings.md",
+      "sha256": "d9b7b16be9cdafe5bb80bf3a96f10d9875409a09d1e100a00b14fe2539f1f4d5",
+      "size": 3854,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/ssrf-prevention/SKILL.md",
+      "sha256": "c7a21c8c175d7aa36e7f334954c49bcd879926a02d538e7c16fcdb5549be325b",
+      "size": 6543,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/ssrf-prevention/metadata.json",
+      "sha256": "0bda91d99a7f4eca539bcb717795ddb32b48c8bf51e81a27ad3e0063d578f0f5",
+      "size": 1464,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/ssrf-prevention/references/metadata-and-egress.md",
+      "sha256": "95f431e42d72cdf10946fef8f09e6ddea4262624a1e3ed54a2592650d5ff1f05",
+      "size": 6549,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/ssrf-prevention/references/verifying-findings.md",
+      "sha256": "1311423384d30c97fb66a2e5b1f55030c1f3476a6b876e9d48693125358ce859",
+      "size": 2537,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/supply-chain-security/SKILL.md",
+      "sha256": "f8dd6f23728e989582178c5441dc8be16c0d2a3d9d3632ce470f13b31c981a0b",
+      "size": 5480,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/supply-chain-security/metadata.json",
+      "sha256": "55dcfbd5505779443ecac5857179e3941702a1f7ed3e7705ddfee3d88171348f",
+      "size": 1556,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/supply-chain-security/references/ecosystem-controls.md",
+      "sha256": "c9dafa96b5798e7401af4515922c9b04864b70383fea9d0996c8278f9510a986",
+      "size": 4450,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/supply-chain-security/references/verifying-findings.md",
+      "sha256": "c9b550650f2289d488f9acd641066aed6fad2d0119aa6f7d4455f1aaf192aaab",
+      "size": 8569,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/template-injection/SKILL.md",
+      "sha256": "bdd0c95f77eaba3b89193a7f6e234793a211cd8d45d4be5bdadc1c10389c507c",
+      "size": 6317,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/template-injection/metadata.json",
+      "sha256": "aae75485f618d13fb6c4f593a71ea6826856c92e90c6553b0c23f95e391bd3d2",
+      "size": 1630,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/template-injection/references/engines.md",
+      "sha256": "d9d50f09c29b80843efb3e58b67544b02b75d85edf6d57dcd5e03b5e18836a96",
+      "size": 7782,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/template-injection/references/verifying-findings.md",
+      "sha256": "9f8f2ae6522c096133c4a3d0f6b2e2774c771569d89ea7b98bf6808c818c7d01",
+      "size": 3579,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/threat-modeling/SKILL.md",
+      "sha256": "fd00b4cb22af0593514fb30d98e21e5e462722d296950768e88ad76632812c69",
+      "size": 7336,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/threat-modeling/metadata.json",
+      "sha256": "9236b06f6653fb0d6cc7ae365170ed2c65aa01f173be4fd4d801a7de7f0d179b",
+      "size": 1276,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/threat-modeling/references/design-level-failures.md",
+      "sha256": "87ad1b19e1036891fb47a09344e0743cdb7ca22ac1634665eabd54757e3efce5",
+      "size": 6232,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/websocket-security/SKILL.md",
+      "sha256": "06172e74fd59d36844a6386e977976a07da4be270652e36be5d9fe1e9e4fe773",
+      "size": 6957,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/websocket-security/metadata.json",
+      "sha256": "c6e379918ad1bc1a5d009539c5a8d641972ad77555ea261f227ee3a44c27f3f0",
+      "size": 1535,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/websocket-security/references/limits-and-handshake.md",
+      "sha256": "5a544dc01c983d72cf783f9c4cc434fd7a19f53852e37314d6cbe9418a4818e1",
+      "size": 6048,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/agent-skills/.agents/skills/websocket-security/references/verifying-findings.md",
+      "sha256": "7b4e603a4cceea4028fd4ec417c6304e5bd2ea790f7335e2653b5edd4a3285fc",
+      "size": 3655,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/api-security/SKILL.md",
+      "sha256": "787394963779e723ce9934164cb77a9e85dc69bc1c6e7635b293050d9882fdc8",
+      "size": 4590,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/api-security/metadata.json",
+      "sha256": "92ef2603ee887a4dcee6e191456664e5b11b66d0bcddcc7c48a2c25988f671e1",
+      "size": 1105,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/api-security/references/verifying-findings.md",
+      "sha256": "3cafabce7084517480caa074473df2c63ca42c533f09c7ab78c2a0150ffec5ca",
+      "size": 2236,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/auth-security/SKILL.md",
+      "sha256": "a1edd280af6c286ad7bfb66145d25d6540ef83a10c8fdedb5d2bc54314f8a3b4",
+      "size": 6754,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/auth-security/metadata.json",
+      "sha256": "7826d2488c998e08084bd7b3510ac7136e7baecf2490ddf239bd40652f299e14",
+      "size": 1565,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/auth-security/references/verifying-findings.md",
+      "sha256": "287f30e4efadf0f3f0d5a2e7a29b819e369d553289b22299474f458dbe91d4a7",
+      "size": 4338,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/cicd-security/SKILL.md",
+      "sha256": "c83a0a96eb84bf2262b1480827c84b4d4a5dd90bf851623700d237c727c525d4",
+      "size": 5726,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/cicd-security/metadata.json",
+      "sha256": "983e97544435ada373bddc38efb7b7c826e19c9c6f1dbbaa6179e4b1eae87c3e",
+      "size": 1314,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/cicd-security/references/verifying-findings.md",
+      "sha256": "632a3b67eb08b48dc294357eb04bfdf6e6d088ea5fdc3168c3b67c5c48881f57",
+      "size": 3879,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/container-security/SKILL.md",
+      "sha256": "174762f71fd82ae02059693258e3141c24ee5a94eaeb9a74f2a652fc44d8174a",
+      "size": 10191,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/container-security/metadata.json",
+      "sha256": "a2398bafc8eb75f7a0ea6b0de5fcb281da568edb1096bdfc349d4fbd0566ccea",
+      "size": 1062,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/container-security/references/eol-base-images.md",
+      "sha256": "bec1257d369342a9e8e238f374fb3d0f51d7ab3444541dc713f16ba3ad2cf485",
+      "size": 1644,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/container-security/references/verifying-findings.md",
+      "sha256": "78286b48da35c98b276a0cf4ecbbb70c04d4cfaea7dc006f575ee223d0b7b5fe",
+      "size": 3962,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/cors-security/SKILL.md",
+      "sha256": "2223df0e1f374e4c0061f1afd6cbf6f2ffcfbf4d449eac8c6814d5f78d5aae2b",
+      "size": 5030,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/cors-security/metadata.json",
+      "sha256": "d8c0bd2884c3f5f30a591657c36783190440e3d308984ff04b93dccdb77592ab",
+      "size": 1040,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/cors-security/references/verifying-findings.md",
+      "sha256": "712788a38e4deb038b08849e92d4a6082d1850f32b677e63680e4ad2e39e6ef8",
+      "size": 3778,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/crypto-misuse/SKILL.md",
+      "sha256": "0334f1e090fe7aa91ab0647cb213cba800db58b4c4149033ceb9c92519604b0e",
+      "size": 7143,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/crypto-misuse/metadata.json",
+      "sha256": "c9603e1d1f35c635a5268e8e767a5c4b33ca64cc857175019d4f4abb6ee2356b",
+      "size": 1113,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/crypto-misuse/references/verifying-findings.md",
+      "sha256": "73146b334d32222af1986c41cb8faf43c94c705cab7b4c47cb0f48b7b5cbb927",
+      "size": 4833,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/database-security/SKILL.md",
+      "sha256": "aebe5d863f3fe77a6e745cf4b1797311a3d5e80bbc3f85b0eaa4c12b1c1e8120",
+      "size": 6758,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/database-security/metadata.json",
+      "sha256": "8c26d30346e98e1dd2d0bada55dd187a520c4cd49bf3eeaa1e7af1ee650bde0d",
+      "size": 1427,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/database-security/references/orm-safe-query-examples.md",
+      "sha256": "e61446ab38261bfef60f6a53d732e4736c458ff6715ffa9a56d4cf50408a3106",
+      "size": 4806,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/database-security/references/verifying-findings.md",
+      "sha256": "6346eaddd3cf9ce391005c123b82242ddb5d6f6a018a2a9e5ddf543d8bdd7d38",
+      "size": 2331,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/deserialization-security/SKILL.md",
+      "sha256": "b2de3f4875dce230dc3438a816ce1e73ca53b347f6be201d918f69c87bd1bda7",
+      "size": 4577,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/deserialization-security/metadata.json",
+      "sha256": "bff5fcb3a7d1d8d55f587b0dc7a9db7ffc8a39c9d49c7d37251107639d7ddefb",
+      "size": 1450,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/deserialization-security/references/dotnet.md",
+      "sha256": "69eb37f79e26d6436ea0cf7c7414f6ee499fcc9f10e0e5675047bccc20402ea2",
+      "size": 1945,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/deserialization-security/references/java.md",
+      "sha256": "2fc5d75622dd04c42db73e2b58837602d4346dafbdda14ab0f90545ba1f6803e",
+      "size": 3581,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/deserialization-security/references/php-ruby.md",
+      "sha256": "58e3a16fb2a8bac1afc43b7e09f2e7f4faf8266048896c776231cf1fae0ad62c",
+      "size": 2481,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/deserialization-security/references/python.md",
+      "sha256": "f4ecbce36c70abf6acf24be5b65a7ea9a8a3c4a300c012744fd58f787e6c11b1",
+      "size": 2670,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/deserialization-security/references/verifying-findings.md",
+      "sha256": "fae1d51d7bc452bb0cff8dc7d9681bd9fec6752edec7a379fcd6a106fa7e9405",
+      "size": 3764,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/deserialization-security/references/xml.md",
+      "sha256": "7f79802793d40c550b5db156237dfde55b1dd8286207815e5745c1f8b2bde1d0",
+      "size": 3409,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/dynamic-verification/SKILL.md",
+      "sha256": "d9a16e772c866116f592ac037f5144a811b6e11766f4bb11be04eef6f9b10139",
+      "size": 5051,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/dynamic-verification/metadata.json",
+      "sha256": "7d43bc5b76975a15fcb24071f9f6dfb904a7abc7527b8ed12ba3d97ab5a3afa8",
+      "size": 1191,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/dynamic-verification/references/oracles-by-class.md",
+      "sha256": "a8f08d79b572d919593ecfed2af5df9e1e8643143d2bc2feacab4317ccb589b8",
+      "size": 4524,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/electron-security/SKILL.md",
+      "sha256": "0e3a814a64a1c2cfc90e1b23548738380d1357441d893c3c286a00ffcf996c33",
+      "size": 7885,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/electron-security/metadata.json",
+      "sha256": "1deb53c3cec2a4e1f17908ddc92dbf0e70f4fd82f4c0f72410e6cbe37b8e54a3",
+      "size": 1521,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/electron-security/references/electron-hardening.md",
+      "sha256": "4f43b281ae1b3ba054cfe093e86fc4713128233ed6557b794c8d41510ff5a95f",
+      "size": 4627,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/electron-security/references/verifying-findings.md",
+      "sha256": "92926011fb74e9236ca3e4891352622bf650f39fb72718a1aaf66aee21dde0eb",
+      "size": 4345,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/error-handling-security/SKILL.md",
+      "sha256": "37c3d45ec7df315550398f8dedae5bd3d329a47a8543b6778b8345c79d7b4164",
+      "size": 4480,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/error-handling-security/metadata.json",
+      "sha256": "31d8b3a3b43c166189e24c90adc0e3704709772192f15b9c841b690f5a3f9b7b",
+      "size": 1214,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/error-handling-security/references/framework-error-pages.md",
+      "sha256": "76eb9db30f715d52b78a19beaa68f6e44c779c2d2db68ee9e2368a2a8c452093",
+      "size": 3863,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/error-handling-security/references/verifying-findings.md",
+      "sha256": "20de08015d12490b4935a5804268a30d30603670fb35a8ceaca3beee2f304888",
+      "size": 3206,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/file-upload-security/SKILL.md",
+      "sha256": "36b31b7c85cfeeabe6841b68f08e9b770a1d902af71dae045b55395bfee31a48",
+      "size": 6510,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/file-upload-security/metadata.json",
+      "sha256": "064dc817a358c0d1532ce94a0ab100c95b72bf117ff081a82b9d67c46e0450e4",
+      "size": 1423,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/file-upload-security/references/direct-upload.md",
+      "sha256": "388bd818708d59fdfe255596dacec58478d966394ee75ac0e40b4439648fd0e1",
+      "size": 3112,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/file-upload-security/references/format-handling.md",
+      "sha256": "a778c30b6a57593173e298ff1cc410f70fd46ca79181fe754594bb4159f464c0",
+      "size": 4597,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/file-upload-security/references/verifying-findings.md",
+      "sha256": "8de6f7a956c1baa23687b88bd534e19c64dd3fcaa3aea27bf80f2db9118f0222",
+      "size": 3517,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/frontend-security/SKILL.md",
+      "sha256": "842c5762ddd0e0ec6d8c62a3e2ce3dd21fe4a4bb2d4d163dd611f66851172070",
+      "size": 7488,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/frontend-security/metadata.json",
+      "sha256": "64d9819cbf83721e00494bb1b72fd105836a0761b52f27328130f1b829262dd7",
+      "size": 1545,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/frontend-security/references/browser-controls.md",
+      "sha256": "fb7cd3620358b4dcfe6357b056a7abc4a7b06c5e7ff5a8debcafef296fc0674b",
+      "size": 6071,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/frontend-security/references/verifying-findings.md",
+      "sha256": "873134e7fb0c252a648cc554b52c90a2fc14e9d87583c046fcba19c0f62fcbd8",
+      "size": 3363,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/graphql-security/SKILL.md",
+      "sha256": "f39a9e0810a0066cb354c578d3f1fd6568dba99bc7019dfc85ab77d410f9b8a7",
+      "size": 5832,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/graphql-security/metadata.json",
+      "sha256": "006f737f70d8633bf083ccc544baea1f11ac60b718f42168ffc0a6791ff25886",
+      "size": 1373,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/graphql-security/references/graphql-limits.md",
+      "sha256": "47f9cb70988d8b684830ed6352a28e52809bb964987d160dd20af7d0ac83cb79",
+      "size": 4810,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/graphql-security/references/verifying-findings.md",
+      "sha256": "6ec23ec4629d2a89b41acba5712dced780c07a55a0944c47c8c9fefff7f1edee",
+      "size": 3332,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/iac-security/SKILL.md",
+      "sha256": "2b520d6450aabd31d87dcc586d8df818e4e9db7897ed1b50ee279185c0dd69ff",
+      "size": 5287,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/iac-security/metadata.json",
+      "sha256": "bbff73807a732334096a81dc5aa561f9e2ee91613822080726095ede51f0e792",
+      "size": 1299,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/iac-security/references/backends-and-state.md",
+      "sha256": "c029317798f863efe47ce11ec0e44f0a14282c14fac230bd8090604e6e55f297",
+      "size": 4291,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/iac-security/references/verifying-findings.md",
+      "sha256": "ecf3c0613dacdaacd7a5ceeab64fb04ade3e0b41e6fcaeeba181f6882e22ab64",
+      "size": 3440,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/iam-best-practices/SKILL.md",
+      "sha256": "0c29fc8c6e9f8ab5d3f9bded3ddec0f6bfdd89c703b6f5b843f7b389b6e1913d",
+      "size": 6674,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/iam-best-practices/metadata.json",
+      "sha256": "15da69814738b1c5c95173736df846b218bca1655628b15d66fee9853864ecab",
+      "size": 1480,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/iam-best-practices/references/escalation-paths.md",
+      "sha256": "cd2ab00ee1ce4081a3eba9154c25d9fa19f072c44171cd3c3b4a2a465b084b6b",
+      "size": 4769,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/iam-best-practices/references/verifying-findings.md",
+      "sha256": "db6e0aae768727e35511ee080d8088d15cb1cef8b6e6578c604ba137415227c2",
+      "size": 3174,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/llm-app-security/SKILL.md",
+      "sha256": "dd1ea0a9383534e181eb7f992e07288a1d6fcecdb19eee99bb3f6e723877bbbd",
+      "size": 6645,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/llm-app-security/metadata.json",
+      "sha256": "4bcb3519bf4b7fd9ae7a160fd7cdf6da6e2ec56ca64f568cdc457b93bbdc524a",
+      "size": 1559,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/llm-app-security/references/verifying-findings.md",
+      "sha256": "7efad05732efed584ea21185c4e3e2760a9fea90e9660c84bf4672d10062b0ea",
+      "size": 3520,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/logging-security/SKILL.md",
+      "sha256": "14baf21ba1786bfc6ad1d390c1f10b1a5aaf295b9b472f4135aecbdc6e47e74b",
+      "size": 5447,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/logging-security/metadata.json",
+      "sha256": "a50199470b8a6da984d1e2a3b07c4fd40c8b66276f1855912bd39d8b84a302f9",
+      "size": 1273,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/logging-security/references/verifying-findings.md",
+      "sha256": "94d773f3e90cbd0c7fd7640629762e8e1a9740fdb69345b6000f644f34145944",
+      "size": 3877,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/ml-security/SKILL.md",
+      "sha256": "813be81bf780ab0a004b239827f5ee3bf9f113546e3af08a2c0716793324f2ca",
+      "size": 6351,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/ml-security/metadata.json",
+      "sha256": "c87c6f12ec65a8a5fde25e3608afe9f37930e25941da5ba8cd795f5a6b32b1fe",
+      "size": 1417,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/ml-security/references/artifacts-and-provenance.md",
+      "sha256": "443503c704d5335049ee2c1a74ff9f23d11c5d42592a0fa7072415940b4e2498",
+      "size": 6384,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/ml-security/references/verifying-findings.md",
+      "sha256": "19f8fd17dc7145a9577ffc06d184be281b85737010f8b2548ff9fc207a2028d8",
+      "size": 3592,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/mobile-security/SKILL.md",
+      "sha256": "b1f0e1a53ae7777d29184c4dc3e3ea3aad8d03e3b8de67ad9c7d47362b668da5",
+      "size": 7543,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/mobile-security/metadata.json",
+      "sha256": "cb894254d803fa90135ae266ae7f67fc14fc1776984467316331abffcdc22e03",
+      "size": 1657,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/mobile-security/references/platform-specifics.md",
+      "sha256": "f75606a6338b121ff25dee548d88e2a2aacee47b7864450fd9e6805574aab2db",
+      "size": 5691,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/mobile-security/references/verifying-findings.md",
+      "sha256": "1a403dbc3c4fff5bfaec515e31aca1f49b8247cc8bae5379fa06f66f3af6b044",
+      "size": 4191,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/protocol-security/SKILL.md",
+      "sha256": "bf6c29b86b9abbb50ea6fb051b4d03004f8f3f613263e4bab5aa0fc6acca6ed0",
+      "size": 6032,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/protocol-security/metadata.json",
+      "sha256": "834a9152ffe45ee77d48252974a9c69f114b1d04a4501c72d6117c2577bca90b",
+      "size": 1384,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/protocol-security/references/tls-configuration.md",
+      "sha256": "af610afd1dcdec75da725ae42f050627601e246eb409e50951a218b042dc2efc",
+      "size": 9194,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/protocol-security/references/verifying-findings.md",
+      "sha256": "6b9ff7b0e11a29c4953c58cb046df5ed38d07e92cb844755efbcb4717b280b01",
+      "size": 4018,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/saas-security/SKILL.md",
+      "sha256": "9939b4c06d9bd5b7a51cf4da9bc176e934efd0ae8f490ff7320f68ecc6438ec0",
+      "size": 6997,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/saas-security/metadata.json",
+      "sha256": "307171710791ab43ec44ddcccb23783ebf49a52fea2edbc31e471e0258379133",
+      "size": 1439,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/saas-security/references/vendor-specifics.md",
+      "sha256": "b849e430704ef9d4a983e356e70a5303ba87adcbb07a7e551b4a30c8fc51c6b3",
+      "size": 3963,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/saas-security/references/verifying-findings.md",
+      "sha256": "75017368471282b6a5332a66345672ccf43fb72bc80c05518b88e94bcca3e188",
+      "size": 4746,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/secret-detection/SKILL.md",
+      "sha256": "ffe4feaf87a4692e069eba52b4317eafaa42056d725fbe006e0f3ee552eff372",
+      "size": 5760,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/secret-detection/metadata.json",
+      "sha256": "e631c633b4625c38abf59944b1e15c51104e3a81cf0485e628bf3a83a3b3f172",
+      "size": 1367,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/secret-detection/references/verifying-findings.md",
+      "sha256": "5234c06f1742a55b6156654cf008d87334f441996abc6b92bdf2a30fe5c3f741",
+      "size": 2512,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/secure-code-review/SKILL.md",
+      "sha256": "6dabd0896e90e98bded3b4cc010489f03abdc56cd7e4df6b43c7c9c158619f36",
+      "size": 5347,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/secure-code-review/metadata.json",
+      "sha256": "10ebb0622cd6ccb3e29ef22dc3f3241b222d686241332b42afaac5f113f0c206",
+      "size": 1437,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/secure-code-review/references/verifying-compliance-findings.md",
+      "sha256": "532db43fb4c071a95aef5d4581b57eeb366b3c717056e9560624551f5b6368b1",
+      "size": 3971,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/secure-code-review/references/verifying-findings.md",
+      "sha256": "57116b7691597b26c934786d264781a5a13a5052e2b630e9aeece3e90a1fa91f",
+      "size": 3310,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/security-regression-tests/SKILL.md",
+      "sha256": "a9a191c082818580fe476545d6781301dc9f25d76727d1301ca4eaf51f1d6451",
+      "size": 6168,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/security-regression-tests/metadata.json",
+      "sha256": "ab3c867164e32ebbf34dd480b4ffa89896d3d45a06deecadd692a528b094b0eb",
+      "size": 1233,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/security-regression-tests/references/test-by-class.md",
+      "sha256": "4eb865b1bf91c6756118576c3bbc805dbd5bda2a4b1a22c23765e9a13cdb0a0c",
+      "size": 5810,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/security-regression-tests/references/where-verification-runs.md",
+      "sha256": "fb627ab6303527862a7622f4a92f5bffff8d3a2c930dc776c616aaf176b5aef9",
+      "size": 2175,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/serverless-security/SKILL.md",
+      "sha256": "cde9ab987773d32da54ebacde4c778d8e589a98461a4364f38378885b8e826c9",
+      "size": 7031,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/serverless-security/metadata.json",
+      "sha256": "b20fa9e638852432823e1683a61dae85798cbbda5a1c1061f6a79c677a7fc4b8",
+      "size": 1542,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/serverless-security/references/platform-settings.md",
+      "sha256": "479232fb80bb0fe89c7f13f5860b520c55bd075bb06e757a77942f4096070452",
+      "size": 7479,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/serverless-security/references/verifying-findings.md",
+      "sha256": "d9b7b16be9cdafe5bb80bf3a96f10d9875409a09d1e100a00b14fe2539f1f4d5",
+      "size": 3854,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/ssrf-prevention/SKILL.md",
+      "sha256": "9e8465edc173ac05f1a6e34d4feacaf4c54ffc413334ecab6a472074a75d7697",
+      "size": 6518,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/ssrf-prevention/metadata.json",
+      "sha256": "0bda91d99a7f4eca539bcb717795ddb32b48c8bf51e81a27ad3e0063d578f0f5",
+      "size": 1464,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/ssrf-prevention/references/metadata-and-egress.md",
+      "sha256": "95f431e42d72cdf10946fef8f09e6ddea4262624a1e3ed54a2592650d5ff1f05",
+      "size": 6549,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/ssrf-prevention/references/verifying-findings.md",
+      "sha256": "1311423384d30c97fb66a2e5b1f55030c1f3476a6b876e9d48693125358ce859",
+      "size": 2537,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/supply-chain-security/SKILL.md",
+      "sha256": "63e3f3a2081365b7273c141ca21cc3aed4f0bf2a57400724c8c462fc1ac20296",
+      "size": 5455,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/supply-chain-security/metadata.json",
+      "sha256": "55dcfbd5505779443ecac5857179e3941702a1f7ed3e7705ddfee3d88171348f",
+      "size": 1556,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/supply-chain-security/references/ecosystem-controls.md",
+      "sha256": "c9dafa96b5798e7401af4515922c9b04864b70383fea9d0996c8278f9510a986",
+      "size": 4450,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/supply-chain-security/references/verifying-findings.md",
+      "sha256": "c9b550650f2289d488f9acd641066aed6fad2d0119aa6f7d4455f1aaf192aaab",
+      "size": 8569,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/template-injection/SKILL.md",
+      "sha256": "4fbdc57b720611c902966729b6c31dea34059b291b52d98af8ad26acd4c87e8a",
+      "size": 6292,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/template-injection/metadata.json",
+      "sha256": "aae75485f618d13fb6c4f593a71ea6826856c92e90c6553b0c23f95e391bd3d2",
+      "size": 1630,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/template-injection/references/engines.md",
+      "sha256": "d9d50f09c29b80843efb3e58b67544b02b75d85edf6d57dcd5e03b5e18836a96",
+      "size": 7782,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/template-injection/references/verifying-findings.md",
+      "sha256": "9f8f2ae6522c096133c4a3d0f6b2e2774c771569d89ea7b98bf6808c818c7d01",
+      "size": 3579,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/threat-modeling/SKILL.md",
+      "sha256": "803a6e812f7f375a95b766aef536fe49c6be5e7bf26e423c9bdbae7ba80559e8",
+      "size": 7311,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/threat-modeling/metadata.json",
+      "sha256": "9236b06f6653fb0d6cc7ae365170ed2c65aa01f173be4fd4d801a7de7f0d179b",
+      "size": 1276,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/threat-modeling/references/design-level-failures.md",
+      "sha256": "87ad1b19e1036891fb47a09344e0743cdb7ca22ac1634665eabd54757e3efce5",
+      "size": 6232,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/websocket-security/SKILL.md",
+      "sha256": "c37a2a618e4257d9cca9eda35677e35028988508d9510c9a0d1f5239c1ed3583",
+      "size": 6932,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/websocket-security/metadata.json",
+      "sha256": "c6e379918ad1bc1a5d009539c5a8d641972ad77555ea261f227ee3a44c27f3f0",
+      "size": 1535,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/websocket-security/references/limits-and-handshake.md",
+      "sha256": "5a544dc01c983d72cf783f9c4cc434fd7a19f53852e37314d6cbe9418a4818e1",
+      "size": 6048,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/claude-skills/.claude/skills/websocket-security/references/verifying-findings.md",
+      "sha256": "7b4e603a4cceea4028fd4ec417c6304e5bd2ea790f7335e2653b5edd4a3285fc",
+      "size": 3655,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-instructions.md",
+      "sha256": "e3e47bc3dbb6edcec93e50f8ab5784d43fc9713bb0f0a538cd616a9f859f36d0",
+      "size": 15859,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/api-security.instructions.md",
+      "sha256": "3db46d988b4c5b49cdc600eb0d24cd012a930e862b21ce3db1a47bf0f6f5e1f1",
+      "size": 4171,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/auth-security.instructions.md",
+      "sha256": "a53e299ccfd3cb049b2f8196863efd335648545b8d246c2b1fe9743af0185152",
+      "size": 6176,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/cicd-security.instructions.md",
+      "sha256": "ebf3b6db1bfaf4680bde27cbe59dea444f4d85cd644c0e221dcf6aaa8aeca8bb",
+      "size": 5335,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/container-security.instructions.md",
+      "sha256": "695ec231e1ad60c6958a949a17458397feaf99cf7bdd4707229206abfc5f70d1",
+      "size": 9876,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/cors-security.instructions.md",
+      "sha256": "cf2d70d6c72056879f77907060eb87097d49a8f436d579a3826c331263eb5c77",
+      "size": 4613,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/crypto-misuse.instructions.md",
+      "sha256": "dc50b1a58f4e77d238607ce28b521ab233e40f86a1959a7c5310f52280ccc899",
+      "size": 6744,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/database-security.instructions.md",
+      "sha256": "ef1d15b8b156d8b931591cf8b6b4b151fb130516a583bbbc35b63174e9d6ac64",
+      "size": 6354,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/deserialization-security.instructions.md",
+      "sha256": "c1b5f8f0e3e15dbdd742d4887fd09a09faa670cb4ca2ade702b63ede2d6b783d",
+      "size": 3917,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/dynamic-verification.instructions.md",
+      "sha256": "55a29ccfe0b54072a9e87bfe2278b7babebb171adb334155fd737c7aade21b2c",
+      "size": 4613,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/electron-security.instructions.md",
+      "sha256": "b2cb5f3f228589fcd5ea694dfee0240a9d29028663a26a5f81b5a44cf15ab4a9",
+      "size": 7404,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/error-handling-security.instructions.md",
+      "sha256": "0e4092f2baf9315c42a65633365f415305c2cbf1a439d97607405a390d85159d",
+      "size": 3965,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/file-upload-security.instructions.md",
+      "sha256": "ab9385042db334658d8ef496b420a5d062a72d41a5aea6c351185bd86f2a1cff",
+      "size": 5888,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/frontend-security.instructions.md",
+      "sha256": "7f900a71aeff074a41ba94473d33639932d4da8f224f4270c451783aa2030f6f",
+      "size": 6969,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/graphql-security.instructions.md",
+      "sha256": "298a179893e5e8f052216b51e7477aa7161c89facc0cd3f95548c398062d7981",
+      "size": 5378,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/iac-security.instructions.md",
+      "sha256": "6528b199ab93599b911d6be1ad1e6e92ef53866fd8221d77637d2191d9016779",
+      "size": 4852,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/iam-best-practices.instructions.md",
+      "sha256": "3639b26230bbea902092958a83689a7b389e557ecd2cf8e2257a430b0aaf6be4",
+      "size": 6209,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/llm-app-security.instructions.md",
+      "sha256": "ac6dd68a23681b88091ff29b60a1b9b69604fb316ace98977a42f7d2ef8b9a25",
+      "size": 6057,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/logging-security.instructions.md",
+      "sha256": "4c7efc6284b15441c4e9ee602eceb8b4ed0bccbd5b103fa021ebad0bdefa5d76",
+      "size": 4945,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/ml-security.instructions.md",
+      "sha256": "647f557a6cad6d8b29804c74a2e1aa083b1105ca655e095f901afcd78deabf1d",
+      "size": 5763,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/mobile-security.instructions.md",
+      "sha256": "cfe85ffcf6c21602ab12da9c8764032d5e879ae5104a6bd6b195f9eb6a4efa39",
+      "size": 6931,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/protocol-security.instructions.md",
+      "sha256": "a191cc3730b71a576e99328ce408d86a065f4208eec71b189d0004d24b3e409b",
+      "size": 5420,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/saas-security.instructions.md",
+      "sha256": "eea92d873d4e144c3c71ef9f85cd8ba7a825ef9401419c4fa371fad56ae568ab",
+      "size": 6373,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/secret-detection.instructions.md",
+      "sha256": "f7443308ffeece34b4f4b7b78270ee70c019167300b701b726c1554d5bcda357",
+      "size": 5186,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/secure-code-review.instructions.md",
+      "sha256": "bca8ffe1c8c6b4d3354a8b10b77ed1b02084aeb3073a7db21b6e6c5e37ed900c",
+      "size": 4686,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/security-regression-tests.instructions.md",
+      "sha256": "b1be96730b79c3b6ccc9e0c003c1cc3c52c5feb13b331af29c5818cd3ef1c999",
+      "size": 5535,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/serverless-security.instructions.md",
+      "sha256": "b9e57c61050988fa1bd9f9a07b449340a766641bdc3d2a58c235d6e34e2af048",
+      "size": 6412,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/ssrf-prevention.instructions.md",
+      "sha256": "62740c94aeaaf753c13115e6c446b9817127073dc97cead1fd4b6a69b8fab597",
+      "size": 5925,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/supply-chain-security.instructions.md",
+      "sha256": "2f773f1ab9f298abaa628d9994eaf41432b6bccfe0275d812bca15cc70b81b93",
+      "size": 4837,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/template-injection.instructions.md",
+      "sha256": "31abff37961e3e1e415f07412ade239e224b098fc4344713a06cdb98891e939e",
+      "size": 5655,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/threat-modeling.instructions.md",
+      "sha256": "665fbe6265b7845a65e773b1bab97bccbb1e3565c8dab5794c337f9d3839082c",
+      "size": 6738,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/copilot-rules/.github/instructions/websocket-security.instructions.md",
+      "sha256": "686fefe96351a6afcd9fde8a5646fb054478572895e7759e185156e194effcab",
+      "size": 6343,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/api-security.mdc",
+      "sha256": "1d1197882b4492e6e89bf010eb095dc9f910f1c6a99280c8ef7ecf722a985737",
+      "size": 4476,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/auth-security.mdc",
+      "sha256": "6786ed17f511ecf99cd9a14332e69c8c0805abad8795799734412dead0fd73d0",
+      "size": 6639,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/cicd-security.mdc",
+      "sha256": "2db4aa26669ad91371b5f160672c09fd99a5e891553f5e1827062629f9ac14d0",
+      "size": 5673,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/container-security.mdc",
+      "sha256": "f2f59120796b94acd94572eacb5aac7ec51372b1ee1b77f60cbecdaecd26b181",
+      "size": 10125,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/cors-security.mdc",
+      "sha256": "eb6d7b3a7990357f9692ab6da7feb58d5cec43c075d7190866e412e0cd950e65",
+      "size": 4915,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/crypto-misuse.mdc",
+      "sha256": "27eba845cbbb561c07ff9b15c5ccd88eec3959bfabc6e3769e939f288789debe",
+      "size": 7028,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/database-security.mdc",
+      "sha256": "6dc54d1123068b62df5148714a468664f275308acc18122504837525e6b2e761",
+      "size": 6672,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/deserialization-security.mdc",
+      "sha256": "108d8a7e0cfe11df78be5ec9f83bb472605539ff0c62d3825c739e6b7086afb7",
+      "size": 4344,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/dynamic-verification.mdc",
+      "sha256": "b33ea6ba8fa96ba692b2eac3e2818c0bb03e4afae60178c820442005ed469c35",
+      "size": 4931,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/electron-security.mdc",
+      "sha256": "d0b64774cb8de076106429b5c39ebba5df896c12cfc8d6eac19edeb3a89418f1",
+      "size": 7788,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/error-handling-security.mdc",
+      "sha256": "d769b592f6724c446207e49ab1bb5f9b97034a2ba0dd571b426acf4a50850e86",
+      "size": 4315,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/file-upload-security.mdc",
+      "sha256": "7785e9a5d39122e0d560356a261889d540f63658d6783651ed0ce554859fa0e1",
+      "size": 6322,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/frontend-security.mdc",
+      "sha256": "0604ec8367dd0234dba8f719c0569e847648b6378e56d9cf7474ee2c1197692c",
+      "size": 7393,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/graphql-security.mdc",
+      "sha256": "76e5eaec5af3a88dc6d3d7a34e25c3353cdf747c48606756e8755bcb27cf3d91",
+      "size": 5756,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/iac-security.mdc",
+      "sha256": "19c24e4eea6881ac6df1700ba065ebd3df6daa33f4b08026682da3ccbbe0dc28",
+      "size": 5234,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/iam-best-practices.mdc",
+      "sha256": "5d3c70330e1443d6dce97f6934879ae20faab0970456b1218747edc043f02d4b",
+      "size": 6617,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/llm-app-security.mdc",
+      "sha256": "a49971bcd08e9bda593f8513efb7a95cec36792e153312c445e3bb4e5ba1ba94",
+      "size": 6602,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/logging-security.mdc",
+      "sha256": "cfe7c18f95f3b637021a72a82c99c21f8c9dc2796453d9583ec268c0a1ea08aa",
+      "size": 5329,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/ml-security.mdc",
+      "sha256": "91ee7cbed0b2f8b81a37489c0fa8965efb728ca71913188106b29fda28e8a25b",
+      "size": 6210,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/mobile-security.mdc",
+      "sha256": "28b0c0abbd709b76aa22ed35ecc905995e76675ae838a31fffae7c42cd9e611c",
+      "size": 7448,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/protocol-security.mdc",
+      "sha256": "26b4e70c3567e2dac15eb89e2c0c5a92baea39ba60f0f7830ec1720276a260cc",
+      "size": 5877,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/saas-security.mdc",
+      "sha256": "9f74cc1546b8d6ff72b421d6beded316de34f5036e13af449d441df8571dd2c4",
+      "size": 6882,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/secret-detection.mdc",
+      "sha256": "bf693402e0b1b187255fc602e8a3b7064569a22adfebbb4409a8e84b92ab9db0",
+      "size": 5642,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/secure-code-review.mdc",
+      "sha256": "7ec7b58643f18203a65a7f900ee29f0d6510297157273ef67d37290447cf62a6",
+      "size": 5179,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/security-regression-tests.mdc",
+      "sha256": "b8cb9897811b07c66034a66967a65de9b1a79be6a75a11e1fda6e13df54dbd04",
+      "size": 6004,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/serverless-security.mdc",
+      "sha256": "99e7122587dd5c2076f92c528b1ab513bb10ebd4d53fe9440647c1801b075155",
+      "size": 6968,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/ssrf-prevention.mdc",
+      "sha256": "d2f7591d89f9b7bfae74ae5976b4cc2174a8a8197163cd30f0c86732f4a5a768",
+      "size": 6363,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/supply-chain-security.mdc",
+      "sha256": "3519dd3d023b7fad246b83e4d37857648142ca6c1e42c9439ffbe4ead320e6e5",
+      "size": 5295,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/template-injection.mdc",
+      "sha256": "34c950a072dca35386e1a65652709ce39c1337cdaeccdb76d175db217af0bfde",
+      "size": 6146,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/threat-modeling.mdc",
+      "sha256": "527c49076f9be18e7d124b26522cb3caf3d140cac7d84dacd7d8390fddc62cba",
+      "size": 7191,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/cursor-rules/.cursor/rules/websocket-security.mdc",
+      "sha256": "e8e2e57c0bb1995c949639785fa0eee560f4adb3ce0a322125292cd558b3ddd4",
+      "size": 6848,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/api-security.md",
+      "sha256": "074a7849cad2335461dac28ef780d9057f5d2a5587f0aed695d9bdcaeb3ce938",
+      "size": 4480,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/auth-security.md",
+      "sha256": "73ebdb4776cc294b775539e2bfafdb05682ae7b011c1820dff07e858addb83f3",
+      "size": 6643,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/cicd-security.md",
+      "sha256": "d47d421373db3a6b4fc7b6a524d0c05ca25a21a1d6ca58f97e934ee729e3f1c7",
+      "size": 5336,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/container-security.md",
+      "sha256": "8142eb1b3864d990ffadb51f57583849c2dd4cc1daba67fcd0b7929be1c8175f",
+      "size": 9877,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/cors-security.md",
+      "sha256": "805ed66dd17c61cd5424ed20b56132e335e45417469d4f77f5ecdc8788b69acb",
+      "size": 4919,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/crypto-misuse.md",
+      "sha256": "b8c34b225a1d999fb96b2b022e37213cf50639329206e652ad3439bec552b5b4",
+      "size": 7032,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/database-security.md",
+      "sha256": "1476667c99d0035d6583e5920929f0d3c471d5d9e1d2b4849bd68e5316b4405e",
+      "size": 6355,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/deserialization-security.md",
+      "sha256": "83d5c7e795e92ef13359c34291aa98b311a10e7ab33adec8229af146429da7bd",
+      "size": 3918,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/dynamic-verification.md",
+      "sha256": "c157be10650215788a44a8633cf82e4fa4285608d04347c9433eaaddcc295962",
+      "size": 4935,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/electron-security.md",
+      "sha256": "8f40658b44543653cebd24a93bb010bcc7868523959aa7e39700d4a3c7e16f0a",
+      "size": 7405,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/error-handling-security.md",
+      "sha256": "4b0117b96d7a238bbc78eb01aac55794e8f468a518e3a23f02cea864907cf679",
+      "size": 4319,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/file-upload-security.md",
+      "sha256": "ff5c19018cdda748193cab94ce66f5b891a7e51b57a9b35665776aee4bebf972",
+      "size": 6326,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/frontend-security.md",
+      "sha256": "1ed55f47c126bb698a89472cb6b5e3f27c9e39066d85feb91b1f4e7513aac561",
+      "size": 6970,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/graphql-security.md",
+      "sha256": "a7f1a1202d3b7f9668d418ea79b4cf529783dc989c8958c3739dd5f7e561958f",
+      "size": 5379,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/iac-security.md",
+      "sha256": "da2d78d09e19109759aa87331a5f28605a3874252fdcb869085ccd05de5459df",
+      "size": 4853,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/iam-best-practices.md",
+      "sha256": "6c0d9dfb8850eaa822b7cfeb2787d7cb65f67a6b53a99969fc007b6e5140b026",
+      "size": 6210,
+      "action": "unchanged"
+    },
+    {
+      "path": "dist/devin-rules/.devin/rules/llm-app-security.md",
+      "sha256": "adb7c7a032278b650e07ccbfcfce45077c092c90752c87feae197b9259902a6d",
+      "size": 6123,
+      "action": "unchanged"
+    },
+    {
       "path": "dist/devin-rules/.devin/rules/logging-security.md",
-      "sha256": "3eadc88d832bbb3fd50e22e79739dbfb186962dab6d72910a51ca61d9d1ef3f2",
-      "size": 3765,
+      "sha256": "9a12965405f36c6f156df93b9f6eda36bdc133e21df7095810f2fe6ce4abbe49",
+      "size": 5333,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/ml-security.md",
-      "sha256": "3609775b68dbb739bd82cf8b6787f9e6e3da4707ff20da01cebf963e168b5aca",
-      "size": 2343,
+      "sha256": "95b0ccc86f6da436c99012e5a6d6f64740ec5ccbfa1ed17afc2227e3d864c463",
+      "size": 5764,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/mobile-security.md",
-      "sha256": "edf1c3ac6829536d43bcc4503cf38fb8ef9d7b1dbc66da4085a8d6ec52e85d74",
-      "size": 4108,
+      "sha256": "5c04ea501c0caa5a5e624137bdbd356dc21690e0e862222464ff9329c3d2f212",
+      "size": 6932,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/protocol-security.md",
-      "sha256": "47bfa9f1d9da81c1e5db94ea7bf4c2140d7b8d9774e83816b8b149bc8112919c",
-      "size": 3643,
+      "sha256": "b7a015ec65ae4851859859cd863e9bb20a2892d4b8d8060a7dcc98451abdb2d6",
+      "size": 5881,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/saas-security.md",
-      "sha256": "2cde6b3155c50c0c21110ffedc32a6a89e46c8612d718413cb306a669c410f35",
-      "size": 7511,
+      "sha256": "93c557225a5327adce55aa09b728e5510bcc0abff30207dd7fdfc586f426149f",
+      "size": 6886,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/secret-detection.md",
-      "sha256": "71496cf583cc47216d0b5b435be00787bb9ad476020f350b7c329c799bed316e",
-      "size": 3803,
+      "sha256": "6a3f82e6dabb759431c8a130061a3ba398108a18283313d48a23beb6338bf4fb",
+      "size": 5646,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/secure-code-review.md",
-      "sha256": "a129f7313fcfc933798ac73da6478af63c5753a58abb03520d38ef8309badcc0",
-      "size": 3143,
+      "sha256": "20f525173682cd433251c6e19337b706b85d53519f2cefb65d02ac60424072fd",
+      "size": 5183,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/security-regression-tests.md",
-      "sha256": "f7409057dcc9bf78479f3b590da37d3570d3630a19cf68a716970d4fcec46762",
-      "size": 3092,
+      "sha256": "73adfa39abf43db059065d5855304ed876ed85e1dce793d6bed6e73103d6bf47",
+      "size": 6008,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/serverless-security.md",
-      "sha256": "c9875ac0a1326cdb85c9a1c089fa19ae205d3ba2193aa9cad042755381273904",
-      "size": 3244,
+      "sha256": "11cb4856cd2a6021f9cd10d3467a9de560b295e9bbd43d13362daa31faab8600",
+      "size": 6413,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/ssrf-prevention.md",
-      "sha256": "37925caa7074098bf22e5e1d1088fe65dd4c9292a9cd35486bb44bf8ae30901d",
-      "size": 5139,
+      "sha256": "63ae28c39051f95fe6cd5de2586410d5457558cd2acd05cc3a50d29b48abda8c",
+      "size": 6367,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/supply-chain-security.md",
-      "sha256": "39bad927fa74f9a27d349a00e3a3b01822c9dc260ed000136516280c99d05682",
-      "size": 3969,
+      "sha256": "67febac052d72e3287eb2611f2b2578e7e619f8a0e58421f393691035b043c1b",
+      "size": 5299,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/template-injection.md",
-      "sha256": "956da12fed8a073df27277e20f9d9915c230b038cad08f488851f0aa082346cd",
-      "size": 3725,
+      "sha256": "4d0be96444457dd65d4f1397b2b79caed239f6191dce0afe6589d5d53b3a48bc",
+      "size": 6150,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/threat-modeling.md",
-      "sha256": "b62b834b48c6e52deb9a5648275a4f21471c1beb9489512b942d2231b17d59c0",
-      "size": 5467,
+      "sha256": "9e53c311d7ce5ab94e1c03fbfa5d0a66cff44f7e26ced1c26aa396db9a9152ff",
+      "size": 7195,
       "action": "unchanged"
     },
     {
       "path": "dist/devin-rules/.devin/rules/websocket-security.md",
-      "sha256": "ead136b74ddf230c7b9ca740cd02ca90d03a769ae6291789c2807cdc93f24389",
-      "size": 4682,
+      "sha256": "03c32d268fd211875d5beb4f54e96935d70abde5d26378fd6dc77c5eccf1ed2c",
+      "size": 6344,
       "action": "unchanged"
     },
     {
       "path": "dist/devin.md",
-      "sha256": "3b337dc600d83af2cc44e0e584af5e052ab6e557f3e70c03e7aa4604cc04ea98",
-      "size": 12676,
+      "sha256": "28f4e45588486dfc2c8833e88190b8512bb0d5b8268814b3f6ce916a314c1f8e",
+      "size": 15834,
       "action": "unchanged"
     },
     {
       "path": "profiles/financial-services.yaml",
-      "sha256": "acb528c2366dd4164d53af1c35b8672548451b991771794ad660da4511af8158",
-      "size": 1802,
+      "sha256": "b42ba5c16fadac6a087d5e5baaff6af9ee3e63bbe270d2c9f07ba5ef2aeb4c37",
+      "size": 1777,
       "action": "unchanged"
     },
     {
       "path": "profiles/government.yaml",
-      "sha256": "3d77e46a538ffec8d4ecffb1a70cc7620ba5e034462016ce0e92932b60e438cb",
-      "size": 2353,
+      "sha256": "0b46522bf042f38437c2c5f239042e4c1b6f1c806f8880d82ae614d473e17fd4",
+      "size": 2328,
       "action": "unchanged"
     },
     {
       "path": "profiles/healthcare.yaml",
-      "sha256": "1d87addf726b2507104c71b9d4d7580d34600420dd6412cf861708eca0fb37df",
-      "size": 1771,
+      "sha256": "aa386dd237f08b310323345e60ee9b00d23963aeed8f729bbb119d6c80e4dab0",
+      "size": 1746,
       "action": "unchanged"
     },
     {
@@ -1688,8 +2288,8 @@
     },
     {
       "path": "skills/api-security/SKILL.md",
-      "sha256": "6b9ece3c80b6e2b0e18ee34f31e7fa6dca276d101ca804d710eec845065d1394",
-      "size": 9675,
+      "sha256": "c9d9573f7b37d3ba8003af5ef1cb6ce13e38ff974dc3620a218c594898b92a7a",
+      "size": 5993,
       "action": "unchanged"
     },
     {
@@ -1705,6 +2305,12 @@
       "action": "unchanged"
     },
     {
+      "path": "skills/api-security/references/verifying-findings.md",
+      "sha256": "3cafabce7084517480caa074473df2c63ca42c533f09c7ab78c2a0150ffec5ca",
+      "size": 2236,
+      "action": "unchanged"
+    },
+    {
       "path": "skills/api-security/tests/corpus.json",
       "sha256": "ca1325b33771f7fbfb32f8ebf8ca8cdf852739da607b417cd976bbf6ea057037",
       "size": 2083,
@@ -1712,8 +2318,14 @@
     },
     {
       "path": "skills/auth-security/SKILL.md",
-      "sha256": "67d2a1b26464396e77614b71d984224841b91c69478a40d48925a0b3ac96c36d",
-      "size": 6860,
+      "sha256": "32eaa4c640eb3d95e61f2c05fc97d693163018fc42957fcebbaf79042f5a9adb",
+      "size": 8415,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/auth-security/references/verifying-findings.md",
+      "sha256": "287f30e4efadf0f3f0d5a2e7a29b819e369d553289b22299474f458dbe91d4a7",
+      "size": 4338,
       "action": "unchanged"
     },
     {
@@ -1736,8 +2348,8 @@
     },
     {
       "path": "skills/cicd-security/SKILL.md",
-      "sha256": "7d2d148c485668e620978b839c38eac96d9c438e6334032a113baf3cefb37512",
-      "size": 9064,
+      "sha256": "7aacf0e3403dc244f8e5da1128c74d67ec64793103796c168f81c57c28223fda",
+      "size": 8698,
       "action": "unchanged"
     },
     {
@@ -1747,45 +2359,39 @@
       "action": "unchanged"
     },
     {
+      "path": "skills/cicd-security/references/verifying-findings.md",
+      "sha256": "632a3b67eb08b48dc294357eb04bfdf6e6d088ea5fdc3168c3b67c5c48881f57",
+      "size": 3879,
+      "action": "unchanged"
+    },
+    {
       "path": "skills/cicd-security/tests/corpus.json",
       "sha256": "8783dd5836bda74a6a098635e7cb57cf32dbae0a4e16eb2a37361a7cb98fcef8",
       "size": 2265,
       "action": "unchanged"
     },
     {
-      "path": "skills/compliance-awareness/SKILL.md",
-      "sha256": "6dfa4fb110ecccd52a75efce962465d7ee77e61fe7e50f9cf8cc12fc3181074c",
-      "size": 4651,
-      "action": "unchanged"
-    },
-    {
-      "path": "skills/compliance-awareness/frameworks/cwe_mapping.yaml",
-      "sha256": "2ce6182183ca31d9feca34b87d909115f17231918b5c452804ffb2980bc2f997",
-      "size": 1936,
-      "action": "unchanged"
-    },
-    {
-      "path": "skills/compliance-awareness/frameworks/owasp_mapping.yaml",
-      "sha256": "bb6ee0a8742ec50aa3bb7a4a947cfbf264e9d9cfbd26f959d6c627bc6faf3e3b",
-      "size": 1879,
-      "action": "unchanged"
-    },
-    {
-      "path": "skills/compliance-awareness/tests/corpus.json",
-      "sha256": "9f0de7fa2b8fca9d9b043774d9e8f04228ab35bd83517034060a0992d15d1c73",
-      "size": 4197,
-      "action": "unchanged"
-    },
-    {
       "path": "skills/container-security/SKILL.md",
-      "sha256": "b4a503d946a416cdd5280917bbc2005019d138c0c707bbbe48d960b17917df81",
-      "size": 13167,
+      "sha256": "41103e18e32fd58e1bf5043d2fc364e7ba7c472ed0bf1aa24120497a3d1ae6f8",
+      "size": 14360,
       "action": "unchanged"
     },
     {
       "path": "skills/container-security/checklists/k8s_pod_security.yaml",
       "sha256": "a2950ed8bc1407ddcd08decd5d887a5648a31b3343e98f269071e249337fe51a",
       "size": 2606,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/container-security/references/eol-base-images.md",
+      "sha256": "bec1257d369342a9e8e238f374fb3d0f51d7ab3444541dc713f16ba3ad2cf485",
+      "size": 1644,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/container-security/references/verifying-findings.md",
+      "sha256": "78286b48da35c98b276a0cf4ecbbb70c04d4cfaea7dc006f575ee223d0b7b5fe",
+      "size": 3962,
       "action": "unchanged"
     },
     {
@@ -1796,8 +2402,14 @@
     },
     {
       "path": "skills/cors-security/SKILL.md",
-      "sha256": "3b113561ef98dc63bf8372ecccf4de849cfb8276b8b960bb5041710d1d06ae7d",
-      "size": 5891,
+      "sha256": "85f3c91a3351166c2d15a333f791d20cf6f7bb18b4198d9f57058aa93c4dd9f5",
+      "size": 6187,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/cors-security/references/verifying-findings.md",
+      "sha256": "712788a38e4deb038b08849e92d4a6082d1850f32b677e63680e4ad2e39e6ef8",
+      "size": 3778,
       "action": "unchanged"
     },
     {
@@ -1814,8 +2426,14 @@
     },
     {
       "path": "skills/crypto-misuse/SKILL.md",
-      "sha256": "1aefa23a8d5b5a7af794bbc7bee41fd1a024e0ee619d0af7fe4a9e407fa6bec1",
-      "size": 6316,
+      "sha256": "c73934ecd631356b0cc520d83ebd649354cfed8a6b9d0fbd5b07f3bf96efddf5",
+      "size": 9185,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/crypto-misuse/references/verifying-findings.md",
+      "sha256": "73146b334d32222af1986c41cb8faf43c94c705cab7b4c47cb0f48b7b5cbb927",
+      "size": 4833,
       "action": "unchanged"
     },
     {
@@ -1838,8 +2456,20 @@
     },
     {
       "path": "skills/database-security/SKILL.md",
-      "sha256": "10acc006823b54c89308e5490b301bdd94d30c3f7c014ecbdb653e69630ae493",
-      "size": 6492,
+      "sha256": "f73ccdf9a75c248df66a3c0228b6e68896f699a87ab711a47425d220bc530fdb",
+      "size": 8995,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/database-security/references/orm-safe-query-examples.md",
+      "sha256": "e61446ab38261bfef60f6a53d732e4736c458ff6715ffa9a56d4cf50408a3106",
+      "size": 4806,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/database-security/references/verifying-findings.md",
+      "sha256": "6346eaddd3cf9ce391005c123b82242ddb5d6f6a018a2a9e5ddf543d8bdd7d38",
+      "size": 2331,
       "action": "unchanged"
     },
     {
@@ -1861,27 +2491,45 @@
       "action": "unchanged"
     },
     {
-      "path": "skills/dependency-audit/SKILL.md",
-      "sha256": "3307bb3871a367a06d3cc9967554fe7db1c7206fee41721b767685af6569563d",
-      "size": 6409,
-      "action": "unchanged"
-    },
-    {
-      "path": "skills/dependency-audit/rules/known_malicious.json",
-      "sha256": "49a80cdabb07befdf4675e7d2ff1d40aaae58a423e382647b44d97d47a328189",
-      "size": 925,
-      "action": "unchanged"
-    },
-    {
-      "path": "skills/dependency-audit/tests/corpus.json",
-      "sha256": "1ef397e67aca2f438bbef18c4728ca5e32f7b66e2e17731ddbc4ca9b63c7faac",
-      "size": 1094,
-      "action": "unchanged"
-    },
-    {
       "path": "skills/deserialization-security/SKILL.md",
-      "sha256": "11820a540514e2abe6f018e02924677132502208a5f4451300c5d518dd47eaee",
-      "size": 7883,
+      "sha256": "067062094a74a75e28ee4f894d268df97a6f5e6fe2e20fa94d94faa0eb94f521",
+      "size": 6993,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/deserialization-security/references/dotnet.md",
+      "sha256": "69eb37f79e26d6436ea0cf7c7414f6ee499fcc9f10e0e5675047bccc20402ea2",
+      "size": 1945,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/deserialization-security/references/java.md",
+      "sha256": "2fc5d75622dd04c42db73e2b58837602d4346dafbdda14ab0f90545ba1f6803e",
+      "size": 3581,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/deserialization-security/references/php-ruby.md",
+      "sha256": "58e3a16fb2a8bac1afc43b7e09f2e7f4faf8266048896c776231cf1fae0ad62c",
+      "size": 2481,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/deserialization-security/references/python.md",
+      "sha256": "f4ecbce36c70abf6acf24be5b65a7ea9a8a3c4a300c012744fd58f787e6c11b1",
+      "size": 2670,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/deserialization-security/references/verifying-findings.md",
+      "sha256": "fae1d51d7bc452bb0cff8dc7d9681bd9fec6752edec7a379fcd6a106fa7e9405",
+      "size": 3764,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/deserialization-security/references/xml.md",
+      "sha256": "7f79802793d40c550b5db156237dfde55b1dd8286207815e5745c1f8b2bde1d0",
+      "size": 3409,
       "action": "unchanged"
     },
     {
@@ -1898,20 +2546,38 @@
     },
     {
       "path": "skills/dynamic-verification/SKILL.md",
-      "sha256": "756904a712295649647ce1784254ea53bec7ff1ca0ce79ff69506d91f70dfe19",
-      "size": 10796,
+      "sha256": "f446b831ba6f8107ecf40be2a9f8666f890749a8fb2c9291605eb5c40cbedfdc",
+      "size": 11266,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/dynamic-verification/references/oracles-by-class.md",
+      "sha256": "a8f08d79b572d919593ecfed2af5df9e1e8643143d2bc2feacab4317ccb589b8",
+      "size": 4524,
       "action": "unchanged"
     },
     {
       "path": "skills/electron-security/SKILL.md",
-      "sha256": "b8bd28898b36b08387b6d1e772eda553b75f5847e6fe55b2f056fdbaf811ba23",
-      "size": 11179,
+      "sha256": "f11a89b3bcedd6f341189322d0389d391372e5e57e6649526072607f680b56c8",
+      "size": 10641,
       "action": "unchanged"
     },
     {
       "path": "skills/electron-security/checklists/electron_hardening.yaml",
       "sha256": "3901c6cc268dd364c900f5e62702c17667249139738c9740ca2f1c56e22b5ee0",
       "size": 2827,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/electron-security/references/electron-hardening.md",
+      "sha256": "4f43b281ae1b3ba054cfe093e86fc4713128233ed6557b794c8d41510ff5a95f",
+      "size": 4627,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/electron-security/references/verifying-findings.md",
+      "sha256": "92926011fb74e9236ca3e4891352622bf650f39fb72718a1aaf66aee21dde0eb",
+      "size": 4345,
       "action": "unchanged"
     },
     {
@@ -1922,20 +2588,26 @@
     },
     {
       "path": "skills/error-handling-security/SKILL.md",
-      "sha256": "c8bf9ac2dcbe87796739f4db70d99ce9d2180d21e15c9f4503b1ee1d5befe51f",
-      "size": 5827,
+      "sha256": "8ed08f3f4d5add7f8225d6138ec365b363db3681693689972bb211ab792c7add",
+      "size": 6403,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/error-handling-security/references/framework-error-pages.md",
+      "sha256": "76eb9db30f715d52b78a19beaa68f6e44c779c2d2db68ee9e2368a2a8c452093",
+      "size": 3863,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/error-handling-security/references/verifying-findings.md",
+      "sha256": "20de08015d12490b4935a5804268a30d30603670fb35a8ceaca3beee2f304888",
+      "size": 3206,
       "action": "unchanged"
     },
     {
       "path": "skills/error-handling-security/rules/error_response_template.json",
       "sha256": "92e0a2f71c8a8b3bab305f2ab3ab2019db13d2ced1333cff4d1673984ee27bd1",
       "size": 1330,
-      "action": "unchanged"
-    },
-    {
-      "path": "skills/error-handling-security/rules/redaction_patterns.json",
-      "sha256": "89863f3c655cf10aca9c356ffedad532ac2d04f2f308b592dc078f70f25b17d4",
-      "size": 1620,
       "action": "unchanged"
     },
     {
@@ -1946,8 +2618,26 @@
     },
     {
       "path": "skills/file-upload-security/SKILL.md",
-      "sha256": "be848fd35b99c03746a01c221cf85a9e4e297ebf96fa897491b3113fbc94afff",
-      "size": 8044,
+      "sha256": "3a35c6a01834fde916b5c5e78d36d201e1105709371c95fc2f7ed0fccc7a90a5",
+      "size": 8724,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/file-upload-security/references/direct-upload.md",
+      "sha256": "388bd818708d59fdfe255596dacec58478d966394ee75ac0e40b4439648fd0e1",
+      "size": 3112,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/file-upload-security/references/format-handling.md",
+      "sha256": "a778c30b6a57593173e298ff1cc410f70fd46ca79181fe754594bb4159f464c0",
+      "size": 4597,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/file-upload-security/references/verifying-findings.md",
+      "sha256": "8de6f7a956c1baa23687b88bd534e19c64dd3fcaa3aea27bf80f2db9118f0222",
+      "size": 3517,
       "action": "unchanged"
     },
     {
@@ -1964,8 +2654,20 @@
     },
     {
       "path": "skills/frontend-security/SKILL.md",
-      "sha256": "71947f9cf8193c32e64841a0466d748218cac8a8b2fd2b0fd9cd1e8035fa1966",
-      "size": 7280,
+      "sha256": "333ca258e51ff61e0b1b8388dabddd6c81ecb00d174531c78ecdb6227d056eaa",
+      "size": 9899,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/frontend-security/references/browser-controls.md",
+      "sha256": "fb7cd3620358b4dcfe6357b056a7abc4a7b06c5e7ff5a8debcafef296fc0674b",
+      "size": 6071,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/frontend-security/references/verifying-findings.md",
+      "sha256": "873134e7fb0c252a648cc554b52c90a2fc14e9d87583c046fcba19c0f62fcbd8",
+      "size": 3363,
       "action": "unchanged"
     },
     {
@@ -1988,8 +2690,20 @@
     },
     {
       "path": "skills/graphql-security/SKILL.md",
-      "sha256": "4a732987a935094a70fdfee35388f8cd4ca183defa99d9392f921661cf47c92e",
-      "size": 7076,
+      "sha256": "4959885ab31bd4a66f13fef8760c48ea727116d8f8b120f17a86cf5e77330e91",
+      "size": 7825,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/graphql-security/references/graphql-limits.md",
+      "sha256": "47f9cb70988d8b684830ed6352a28e52809bb964987d160dd20af7d0ac83cb79",
+      "size": 4810,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/graphql-security/references/verifying-findings.md",
+      "sha256": "6ec23ec4629d2a89b41acba5712dced780c07a55a0944c47c8c9fefff7f1edee",
+      "size": 3332,
       "action": "unchanged"
     },
     {
@@ -2006,8 +2720,8 @@
     },
     {
       "path": "skills/iac-security/SKILL.md",
-      "sha256": "67d7d26c31d8518a1226e42b29ff112509df7e99ef4f838747b8edfbf0f475c6",
-      "size": 6253,
+      "sha256": "9fbd850095c324ab35a8ded0030d9c3d2cf8688dbe3f41c94cc8f982013e270c",
+      "size": 7143,
       "action": "unchanged"
     },
     {
@@ -2023,6 +2737,18 @@
       "action": "unchanged"
     },
     {
+      "path": "skills/iac-security/references/backends-and-state.md",
+      "sha256": "c029317798f863efe47ce11ec0e44f0a14282c14fac230bd8090604e6e55f297",
+      "size": 4291,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/iac-security/references/verifying-findings.md",
+      "sha256": "ecf3c0613dacdaacd7a5ceeab64fb04ade3e0b41e6fcaeeba181f6882e22ab64",
+      "size": 3440,
+      "action": "unchanged"
+    },
+    {
       "path": "skills/iac-security/tests/corpus.json",
       "sha256": "f613383f77bd5d8c6331ccd02d57a54103af4c561b4e50a9697ad3cb0f0e480d",
       "size": 5089,
@@ -2030,8 +2756,20 @@
     },
     {
       "path": "skills/iam-best-practices/SKILL.md",
-      "sha256": "92205193f45a0719fd584d9ffca6c0a8fe698dda7482003b24657d2931eabac3",
-      "size": 9108,
+      "sha256": "5bd1e6578c3ec36f7e8201d445b7bcc3d78efd2f25f9df47ef6021f28dbdc981",
+      "size": 9061,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/iam-best-practices/references/escalation-paths.md",
+      "sha256": "cd2ab00ee1ce4081a3eba9154c25d9fa19f072c44171cd3c3b4a2a465b084b6b",
+      "size": 4769,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/iam-best-practices/references/verifying-findings.md",
+      "sha256": "db6e0aae768727e35511ee080d8088d15cb1cef8b6e6578c604ba137415227c2",
+      "size": 3174,
       "action": "unchanged"
     },
     {
@@ -2054,8 +2792,14 @@
     },
     {
       "path": "skills/llm-app-security/SKILL.md",
-      "sha256": "094c8c8792916bb7a3d7dc6ab5721aa4f93865eebb90540fe26a8e9c4bb370f7",
-      "size": 6970,
+      "sha256": "2dba61ecb2e6305b48d0c5ad1be2b33fe066c343d3f2c3069b8f771b5ef0e5b1",
+      "size": 8635,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/llm-app-security/references/verifying-findings.md",
+      "sha256": "7efad05732efed584ea21185c4e3e2760a9fea90e9660c84bf4672d10062b0ea",
+      "size": 3520,
       "action": "unchanged"
     },
     {
@@ -2072,8 +2816,14 @@
     },
     {
       "path": "skills/logging-security/SKILL.md",
-      "sha256": "53d8eb6614d089477f979891c6cca6c8155a16762e1af668b73e16cb9537c38f",
-      "size": 6533,
+      "sha256": "816368c2aca34ce1de12ce6c1574c08b7984b203e762e1726802fc7a5cac9433",
+      "size": 7394,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/logging-security/references/verifying-findings.md",
+      "sha256": "94d773f3e90cbd0c7fd7640629762e8e1a9740fdb69345b6000f644f34145944",
+      "size": 3877,
       "action": "unchanged"
     },
     {
@@ -2084,26 +2834,32 @@
     },
     {
       "path": "skills/logging-security/rules/redaction_patterns.json",
-      "sha256": "4287c337824fffea9ee5397de54f95d01490e082e51ee96491bae5c45e7a0209",
-      "size": 1743,
+      "sha256": "af42ada5dd30e0fc6db6234e0b95de3583a026ff29ca399d3c04731ec60e2b04",
+      "size": 2517,
       "action": "unchanged"
     },
     {
       "path": "skills/logging-security/tests/corpus.json",
-      "sha256": "a36a88d2d653c60c9761b311603e435946e002e2e145de229161e5072376e238",
-      "size": 3991,
+      "sha256": "7505d8b873a94d130efabb219362d71c0dc1fc1497bc1b873f84e446bf265876",
+      "size": 6259,
       "action": "unchanged"
     },
     {
       "path": "skills/ml-security/SKILL.md",
-      "sha256": "567ef61e42afa26366b439d8bcf701b9e1ac1e650ec7f84e70e0de89084ccdf8",
-      "size": 5238,
+      "sha256": "d3979787176a35e8ed5205c6ed687edfaf83b2cb0801ec2d8081e61e4eb0c770",
+      "size": 8427,
       "action": "unchanged"
     },
     {
-      "path": "skills/ml-security/rules/unsafe_deserialization.json",
-      "sha256": "a94c96a934a7019352b332ce55ed928a9839bb1770ec965b950214c8409ac217",
-      "size": 2203,
+      "path": "skills/ml-security/references/artifacts-and-provenance.md",
+      "sha256": "443503c704d5335049ee2c1a74ff9f23d11c5d42592a0fa7072415940b4e2498",
+      "size": 6384,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/ml-security/references/verifying-findings.md",
+      "sha256": "19f8fd17dc7145a9577ffc06d184be281b85737010f8b2548ff9fc207a2028d8",
+      "size": 3592,
       "action": "unchanged"
     },
     {
@@ -2114,8 +2870,8 @@
     },
     {
       "path": "skills/mobile-security/SKILL.md",
-      "sha256": "b3fa573a73c305b165d289e86fcb6a6d54ba2d61bcc2e88a56b792442c2da268",
-      "size": 7325,
+      "sha256": "cf5c89ca772b4db505ed1d1375222d74550d26d736c239752b5d55e35d54d217",
+      "size": 9815,
       "action": "unchanged"
     },
     {
@@ -2131,6 +2887,18 @@
       "action": "unchanged"
     },
     {
+      "path": "skills/mobile-security/references/platform-specifics.md",
+      "sha256": "f75606a6338b121ff25dee548d88e2a2aacee47b7864450fd9e6805574aab2db",
+      "size": 5691,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/mobile-security/references/verifying-findings.md",
+      "sha256": "1a403dbc3c4fff5bfaec515e31aca1f49b8247cc8bae5379fa06f66f3af6b044",
+      "size": 4191,
+      "action": "unchanged"
+    },
+    {
       "path": "skills/mobile-security/tests/corpus.json",
       "sha256": "3402d7b242077e5914771a1ad8c3e20348f2771050cef8b8d8e09a886e3371ab",
       "size": 4141,
@@ -2138,8 +2906,20 @@
     },
     {
       "path": "skills/protocol-security/SKILL.md",
-      "sha256": "cd046d20d584a2e6d03df4289a2f85315354ce8459d8a12754e3a87661bef1cf",
-      "size": 6713,
+      "sha256": "8ba3d45977e571d4168853ce872f90bb8ef67bbeb71bcf8939ff1302a8771459",
+      "size": 8118,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/protocol-security/references/tls-configuration.md",
+      "sha256": "af610afd1dcdec75da725ae42f050627601e246eb409e50951a218b042dc2efc",
+      "size": 9194,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/protocol-security/references/verifying-findings.md",
+      "sha256": "6b9ff7b0e11a29c4953c58cb046df5ed38d07e92cb844755efbcb4717b280b01",
+      "size": 4018,
       "action": "unchanged"
     },
     {
@@ -2162,8 +2942,14 @@
     },
     {
       "path": "skills/saas-security/SKILL.md",
-      "sha256": "9808d80ac981433531ce450e4a18ea61a04b3229ee962d006057ac468460ca22",
-      "size": 13017,
+      "sha256": "9a0c0471121bed424dce102084c820f32e4cff9ac1263a2e1bd275ba24aa884b",
+      "size": 9019,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/saas-security/references/verifying-findings.md",
+      "sha256": "75017368471282b6a5332a66345672ccf43fb72bc80c05518b88e94bcca3e188",
+      "size": 4746,
       "action": "unchanged"
     },
     {
@@ -2264,14 +3050,20 @@
     },
     {
       "path": "skills/secret-detection/SKILL.md",
-      "sha256": "6ed80622ea24ad6717830b1c62fafb37d8b9a67e1ea81a54bfb759183a79ce66",
-      "size": 8908,
+      "sha256": "d5efebdeae0010c11af96433be73ff5cbd8b1bcffebfbc646a016ec0581deb8e",
+      "size": 8065,
       "action": "unchanged"
     },
     {
       "path": "skills/secret-detection/checklists/secret_detection.yaml",
-      "sha256": "23272ec053749ba1f6f0f9b4aca6f32d2ccb3396b2f4afc3ca7e799cd55b4e09",
-      "size": 30439,
+      "sha256": "42939af89016b7eca3e6eec2b3b7585223141286be5d66d75870bb98e50aba09",
+      "size": 31092,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/secret-detection/references/verifying-findings.md",
+      "sha256": "5234c06f1742a55b6156654cf008d87334f441996abc6b92bdf2a30fe5c3f741",
+      "size": 2512,
       "action": "unchanged"
     },
     {
@@ -2282,8 +3074,8 @@
     },
     {
       "path": "skills/secure-code-review/SKILL.md",
-      "sha256": "7820a29833041fb7fb735b033997fee7977b325b45b7b822695667e71b9f5f7c",
-      "size": 5564,
+      "sha256": "6d9bdb717d0e482f2ca1ff06073d7f39ab92721fe2abaf2c1397ef7501483276",
+      "size": 7379,
       "action": "unchanged"
     },
     {
@@ -2299,21 +3091,45 @@
       "action": "unchanged"
     },
     {
+      "path": "skills/secure-code-review/references/verifying-compliance-findings.md",
+      "sha256": "532db43fb4c071a95aef5d4581b57eeb366b3c717056e9560624551f5b6368b1",
+      "size": 3971,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/secure-code-review/references/verifying-findings.md",
+      "sha256": "57116b7691597b26c934786d264781a5a13a5052e2b630e9aeece3e90a1fa91f",
+      "size": 3310,
+      "action": "unchanged"
+    },
+    {
       "path": "skills/secure-code-review/tests/corpus.json",
-      "sha256": "8439d172f4a54b1d3dad541a5ccc31448488e95cb418981369d455dcae69c2e7",
-      "size": 3781,
+      "sha256": "5e9584ec11886e62d8a46d7974952d4737ed698817c496dc9cd283d5b49c585c",
+      "size": 4230,
       "action": "unchanged"
     },
     {
       "path": "skills/security-regression-tests/SKILL.md",
-      "sha256": "ce8337adfa6192d7355161a417ec24b7df799b61d784af32e1f0c7b8b1ad1510",
-      "size": 4250,
+      "sha256": "ce7a55a8a89876c6a2fc7af0866ffb6a89150adb1e83b3b55e1d0e7033757f11",
+      "size": 7616,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/security-regression-tests/references/test-by-class.md",
+      "sha256": "4eb865b1bf91c6756118576c3bbc805dbd5bda2a4b1a22c23765e9a13cdb0a0c",
+      "size": 5810,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/security-regression-tests/references/where-verification-runs.md",
+      "sha256": "fb627ab6303527862a7622f4a92f5bffff8d3a2c930dc776c616aaf176b5aef9",
+      "size": 2175,
       "action": "unchanged"
     },
     {
       "path": "skills/serverless-security/SKILL.md",
-      "sha256": "3c320fe1106802c4ecba63abb2df920d4463fdfee4e2e88bde35d91e77cca226",
-      "size": 6149,
+      "sha256": "305ca34d1818d2478c0fc8fc1333257b58b2c12bc080259b3d3bc3f7f3e9ba58",
+      "size": 9132,
       "action": "unchanged"
     },
     {
@@ -2324,8 +3140,20 @@
     },
     {
       "path": "skills/serverless-security/checklists/lambda_hardening.yaml",
-      "sha256": "5eb1bd16d863a9e3d4faed235364a8385ee6772a47010643dc36029561bfe146",
-      "size": 2085,
+      "sha256": "79035da63c37412b751816d3431aa1887ec6ba9abd2a4c6ddfe4ef16518513f0",
+      "size": 2420,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/serverless-security/references/platform-settings.md",
+      "sha256": "479232fb80bb0fe89c7f13f5860b520c55bd075bb06e757a77942f4096070452",
+      "size": 7479,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/serverless-security/references/verifying-findings.md",
+      "sha256": "d9b7b16be9cdafe5bb80bf3a96f10d9875409a09d1e100a00b14fe2539f1f4d5",
+      "size": 3854,
       "action": "unchanged"
     },
     {
@@ -2336,8 +3164,20 @@
     },
     {
       "path": "skills/ssrf-prevention/SKILL.md",
-      "sha256": "8e47ad7ef4d9e5bba7bce5cb4a168b56b6cf59ad4181ae52f1f641318ccf8ce3",
-      "size": 8024,
+      "sha256": "fa1e444967a2c334105e228b9ffe45d17bf2f64c5226bf24496f9bd9a06691e4",
+      "size": 8783,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/ssrf-prevention/references/metadata-and-egress.md",
+      "sha256": "95f431e42d72cdf10946fef8f09e6ddea4262624a1e3ed54a2592650d5ff1f05",
+      "size": 6549,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/ssrf-prevention/references/verifying-findings.md",
+      "sha256": "1311423384d30c97fb66a2e5b1f55030c1f3476a6b876e9d48693125358ce859",
+      "size": 2537,
       "action": "unchanged"
     },
     {
@@ -2354,20 +3194,38 @@
     },
     {
       "path": "skills/ssrf-prevention/tests/corpus.json",
-      "sha256": "a73d8e8cbf8489bdb34e2a50de9f0d1c8c7dae5825eee05be182129dff492293",
-      "size": 2657,
+      "sha256": "0b0109a0e63748b310fc90bd08029c767b6394040026714d88b06c7b635267e7",
+      "size": 3982,
       "action": "unchanged"
     },
     {
       "path": "skills/supply-chain-security/SKILL.md",
-      "sha256": "2c5bc761e03be9bd430a8c0b56e233a616fa2d2a5b61aad2ddb3c10708bdecf3",
-      "size": 7032,
+      "sha256": "4e5ec360c5d441813c8392764c27309d12c67a01fa67d1bda2355f0f8c206609",
+      "size": 7793,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/supply-chain-security/references/ecosystem-controls.md",
+      "sha256": "c9dafa96b5798e7401af4515922c9b04864b70383fea9d0996c8278f9510a986",
+      "size": 4450,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/supply-chain-security/references/verifying-findings.md",
+      "sha256": "c9b550650f2289d488f9acd641066aed6fad2d0119aa6f7d4455f1aaf192aaab",
+      "size": 8569,
       "action": "unchanged"
     },
     {
       "path": "skills/supply-chain-security/rules/dependency_confusion.json",
       "sha256": "1c2be19978aa60df25269a224a8049f8087703bdc3a04995059c721f843ffe1b",
       "size": 5133,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/supply-chain-security/rules/known_malicious.json",
+      "sha256": "49a80cdabb07befdf4675e7d2ff1d40aaae58a423e382647b44d97d47a328189",
+      "size": 925,
       "action": "unchanged"
     },
     {
@@ -2378,14 +3236,26 @@
     },
     {
       "path": "skills/supply-chain-security/tests/corpus.json",
-      "sha256": "5ec0ee27c09640258c363c3e34668f005838c5b3e3632a5c54914f7dcbf0379e",
-      "size": 4726,
+      "sha256": "462034aa353d8ab00d9a925d7f362be75306ee661e6976b4809e54dac6967e35",
+      "size": 5486,
       "action": "unchanged"
     },
     {
       "path": "skills/template-injection/SKILL.md",
-      "sha256": "c3967baa5a9f06eeec86a881a435f16dbfa71cef31cb905011864d34f74dc040",
-      "size": 7242,
+      "sha256": "929a63c8618e8ee7083b93795a04dd0859d526b03eeb24cdb1b3910bebbd3643",
+      "size": 8779,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/template-injection/references/engines.md",
+      "sha256": "d9d50f09c29b80843efb3e58b67544b02b75d85edf6d57dcd5e03b5e18836a96",
+      "size": 7782,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/template-injection/references/verifying-findings.md",
+      "sha256": "9f8f2ae6522c096133c4a3d0f6b2e2774c771569d89ea7b98bf6808c818c7d01",
+      "size": 3579,
       "action": "unchanged"
     },
     {
@@ -2402,14 +3272,32 @@
     },
     {
       "path": "skills/threat-modeling/SKILL.md",
-      "sha256": "161ab356aabeb45e2b13fa7b1952530f612fa25dbf0e3506da593a04d7065632",
-      "size": 7462,
+      "sha256": "0efc66014c75f17fa56bda6abe0d7c71d529c258568142386a7da683827b2c91",
+      "size": 9232,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/threat-modeling/references/design-level-failures.md",
+      "sha256": "87ad1b19e1036891fb47a09344e0743cdb7ca22ac1634665eabd54757e3efce5",
+      "size": 6232,
       "action": "unchanged"
     },
     {
       "path": "skills/websocket-security/SKILL.md",
-      "sha256": "059f456ab2ddc20da9caec5cb7124ea4c6faaa3f1a32244d925fafc2fd777620",
-      "size": 8365,
+      "sha256": "794809775be9d273023912e2658bc459f7febb1f372a1f1f2187f8bdddbe5bcf",
+      "size": 9051,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/websocket-security/references/limits-and-handshake.md",
+      "sha256": "5a544dc01c983d72cf783f9c4cc434fd7a19f53852e37314d6cbe9418a4818e1",
+      "size": 6048,
+      "action": "unchanged"
+    },
+    {
+      "path": "skills/websocket-security/references/verifying-findings.md",
+      "sha256": "7b4e603a4cceea4028fd4ec417c6304e5bd2ea790f7335e2653b5edd4a3285fc",
+      "size": 3655,
       "action": "unchanged"
     },
     {

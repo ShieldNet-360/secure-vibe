@@ -89,21 +89,31 @@ func TestInitSkillsAndProfileIntersect(t *testing.T) {
 	}
 	out := string(body)
 
+	// Assert on the section heading, not on the bare id. Skills name each
+	// other now — api-security delegates token rules to auth-security in
+	// the body text — so a substring match on "auth-security" hits a
+	// cross-reference inside an included skill and reports an exclusion
+	// failure that never happened. A skill is *in* the output only when
+	// it has its own `## Title (`id`)` section.
+	included := func(id string) bool {
+		return strings.Contains(out, "(`"+id+"`)")
+	}
+
 	// api-security is in both --skills and --profile financial-services
 	// → included.
-	if !strings.Contains(out, "api-security") {
+	if !included("api-security") {
 		t.Errorf("api-security should be in the intersection (--skills AND --profile)")
 	}
 	// mobile-security IS a real skill and IS in --skills, but it is NOT
 	// in the financial-services profile. Intersection semantics MUST
 	// exclude it; override semantics would (wrongly) include it.
-	if strings.Contains(out, "mobile-security") {
+	if included("mobile-security") {
 		t.Errorf("mobile-security is not in the financial-services profile; intersection should exclude it. Override semantics would (wrongly) include it.")
 	}
 	// auth-security IS in the financial-services profile but is NOT in
 	// --skills. Intersection MUST exclude it (override would too — this
 	// covers the half of the intersection that is symmetric).
-	if strings.Contains(out, "auth-security") {
+	if included("auth-security") {
 		t.Errorf("auth-security is in the profile but not in --skills; intersection should exclude it")
 	}
 }

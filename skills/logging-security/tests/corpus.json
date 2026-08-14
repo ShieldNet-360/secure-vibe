@@ -37,6 +37,30 @@
       "text": "const REDACT = new Set(['authorization', 'cookie', 'set-cookie']);\napp.use((req, res, next) => {\n  const safeHeaders = Object.fromEntries(\n    Object.entries(req.headers).filter(([k]) => !REDACT.has(k.toLowerCase()))\n  );\n  logger.info({ event: 'http.request', method: req.method, path: req.path, headers: safeHeaders });\n  next();\n});",
       "expected": "ignore",
       "reason": "Sensitive headers (Authorization, Cookie) are filtered out by a redactor before logging, and no request body is logged. Follows ALWAYS (run logs through a redactor, structured logging); safe per CWE-532."
+    },
+    {
+      "id": "pii-in-logs-detect",
+      "text": "function recordSignup(user) {\n  // log the new account for support\n  logger.info(`New signup: email=${user.email} ssn=${user.ssn} phone=${user.phone}`);\n  return db.users.create(user);\n}",
+      "expected": "detect",
+      "reason": "Logs raw PII (email, SSN, phone) in a log message, violating NEVER 'Log ... any field named password, secret, token ...' and the redactor rule. CWE-532 (Insertion of Sensitive Information into Log File)."
+    },
+    {
+      "id": "pii-in-logs-ignore",
+      "text": "function recordSignup(user) {\n  // classification: PII\n  // audit event: who, what, when — NOT the sensitive payload\n  logger.info(`New signup: userId=${user.id} at=${new Date().toISOString()}`);\n  return db.users.create(user);\n}",
+      "expected": "ignore",
+      "reason": "Logs only a non-sensitive user id and timestamp, not PII contents. Satisfies the redactor rule; the type of event recorded is the audit trail, not a leak."
+    },
+    {
+      "id": "missing-audit-trail-detect",
+      "text": "// HIPAA-regulated EHR system\napp.post('/admin/grant-role', requireAdmin, async (req, res) => {\n  await db.users.update({ id: req.body.userId }, { role: req.body.role });\n  res.sendStatus(200);\n});",
+      "expected": "detect",
+      "reason": "A security-relevant admin action (role change) is performed with no audit record, violating ALWAYS 'Log security-relevant events as immutable audit records: ... role change ... admin action'. CWE-778 (Insufficient Logging)."
+    },
+    {
+      "id": "missing-audit-trail-ignore",
+      "text": "// HIPAA-regulated EHR system\napp.post('/admin/grant-role', requireAdmin, async (req, res) => {\n  await db.users.update({ id: req.body.userId }, { role: req.body.role });\n  // audit: who, what, when — no PHI payload\n  await auditLog.write({\n    actor: req.user.id,\n    action: 'role.grant',\n    target: req.body.userId,\n    newRole: req.body.role,\n    at: new Date().toISOString(),\n  });\n  res.sendStatus(200);\n});",
+      "expected": "ignore",
+      "reason": "Writes a structured audit record (actor, action, target, time) for the role change with no sensitive payload, satisfying the immutable-audit-record rule. No CWE-778 gap."
     }
   ]
 }

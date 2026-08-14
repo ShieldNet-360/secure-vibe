@@ -101,12 +101,21 @@ func TestPerToolDefaultIsPointer(t *testing.T) {
 				// The routing destination: skills are files the
 				// agent opens itself.
 				"skills/<skill-id>/SKILL.md",
-				// A real description, proving the index carries
-				// the routing surface and not just IDs.
-				"Detect and prevent hardcoded secrets",
 			} {
 				if !strings.Contains(out, want) {
 					t.Errorf("%s pointer body missing %q", name, want)
+				}
+			}
+			// The index must carry each skill's real description, which is
+			// the entire routing surface. Read it from the loaded skill
+			// rather than hardcoding a fragment: a literal here asserts
+			// today's wording, so editing any description reddens this
+			// test for no reason and teaches the next author to change the
+			// string instead of looking.
+			for _, s := range skills {
+				if d := s.Frontmatter.Description; d != "" && !strings.Contains(out, d) {
+					t.Errorf("%s pointer body missing the description for %q", name, s.Frontmatter.ID)
+					break
 				}
 			}
 			// Skill discovery must not route through an MCP call.

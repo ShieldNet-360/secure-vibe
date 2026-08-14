@@ -1,49 +1,34 @@
 {
   "id": "saas-security",
-  "version": "1.0.0",
-  "title": "SaaS Application Security",
-  "description": "Tokens, misconfigurations, and admin red flags across major SaaS platforms (Google Workspace, Atlassian, Notion, HubSpot, Salesforce, Workday, Zoom, NetSuite and more). Use when wiring a SaaS API key or OAuth token into code, reviewing a connector, webhook, or SCIM bridge, or triaging suspicious SaaS admin activity.",
+  "version": "2.0.0",
+  "title": "SaaS Integration Security",
+  "description": "Wiring your application to a third-party SaaS platform: verifying an inbound webhook against the vendor's own scheme rather than a generalized one, why a valid signature identifies the sender and not the user in the payload, replay windows, one credential per integration and per environment, least-privilege scopes, and treating a bulk export as a data boundary. Use when writing a webhook receiver, an OAuth integration, a SCIM endpoint, or any code that authenticates to or from a SaaS vendor.",
   "category": "prevention",
-  "severity": "critical",
+  "severity": "high",
   "applies_to": [
-    "when wiring a SaaS API key or OAuth token into code",
-    "when reviewing a SaaS connector / webhook / SCIM bridge",
-    "when triaging suspicious SaaS admin activity",
-    "when authoring infrastructure that proxies SaaS traffic",
-    "when answering a SaaS-related security question"
+    "when writing a receiver for an inbound webhook from a SaaS vendor",
+    "when wiring an OAuth integration, connected app, or service account to a SaaS platform",
+    "when building or consuming a SCIM / directory-sync endpoint",
+    "when code exports employee, customer, or billing records from a SaaS system"
   ],
   "languages": [
     "*"
   ],
   "token_budget": {
-    "minimal": 1800,
-    "compact": 2500,
-    "full": 3600
+    "minimal": 1350,
+    "compact": 1750,
+    "full": 2150
   },
-  "rules_path": "rules/",
   "related_skills": [
+    "auth-security",
     "secret-detection",
     "iam-best-practices",
-    "auth-security",
     "supply-chain-security"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-14",
   "sources": [
-    "Google Workspace Admin SDK security guidance",
-    "Atlassian Cloud Security Best Practices",
-    "Salesforce Security Implementation Guide",
-    "HubSpot Private App authentication docs",
-    "Slack OAuth \u0026 token type reference",
-    "Microsoft Teams app permission model",
-    "Zoom App Marketplace security review",
-    "BambooHR API \u0026 Single Sign-On hardening",
-    "Workday Integration System Security framework",
-    "NetSuite Token-Based Authentication (TBA) guide",
-    "Notion API integration token model",
-    "Lark/Feishu Open Platform security guidelines",
-    "Calendly Webhook V2 signature spec",
-    "CWE-798: Use of Hard-coded Credentials",
-    "CWE-284: Improper Access Control",
-    "CWE-1392: Use of Default Credentials"
+    "OWASP API Security Top 10",
+    "CWE-345: Insufficient Verification of Data Authenticity",
+    "CWE-294: Authentication Bypass by Capture-replay"
   ]
 }

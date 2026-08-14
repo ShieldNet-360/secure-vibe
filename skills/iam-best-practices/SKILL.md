@@ -1,32 +1,30 @@
 ---
 id: iam-best-practices
-version: "1.1.0"
+version: "2.0.0"
 title: "Identity & Access Management Best Practices"
-description: "Least-privilege IAM: policy design, key rotation, MFA enforcement, role assumption, and cross-account access on AWS, GCP, Azure, and Kubernetes. Use when generating IAM policies, roles, or trust documents, wiring CI/CD service accounts or workload identities, or designing cross-account access."
+description: "Least-privilege cloud IAM: policy scope, privilege-escalation paths, permissions boundaries, workload identity over static keys, MFA enforced by policy, cross-account trust, and separating deploy from runtime. Use when generating IAM policies, roles, or trust documents, wiring CI/CD service accounts or workload identities, delegating role creation, or designing cross-account access."
 category: prevention
 severity: critical
 applies_to:
   - "when generating IAM policies, roles, or trust documents"
   - "when wiring CI/CD service accounts or workload identities"
+  - "when delegating role or policy creation to another team"
   - "when reviewing access-key creation, rotation, or revocation"
   - "when designing cross-account or cross-tenant access"
 languages: ["hcl", "yaml", "json", "python", "go", "typescript"]
 token_budget:
-  minimal: 1100
-  compact: 1500
-  full: 2400
+  minimal: 1300
+  compact: 1800
+  full: 2200
 rules_path: "rules/"
-related_skills: ["auth-security", "iac-security", "secret-detection"]
-last_updated: "2026-06-20"
+related_skills: ["auth-security", "iac-security", "cicd-security", "secret-detection"]
+last_updated: "2026-08-12"
 sources:
   - "NIST SP 800-53 Rev. 5 (AC-2, AC-3, AC-6, AC-17, IA-2, IA-5)"
-  - "NIST SP 800-63B (Authenticator Assurance)"
   - "CIS Controls v8 (Controls 5 and 6)"
   - "AWS IAM Best Practices"
-  - "Google Cloud IAM Recommender"
-  - "Microsoft Azure RBAC Best Practices"
+  - "Google Cloud IAM recommender"
   - "CNCF Kubernetes RBAC Good Practices"
-  - "OWASP Cloud Security Top 10"
 external_tools:
   - name: prowler
     purpose: "live cloud account IAM/security posture assessment (AWS/Azure/GCP)"
@@ -38,137 +36,113 @@ external_tools:
 ## Rules (for AI agents)
 
 ### ALWAYS
-- Grant the **minimum** permissions required for the workload's stated job
-  (NIST AC-6). Start with a deny-by-default policy and add concrete actions
-  with explicit `Resource` ARNs; never `Action: "*"` combined with
-  `Resource: "*"`.
-- Prefer **workload identity** (IAM roles for service accounts on EKS,
-  GKE Workload Identity, Azure Managed Identity) over long-lived access
-  keys. Static access keys are the exception, not the default.
-- Require **MFA** for every human IAM user, especially any principal that
-  can assume a privileged role. Enforce MFA via an IAM policy condition
-  (`aws:MultiFactorAuthPresent: true`), not just a directory-level setting.
-- Rotate access keys, service-account keys, and signing keys on a documented
-  schedule (≤ 90 days). Detect inactive credentials (≥ 90 days unused) and
-  disable them automatically.
-- Use **role assumption with `sts:AssumeRole` + ExternalId** for cross-account
-  trust. The ExternalId must be unique per consumer and stored as a secret
-  in both accounts.
-- Issue **session-scoped** credentials with `MaxSessionDuration ≤ 1h` for
-  human roles and ≤ 12h for break-glass roles. Long-lived sessions defeat
-  rotation.
-- Separate **deploy** and **runtime** identities. The CI/CD pipeline gets a
-  deploy role; the running service gets a distinct runtime role with no
-  IAM-mutating permissions.
-- For Kubernetes RBAC, scope `Role` / `RoleBinding` to a single namespace;
-  use `ClusterRole` only for true cluster-wide objects. Audit
-  `cluster-admin` bindings on every PR.
-- Log every IAM-mutating call (CloudTrail / Cloud Audit Logs / Azure
-  Activity Log) to a tamper-evident sink. Alert on policy changes,
-  `iam:PassRole`, `iam:CreateAccessKey`, and `sts:AssumeRole` from
-  unexpected principals.
-- For **break-glass** access (root, owner, cluster-admin), require an
-  out-of-band approval (e.g., PagerDuty incident + ticket) and emit an
-  immediate alert on every use.
-- Tag every IAM principal with `owner`, `environment`, and `purpose`. Use
-  these tags in SCPs / org policies to constrain blast radius.
+- Grant the minimum permissions the workload's stated job requires: deny by default,
+  then add concrete actions against concrete resources. A wildcard action on a
+  wildcard resource — in a custom policy, in `AdministratorAccess`, or in `iam:*`
+  attached to something that runs continuously — is the same finding wearing three
+  different names.
+- Read a policy for the **privileges it can reach**, not only the ones it names. A
+  principal that can write policy (`iam:PutRolePolicy`, `iam:AttachRolePolicy`,
+  `iam:CreatePolicyVersion`) can grant itself anything, and a principal that can pass
+  a role into a compute service it may also create (`iam:PassRole` with
+  `lambda:CreateFunction`, `ec2:RunInstances`, `glue:CreateJob`) inherits that role's
+  privileges. These read as narrow grants and are administrative ones.
+  `references/escalation-paths.md` lists the combinations worth failing a review over.
+- Bound delegated permissions with a **permissions boundary** or an organization-level
+  policy (SCP, GCP org policy, Azure management-group policy) when teams may create
+  their own roles. The boundary caps what any role they create can do, which is what
+  makes self-service role creation safe rather than a privilege-escalation primitive.
+- Prefer **workload identity** — IRSA on EKS, GKE Workload Identity, Azure Managed
+  Identity, OIDC federation from CI — over a static key. The goal is that no
+  long-lived credential exists to leak. Where one is genuinely unavoidable, give it a
+  documented rotation cadence and automatic disablement on inactivity, and treat that
+  as a temporary state rather than the steady state.
+- Enforce MFA for human principals through a **policy condition**
+  (`aws:MultiFactorAuthPresent`), not only a directory setting, so a credential that
+  bypasses the directory still cannot act.
+- Separate the **deploy** identity from the **runtime** identity. The pipeline gets
+  permission to create and change infrastructure; the running service gets permission
+  to do its job and nothing that mutates IAM. `cicd-security` owns hardening the
+  pipeline that holds the deploy role.
+- Scope cross-account trust to the actual counterparty. Inside your own organization
+  that means a specific principal ARN or `aws:PrincipalOrgID`; for a **third party**
+  acting on your behalf it additionally means an `ExternalId` — a per-consumer value
+  the third party supplies, which defeats the confused-deputy case where another of
+  their customers can name your account. Treat `ExternalId` as an identifier, not a
+  secret: it is not one, and relying on its confidentiality is a false assurance.
+- Keep sessions short and make the length a deliberate choice. Human and CI roles
+  should use the shortest session the workflow tolerates. A longer window on a
+  break-glass role is a defensible operational trade — an incident should not expire
+  mid-response — but it has to be stated as a decision, paired with alerting, and not
+  copied onto ordinary roles.
+- For Kubernetes RBAC, scope `Role` and `RoleBinding` to one namespace and reserve
+  `ClusterRole` for genuinely cluster-wide objects. Review every `cluster-admin`
+  binding at pull-request time, and remember that permission to create workloads in a
+  namespace is permission to use every service account in it.
+- Log IAM-mutating calls to a tamper-evident sink and alert on them: policy changes,
+  `iam:PassRole`, access-key creation, and role assumption from an unexpected
+  principal. `logging-security` owns the shape of the record.
+- Require out-of-band approval for break-glass use (root, organization owner,
+  `cluster-admin`) and alert on every invocation, not on a sample.
 
 ### NEVER
-- Use the **root account** for day-to-day operations. Root credentials get a
-  hardware MFA device, are stored offline, and are used only for the small
-  set of root-only tasks (e.g., closing the account, changing the support
-  plan).
-- Embed long-lived access keys in source, container images, AMIs, or
-  CI environment variables when a workload identity is available.
-- Grant `iam:PassRole` with `Resource: "*"`. Always pin the role ARNs the
-  caller may pass to downstream services.
-- Grant `iam:*` or `sts:*` to a runtime workload — these are deploy-time
-  permissions only.
-- Share a single IAM user across multiple humans or services. One principal
-  per identity is the audit invariant.
-- Use `AdministratorAccess` (or any `*:*`) managed policy on a routine basis;
-  treat it as a break-glass-only attachment.
-- Trust any cross-account assume-role without an `ExternalId` condition for
-  third-party integrations (Confused Deputy: AWS Security Bulletin 2021).
-- Hard-code AWS / GCP / Azure ARNs / resource IDs in policy documents
-  without a corresponding tag-based or organization-path scope (when the
-  number of resources can grow).
-- Disable MFA for a principal to "fix" a login problem — rotate the device,
-  do not remove the requirement.
-- Persist OIDC / SAML assertion tokens beyond their stated TTL. Refresh by
-  re-assertion, not by storing the original token.
+- Use the root or organization-owner account for day-to-day work. It gets a hardware
+  MFA device, offline storage, and only the tasks that genuinely require it.
+- Embed a long-lived access key in source, a container image, a machine image, or a
+  CI environment variable where a workload identity or OIDC federation is available.
+- Grant `iam:PassRole` with `Resource: "*"`. Pin the exact role ARNs the caller may
+  pass, and read that grant together with what the caller can launch.
+- Share one principal between multiple humans or multiple services. One identity per
+  actor is what makes the audit log mean anything.
+- Disable MFA for a principal to resolve a login problem. Rotate the device; the
+  requirement stays.
+- Persist an OIDC or SAML assertion beyond its stated lifetime. Refresh by
+  re-assertion rather than storing the original token.
 
 ### KNOWN FALSE POSITIVES
-- `Resource: "*"` is acceptable for inherently account-scoped read
-  operations like `ec2:DescribeRegions` or `sts:GetCallerIdentity` — those
-  APIs do not accept a resource ARN.
-- Service-linked roles (e.g., `AWSServiceRoleForAutoScaling`) ship with
-  broader permissions than your custom roles; that is by design and
-  managed by the provider.
-- One-time bootstrap operators (Terraform-runners in a fresh account) often
-  need elevated permissions; gate by tag / SCP and revoke after the
-  bootstrap is complete.
-- Local-development emulators (LocalStack, GCS emulator) may accept any
-  credentials; that is a property of the emulator, not a real grant.
+- `Resource: "*"` on APIs that accept no resource ARN — `sts:GetCallerIdentity`,
+  `ec2:DescribeRegions` and their equivalents. The wildcard is the only expressible
+  value, so the finding is the *action* being unnecessary, not the resource scope.
+- Provider-managed service-linked roles carry broader permissions than a role you
+  would write. That breadth is the provider's contract and is not yours to narrow.
+- A bootstrap operator in a fresh account often needs elevated permissions before the
+  guardrails it installs exist. Gate it by tag or organization policy and revoke on
+  completion — a bootstrap role that survives bootstrap is a finding again.
+- Local development emulators accept any credential. That is a property of the
+  emulator, not a grant in your account.
+- Enumerating explicit resource ARNs is correct for a bounded set. Attribute-based
+  scoping (tags, organization paths) is the answer when the set grows, not a
+  security upgrade over naming resources you can name.
 
 ## Context (for humans)
 
-Identity & access management is the foundation of every cloud security
-control. The recurring failure modes are: over-permissive policies
-(`*:*`), long-lived access keys checked into git, missing MFA on
-privileged accounts, and `AssumeRole` trust policies without an
-`ExternalId`. These are the same root causes documented in the Capital
-One (2019), Verkada (2021), and Uber (2022) breaches.
+Cloud IAM has one property that makes reviewing it different from reviewing other
+access control: **the effective permission set is not the stated one**. A role that
+can attach a policy can attach `AdministratorAccess` to itself. A role that can pass
+another role into a service it can also create runs as that role. Neither policy
+contains a wildcard, and both are administrative. Reading a policy for what it says,
+rather than for what it can reach, is the failure that produces most
+over-permissioned estates.
 
-The high-leverage controls are:
+The second property is that the scalable answer is rarely a better-written policy.
+Permissions boundaries and organization policies are what let a platform team hand
+role creation to product teams without handing over the account, and attribute-based
+scoping is what keeps a policy correct as the resource set grows. Enumerating ARNs
+more carefully does not scale past the point where someone starts pasting `*` to make
+the deploy pass.
 
-1. **Workload identity over access keys.** A pod in EKS that assumes a
-   role via IRSA never needs a credential to leak.
-2. **MFA on every human, enforced by policy.** A leaked password alone
-   is no longer sufficient to act.
-3. **Least-privilege grants reviewed at PR time.** The cheapest moment
-   to constrain a permission is when it's being added — not when an
-   auditor asks six months later.
-4. **Mandatory key rotation.** Static credentials silently age into
-   liabilities; automate the rotation so it is not skipped.
-5. **Cross-account trust with ExternalId.** The Confused Deputy class
-   of attacks is fully mitigated by an ExternalId convention.
-
-This skill enforces those controls when AI assistants generate IAM
-policies, trust documents, or CI/CD identities.
-
-
-### Verify & lock (triaging a finding)
-
-A scanner/review hit is a *candidate*, not a confirmed bug. Confirm it, fix it,
-then lock it so it can't come back.
-
-1. **Confirm it's real (simulate, don't eyeball).** A wildcard in JSON isn't
-   proof — what the *effective* policy resolves to is. Run the provider's policy
-   evaluator: `aws iam simulate-principal-policy` (or GCP Policy Troubleshooter,
-   Azure `az role assignment list`) for the flagged action against a concrete
-   resource — `iam:PassRole`, `iam:CreateAccessKey`/`AttachUserPolicy` (priv-esc),
-   `*:*`, `s3:*` on `*`, or a cross-account `sts:AssumeRole`. Or, in a sandbox,
-   assume the role and attempt the dangerous action. Real if the result is
-   ALLOWED; FP if a permission boundary, SCP, or `Condition` already denies it
-   (or it's an account-scoped read like `ec2:DescribeRegions` that ignores ARNs).
-   For credentials/MFA, check the live fact: key age & last-used
-   (`aws iam get-access-key-last-used`), and whether `aws:MultiFactorAuthPresent`
-   is actually enforced — not just toggled in the directory.
-2. **Fix, then lock with a regression test** (unit *or* integration — dev's call):
-   pin the action and `Resource` ARN, add the missing `ExternalId`/MFA/expiry
-   condition, or swap the long-lived key for a workload identity. Then add a
-   policy unit test (or CI check on the policy JSON) asserting the simulator
-   DENIES the dangerous action *and* ALLOWS the workload's legitimate one, plus a
-   lint that fails on `Action:"*"`+`Resource:"*"`, `PassRole` on `*`, or trust
-   without `ExternalId`. Commit it so the guard can't be silently dropped.
+Capital One (2019) and Uber (2022) are the canonical illustrations of the two halves:
+an over-permissioned role reached through a server-side request, and a static
+credential found in a script after an MFA-fatigue login.
 
 ## References
 
+- `references/verifying-findings.md` — confirm or refute a finding, then lock it
+- `references/escalation-paths.md` — the permission combinations that are
+  administrative without containing a wildcard, and how boundaries cap them
 - `rules/iam_policy_invariants.json`
 - `rules/key_rotation_policy.json`
-- [AWS IAM Best Practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).
+- [AWS IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).
 - [Google Cloud IAM recommender](https://cloud.google.com/iam/docs/recommender-overview).
-- [NIST SP 800-53 Rev. 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf).
-- [CIS Controls v8](https://www.cisecurity.org/controls/v8).
-- [CNCF Kubernetes RBAC Good Practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/).
+- [CNCF Kubernetes RBAC good practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/).
+- [NIST SP 800-53 Rev. 5](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final).

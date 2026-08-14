@@ -1,15 +1,16 @@
 {
   "id": "database-security",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Database Security",
-  "description": "Prevent SQL injection, ORM misuse, and credential leaks; enforce least-privilege DB users and safe migrations. Use when generating SQL or raw query strings, ORM models or queries, database migration files, or connection strings and pooling config.",
+  "description": "Prevent SQL and NoSQL injection, unsafe ORM and raw-query use, over-privileged database identities, weak tenant isolation, and unauthenticated database transport. Use when generating SQL or raw query strings, NoSQL filters, ORM models or queries, database migration files, or connection strings.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [
     "when generating SQL or raw query strings",
+    "when generating NoSQL queries, filters, or aggregation pipelines",
     "when generating ORM model code or queries",
     "when generating database migration files",
-    "when wiring connection strings or pooling"
+    "when wiring connection strings or database transport settings"
   ],
   "languages": [
     "sql",
@@ -23,21 +24,21 @@
     "csharp"
   ],
   "token_budget": {
-    "minimal": 1000,
-    "compact": 1200,
-    "full": 2500
+    "minimal": 1300,
+    "compact": 1850,
+    "full": 2800
   },
-  "rules_path": "rules/",
   "related_skills": [
     "secret-detection",
     "api-security",
     "logging-security"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
     "OWASP SQL Injection Prevention Cheat Sheet",
+    "OWASP NoSQL Security Cheat Sheet",
     "OWASP Database Security Cheat Sheet",
     "CWE-89: Improper Neutralization of Special Elements in an SQL Command",
-    "CIS PostgreSQL / MySQL Benchmarks"
+    "CWE-943: Improper Neutralization of Special Elements in Data Query Logic"
   ]
 }
