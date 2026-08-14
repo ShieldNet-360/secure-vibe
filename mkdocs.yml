@@ -51,7 +51,17 @@ theme:
 
 plugins:
   - search
-  - privacy
+  # Google Fonts still serves CSS referencing Inter's italic woff2 files
+  # (UcCf3Fwr…) that 404 — verified against fonts.gstatic.com, while the
+  # roman family (UcC73Fwr…) returns 200. The privacy plugin downloads
+  # every referenced asset to self-host it, so those seven 404s became
+  # warnings, and `mkdocs build --strict` turns a warning into a failed
+  # build. Excluding them leaves the italic URLs external: the browser
+  # requests them, gets the same 404, and falls back to a synthetic
+  # oblique. Drop this once Google republishes the files.
+  - privacy:
+      assets_exclude:
+        - fonts.gstatic.com/s/inter/v20/UcCf3Fwr*
   - social:
       cards_layout_options:
         background_color: "#0d1322"
