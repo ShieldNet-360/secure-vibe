@@ -945,6 +945,17 @@ type Exclusion struct {
 	Type      string   `json:"type" yaml:"type"`
 	Words     []string `json:"words,omitempty" yaml:"words,omitempty"`
 	MatchType string   `json:"match_type,omitempty" yaml:"match_type,omitempty"`
+
+	// Window searches that many bytes either side of the match for the
+	// word, instead of searching the matched text itself.
+	//
+	// This field was declared in secret_detection.yaml and read by
+	// nothing, so the placeholder list ("example", "test", "sample", …)
+	// silently matched against the credential value. A live Stripe
+	// test-mode key is `sk_test_…`, so every one of them was reported as
+	// a known false positive — the exclusion meant to catch a placeholder
+	// *documented near* a secret was suppressing real secrets instead.
+	Window int `json:"window,omitempty" yaml:"window,omitempty"`
 }
 
 type secretRules struct {
@@ -1080,7 +1091,7 @@ func (l *Library) CheckSecretPattern(text string) (*CheckSecretPatternResult, er
 				Match:              m,
 				Start:              idx[0],
 				End:                idx[1],
-				KnownFalsePositive: isKnownFalsePositive(rules.Exclusions, p.Name, m),
+				KnownFalsePositive: isKnownFalsePositive(rules.Exclusions, p.Name, m, text, idx[0], idx[1]),
 				Score:              score,
 				Entropy:            entropy,
 				HotwordHit:         hotwordHit,
@@ -1179,12 +1190,23 @@ func containsAnyFold(s string, list []string) bool {
 	return false
 }
 
-func isKnownFalsePositive(exclusions []Exclusion, ruleName, match string) bool {
+func isKnownFalsePositive(exclusions []Exclusion, ruleName, match, text string, start, end int) bool {
 	for _, e := range exclusions {
 		if e.AppliesTo != "*" && !strings.EqualFold(e.AppliesTo, ruleName) {
 			continue
 		}
 		if e.Type != "dictionary" {
+			continue
+		}
+		// A windowed exclusion asks about the context, not the credential:
+		// "example" beside a token in documentation is a false positive,
+		// "test" inside `sk_test_…` is a live key. The match itself is cut
+		// out of the searched span for exactly that reason — a window that
+		// spanned it would re-introduce the bug it exists to fix.
+		if e.Window > 0 {
+			if hasWordNearExcludingMatch(text, start, end, e.Words, e.Window) {
+				return true
+			}
 			continue
 		}
 		for _, w := range e.Words {
@@ -1448,4 +1470,43 @@ func parseSemver(v string) (major, minor, patch int, ok bool) {
 		nums[i] = n
 	}
 	return nums[0], nums[1], nums[2], true
+}
+
+// hasWordNearExcludingMatch reports whether any word appears within window
+// bytes before or after [start,end), searching the surrounding text only.
+//
+// The matched credential is deliberately cut out. hasHotwordNear includes it,
+// which is correct for hotwords — `api_key` next to a value is evidence the
+// value is a key — and wrong for exclusions, where including the match means
+// a credential whose own text contains "test" excludes itself.
+func hasWordNearExcludingMatch(text string, start, end int, words []string, window int) bool {
+	if len(words) == 0 || text == "" || window <= 0 {
+		return false
+	}
+	if start < 0 {
+		start = 0
+	}
+	if end > len(text) {
+		end = len(text)
+	}
+	lo := start - window
+	if lo < 0 {
+		lo = 0
+	}
+	hi := end + window
+	if hi > len(text) {
+		hi = len(text)
+	}
+	before := strings.ToLower(text[lo:start])
+	after := strings.ToLower(text[end:hi])
+	for _, w := range words {
+		lw := strings.ToLower(w)
+		if lw == "" {
+			continue
+		}
+		if strings.Contains(before, lw) || strings.Contains(after, lw) {
+			return true
+		}
+	}
+	return false
 }

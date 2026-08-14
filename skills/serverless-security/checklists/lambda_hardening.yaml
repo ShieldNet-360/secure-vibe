@@ -15,14 +15,14 @@ patterns:
     rule: "Timeout is explicitly set; not the default and not the maximum"
   - id: lam-reserved-concurrency
     severity: high
-    rule: "Function has a reserved or provisioned concurrency cap to prevent bill blow-out"
+    rule: "Function has a RESERVED concurrency cap to bound spend. Provisioned concurrency pre-warms environments and increases cost — it is not a cap"
   - id: lam-secrets-from-manager
     severity: critical
     rule: "Secrets are pulled at cold start from Secrets Manager / Parameter Store / Vault — not plaintext env vars"
     cwe: 798
   - id: lam-env-kms-encrypted
     severity: high
-    rule: "If environment variables are used, kms_key_arn is set to a customer-managed key"
+    rule: "Secrets are fetched from a secret manager at init (cached), or stored as ciphertext and decrypted in the handler. kms_key_arn encrypts the stored bytes only — GetFunctionConfiguration still returns cleartext"
   - id: lam-dead-letter-queue
     severity: medium
     rule: "Asynchronous functions have a dead-letter queue or destination configured"
@@ -31,11 +31,11 @@ patterns:
     rule: "tracing_config Mode=Active (X-Ray) or OpenTelemetry layer attached"
   - id: lam-no-function-url-noauth
     severity: critical
-    rule: "Function URLs with AuthType=NONE are forbidden; use AWS_IAM or a Lambda authorizer"
+    rule: "Function URLs with AuthType=NONE are forbidden. A Function URL supports AWS_IAM or NONE only — for any other scheme, front it with API Gateway or authenticate in the handler"
     cwe: 287
   - id: lam-signed-image
     severity: high
-    rule: "Container-image functions are pinned by digest and have code_signing_config_arn"
+    rule: "Container-image functions are pinned by digest. Code signing applies to .zip packages only and cannot be set on an image function"
   - id: lam-no-shell-on-input
     severity: critical
     rule: "User-derived strings never reach os.system / subprocess(shell=True) / child_process.exec"

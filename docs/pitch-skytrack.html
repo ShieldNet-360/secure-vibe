@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureVibe × SkyTrack — SDLC Pitch</title>
+<style>
+  :root{
+    color-scheme:light;
+    --ground:#f6f2e9; --ground-2:#efe9dc; --card:#fffdf8; --ink:#33302b; --ink-soft:#5b5348;
+    --muted:#8f8579; --line:#e4dccc; --line-soft:#efe8d9;
+    --accent:#c1673f; --accent-ink:#a2542f; --accent-soft:#f6e4d9; --accent-line:#e6c3ae;
+    --good:#3f7d55; --good-soft:#e2efe4; --good-line:#bcd9c4;
+    --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{ margin:0; background:var(--ground); color:var(--ink); font-family:var(--sans);
+        overflow:hidden; -webkit-font-smoothing:antialiased; }
+
+  .slide{ position:fixed; inset:0; display:flex; flex-direction:column; justify-content:center;
+          padding:clamp(2rem,7vw,6rem); opacity:0; visibility:hidden; transition:opacity .45s ease;
+          gap:1.1rem; }
+  .slide.active{ opacity:1; visibility:visible; }
+  .inner{ width:100%; max-width:60rem; margin:0 auto; }
+
+  .eyebrow{ font-family:var(--mono); font-size:clamp(.75rem,1.3vw,.95rem); letter-spacing:.18em;
+            text-transform:uppercase; color:var(--accent-ink); margin:0 0 1.2rem; }
+  h1,h2,h3{ font-family:var(--serif); font-weight:600; letter-spacing:-.015em; text-wrap:balance; margin:0; line-height:1.04; }
+  .title{ font-size:clamp(2.2rem,6.5vw,5.2rem); }
+  .title .em{ color:var(--accent); }
+  .big{ font-size:clamp(1.9rem,5vw,3.8rem); line-height:1.08; }
+  .lede{ font-size:clamp(1.05rem,2vw,1.5rem); color:var(--ink-soft); margin:1.4rem 0 0; max-width:44rem; line-height:1.5; }
+  .lede b{ color:var(--ink); }
+  .kick{ font-size:clamp(1rem,1.7vw,1.3rem); color:var(--muted); margin:.9rem 0 0; }
+
+  ul.pts{ list-style:none; margin:2rem 0 0; padding:0; display:flex; flex-direction:column; gap:1rem;
+          font-size:clamp(1.05rem,2vw,1.45rem); }
+  ul.pts li{ position:relative; padding-left:1.7rem; color:var(--ink-soft); line-height:1.4; }
+  ul.pts li::before{ content:""; position:absolute; left:0; top:.55em; width:9px; height:9px; border-radius:3px; background:var(--accent); }
+  ul.pts li b{ color:var(--ink); }
+
+  .callout{ margin-top:2rem; background:var(--accent-soft); border:1px solid var(--accent-line);
+            border-radius:14px; padding:1.2rem 1.5rem; font-size:clamp(1.05rem,2vw,1.4rem); color:var(--ink); }
+  .callout .fill{ color:var(--accent-ink); font-weight:600; }
+  .callout small{ display:block; font-family:var(--mono); font-size:.72em; color:var(--accent-ink); margin-top:.4rem; opacity:.8; letter-spacing:.04em; }
+
+  .phases{ display:flex; flex-wrap:wrap; align-items:stretch; gap:.7rem; margin-top:2.2rem; }
+  .phase{ flex:1; min-width:190px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem; }
+  .phase b{ font-size:1.2rem; }
+  .phase span{ display:block; color:var(--muted); margin-top:.3rem; font-size:.95rem; }
+  .flowarrow{ align-self:center; color:var(--accent); font-size:1.6rem; }
+
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-top:2rem; }
+  .cardx{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.4rem 1.5rem; }
+  .cardx .tag{ font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
+  .cardx h3{ font-size:1.45rem; margin:.4rem 0 .7rem; }
+  .cardx p{ margin:.35rem 0; color:var(--ink-soft); font-size:1.02rem; line-height:1.45; }
+  .cardx .ok{ color:var(--good); font-weight:600; }
+  .tagline{ margin-top:1.6rem; font-family:var(--serif); font-size:clamp(1.2rem,2.4vw,1.7rem); color:var(--accent-ink); }
+
+  .pipe-scroll{ overflow-x:auto; margin-top:2rem; padding-bottom:.6rem; }
+  .pipe{ display:flex; align-items:stretch; gap:.35rem; min-width:940px; }
+  .stage{ flex:1; min-width:150px; background:var(--card); border:1px solid var(--line); border-radius:13px; padding:1rem .95rem; display:flex; flex-direction:column; gap:.35rem; }
+  .stage .n{ font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; color:var(--accent-ink); }
+  .stage b{ font-size:1.08rem; }
+  .stage span{ color:var(--ink-soft); font-size:.86rem; line-height:1.35; }
+  .parrow{ align-self:center; color:var(--accent); font-weight:700; font-size:1.1rem; padding:0 .1rem; }
+  .loop{ margin-top:1rem; font-family:var(--mono); font-size:.85rem; color:var(--muted); }
+  .loop b{ color:var(--accent-ink); }
+
+  .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin-top:2.2rem; }
+  .step{ background:var(--card); border:1px solid var(--line); border-radius:13px; padding:.9rem 1.1rem; font-size:1.05rem; }
+  .step b{ color:var(--accent-ink); }
+  .step .s{ display:block; font-family:var(--mono); font-size:.72rem; color:var(--muted); margin-top:.2rem; letter-spacing:.03em; }
+  .step.hi{ background:var(--accent-soft); border-color:var(--accent-line); }
+  .step.ok{ background:var(--good-soft); border-color:var(--good-line); }
+  .sarrow{ color:var(--accent); font-size:1.4rem; }
+
+  .stats{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem; }
+  .stat{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.2rem 1.6rem; text-align:center; flex:1; min-width:150px; }
+  .stat .v{ font-family:var(--mono); font-weight:700; font-size:clamp(1.8rem,4vw,2.8rem); color:var(--accent); font-variant-numeric:tabular-nums; }
+  .stat .l{ color:var(--muted); font-size:.9rem; margin-top:.3rem; }
+  .targets{ margin-top:1.4rem; font-family:var(--mono); font-size:clamp(1rem,1.8vw,1.3rem); color:var(--ink-soft); }
+  .targets b{ color:var(--accent-ink); }
+
+  .timeline{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:2.2rem; }
+  .wk{ flex:1; min-width:180px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem; }
+  .wk .w{ font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); }
+  .wk b{ display:block; font-size:1.1rem; margin:.35rem 0 .2rem; }
+  .wk span{ color:var(--muted); font-size:.9rem; }
+
+  .ask-cta{ margin-top:2rem; font-family:var(--serif); font-size:clamp(1.3rem,3vw,2.2rem); color:var(--accent); }
+
+  .nav{ position:fixed; z-index:20; }
+  .dots{ bottom:1.4rem; left:50%; transform:translateX(-50%); display:flex; gap:.5rem; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:var(--line); border:0; padding:0; cursor:pointer; transition:transform .2s,background .2s; }
+  .dot.on{ background:var(--accent); transform:scale(1.35); }
+  .arrows{ bottom:1.1rem; right:1.4rem; display:flex; gap:.5rem; }
+  .arrows button{ font-family:var(--mono); font-size:1rem; background:var(--card); color:var(--muted); border:1px solid var(--line);
+                  border-radius:999px; width:2.4rem; height:2.4rem; cursor:pointer; }
+  .arrows button:hover{ color:var(--accent-ink); border-color:var(--accent-line); }
+  .counter{ top:1.3rem; right:1.6rem; font-family:var(--mono); font-size:.8rem; color:var(--muted); letter-spacing:.06em; }
+  .brand{ top:1.3rem; left:1.6rem; font-family:var(--mono); font-size:.8rem; color:var(--accent-ink); letter-spacing:.1em; text-transform:uppercase; }
+  .bar{ position:fixed; top:0; left:0; height:3px; background:var(--accent); z-index:20; transition:width .45s ease; }
+  .hint{ bottom:1.5rem; left:1.6rem; font-family:var(--mono); font-size:.72rem; color:var(--muted); }
+
+  @media (max-width:720px){ .cols{ grid-template-columns:1fr; } .phases{ flex-direction:column; } .flowarrow{ transform:rotate(90deg); } }
+  @media (prefers-reduced-motion:reduce){ .slide{ transition:none; } .bar{ transition:none; } }
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar"></div>
+<div class="nav brand">SecureVibe × SkyTrack</div>
+<div class="nav counter"><span id="cur">1</span> / <span id="tot">11</span></div>
+
+<!-- 1 · COVER -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">SDLC Integration · Dev → Test</p>
+    <h1 class="title">Security ships <span class="em">with</span> the code —<br>not <span class="em">after</span> it.</h1>
+    <p class="lede">AI-native AppSec for SkyTrack. Security woven into the dev loop — from spec to CI.</p>
+  </div>
+</section>
+
+<!-- 2 · PROBLEM -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">The problem</p>
+    <h2 class="big">AI writes code at machine speed.<br>Manual security can't keep up.</h2>
+    <ul class="pts">
+      <li>Review &amp; pentest are <b>point-in-time</b> — always late.</li>
+      <li>A vuln caught in prod costs <b>10–100×</b> more than one prevented at code time.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 · WHAT -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">The solution</p>
+    <h2 class="big">AI-native AppSec —<br>woven into the dev loop.</h2>
+    <div class="phases">
+      <div class="phase"><b>🛡️ Prevent</b><span>skills teach the AI to write it safe</span></div>
+      <div class="flowarrow">→</div>
+      <div class="phase"><b>🔎 Assure</b><span>find vulns &amp; confirm with a PoC</span></div>
+      <div class="flowarrow">→</div>
+      <div class="phase"><b>🔄 Learn</b><span>the knowledge improves itself</span></div>
+    </div>
+    <p class="kick">Not a bolt-on scanner — it lives in your editor + CI.</p>
+  </div>
+</section>
+
+<!-- 4 · 2 LANES -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">How it works</p>
+    <h2 class="big">Two lanes, one job each.</h2>
+    <div class="cols">
+      <div class="cardx">
+        <span class="tag">Deterministic · tool CLI</span>
+        <h3>Fact · near-zero FP</h3>
+        <p>Leaked secrets · CVE-affected deps. Runs in CI, offline.</p>
+        <p class="ok">→ No verification needed.</p>
+      </div>
+      <div class="cardx">
+        <span class="tag">Semantic · AI + skill</span>
+        <h3>Hypothesis · needs verify</h3>
+        <p>Logic flaws: SQLi · SSRF · access control · XSS…</p>
+        <p class="ok">✅ VERIFY with a PoC → cuts false positives.</p>
+      </div>
+    </div>
+    <p class="tagline">Skills = a security expert, packaged.</p>
+  </div>
+</section>
+
+<!-- 5 · SDLC FIT (pipeline) -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">Fits your SDLC · dev → test</p>
+    <h2 class="big">One touchpoint at every stage.</h2>
+    <div class="pipe-scroll">
+      <div class="pipe">
+        <div class="stage"><span class="n">01 · DESIGN</span><b>Spec</b><span>threat surface + security-BDD</span></div>
+        <div class="parrow">›</div>
+        <div class="stage"><span class="n">02 · DEV</span><b>Code</b><span>skills in the assistant → safe</span></div>
+        <div class="parrow">›</div>
+        <div class="stage"><span class="n">03 · REVIEW</span><b>PR</b><span>scan + advice (2 lanes)</span></div>
+        <div class="parrow">›</div>
+        <div class="stage"><span class="n">04 · TEST</span><b>Test</b><span>security-BDD + VERIFY PoC</span></div>
+        <div class="parrow">›</div>
+        <div class="stage"><span class="n">05 · CI</span><b>Gate</b><span>baseline/ratchet · gate new findings</span></div>
+        <div class="parrow">›</div>
+        <div class="stage"><span class="n">06 · FEEDBACK</span><b>Learn</b><span>learn loop → better skills</span></div>
+      </div>
+    </div>
+    <p class="loop">↺ <b>Feedback</b> feeds <b>Prevent</b> — a closed loop that improves every run.</p>
+  </div>
+</section>
+
+<!-- 6 · BDD DEEP DIVE -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">The key move · real shift-left</p>
+    <h2 class="big">Security written into the spec —<br><span style="color:var(--accent)">before</span> the code.</h2>
+    <div class="flow">
+      <div class="step"><b>Dev writes the feature</b> (BDD)<span class="s">functional Given–When–Then</span></div>
+      <span class="sarrow">→</span>
+      <div class="step hi"><b>Skill injects security scenarios</b><span class="s">traversal · SSRF · access control…</span></div>
+      <span class="sarrow">→</span>
+      <div class="step"><b>Dev codes to green</b><span class="s">functional + security both pass</span></div>
+      <span class="sarrow">→</span>
+      <div class="step ok"><b>CI regression, forever</b><span class="s">a regressed bug = a red test</span></div>
+    </div>
+    <p class="tagline">Secure-by-construction · the dev ↔ test bridge.</p>
+  </div>
+</section>
+
+<!-- 7 · WHY DEV/TEST -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">Why the team will actually turn it on</p>
+    <h2 class="big">Both Dev and Test win.</h2>
+    <div class="cols">
+      <div class="cardx">
+        <span class="tag">Developer</span>
+        <p>Right in the assistant — no context switch.</p>
+        <p>Skills carry the security expertise.</p>
+        <p>Fixing stays yours — the tool only advises.</p>
+      </div>
+      <div class="cardx">
+        <span class="tag">Tester / QA</span>
+        <p>Security = <b>readable</b> BDD, not a black box.</p>
+        <p>Runs in CI like any other test.</p>
+        <p>Skills maintain the scenarios — not your burden.</p>
+      </div>
+    </div>
+    <p class="kick"><b>Too slow?</b> → it's in your flow. &nbsp; <b>Too noisy?</b> → VERIFY cuts FP. &nbsp; <b>Not an expert?</b> → the skill brings it.</p>
+  </div>
+</section>
+
+<!-- 8 · PROOF -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">Measured — not claimed</p>
+    <h2 class="big">Proven on real OSS vulnerabilities.</h2>
+    <div class="stats">
+      <div class="stat"><div class="v">94</div><div class="l">verified cases (Tier A)</div></div>
+      <div class="stat"><div class="v">59</div><div class="l">golden (ship a test)</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">lenses: Prevent · Detect · Verify</div></div>
+    </div>
+    <p class="targets">Targets: tool <b>≥ 99</b> · verify <b>≥ 97</b> · detect <b>≥ 95</b> &nbsp;·&nbsp; measured by delta/skill · precision-gated recall · PoC-correct.</p>
+  </div>
+</section>
+
+<!-- 9 · ADOPTION -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">Cost to adopt</p>
+    <h2 class="big">One command. No stack changes.</h2>
+    <ul class="pts">
+      <li><b><code style="font-family:var(--mono)">init</code></b> installs skills into your assistant (Claude · Cursor · Copilot…).</li>
+      <li>Gate CI via <b>SARIF</b> → your existing Code Scanning.</li>
+      <li><b>baseline / ratchet</b> — legacy repos don't flood; fail only on <b>new</b> findings.</li>
+      <li>External tools (gitleaks…) are <b>wrapped</b>, not rebuilt.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 10 · PILOT -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">Pilot plan</p>
+    <h2 class="big">One feature · four weeks · measured.</h2>
+    <div class="timeline">
+      <div class="wk"><span class="w">Week 1</span><b>Install + pick</b><span>init · pick one SkyTrack feature</span></div>
+      <div class="wk"><span class="w">Week 2</span><b>Security-BDD</b><span>skills inject scenarios into the spec</span></div>
+      <div class="wk"><span class="w">Week 3</span><b>Dev → green</b><span>code until functional + security pass</span></div>
+      <div class="wk"><span class="w">Week 4</span><b>Measure + decide</b><span>delta · FP · time-to-fix → expand</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · ASK -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow">The ask</p>
+    <h2 class="title">Approve the pilot.<br>Name <span class="em">one champion</span> + <span class="em">one feature</span>.</h2>
+    <p class="ask-cta">Start this afternoon.</p>
+  </div>
+</section>
+
+<div class="nav dots" id="dots"></div>
+<div class="nav arrows"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+<div class="nav hint">← → or click to advance</div>
+
+<script>
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var i=0, dotsWrap=document.getElementById('dots');
+  document.getElementById('tot').textContent=slides.length;
+  slides.forEach(function(_,n){ var b=document.createElement('button'); b.className='dot';
+    b.setAttribute('aria-label','Slide '+(n+1)); b.onclick=function(e){ e.stopPropagation(); go(n); }; dotsWrap.appendChild(b); });
+  var dots=[].slice.call(dotsWrap.children);
+  function go(n){ n=Math.max(0,Math.min(slides.length-1,n));
+    slides[i].classList.remove('active'); dots[i].classList.remove('on');
+    i=n; slides[i].classList.add('active'); dots[i].classList.add('on');
+    document.getElementById('cur').textContent=i+1;
+    document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+    if(history.replaceState) history.replaceState(null,'','#'+(i+1));
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ e.preventDefault(); go(i+1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(i-1); }
+    else if(e.key==='Home'){ go(0); } else if(e.key==='End'){ go(slides.length-1); }
+  });
+  document.getElementById('next').onclick=function(e){ e.stopPropagation(); go(i+1); };
+  document.getElementById('prev').onclick=function(e){ e.stopPropagation(); go(i-1); };
+  document.addEventListener('click',function(e){ if(e.target.closest('.nav')) return; go(i+1); });
+  var h=parseInt((location.hash||'').slice(1),10); go(isNaN(h)?0:h-1);
+</script>
+</body>
+</html>

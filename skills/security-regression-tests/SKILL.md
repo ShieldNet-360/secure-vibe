@@ -1,24 +1,24 @@
 ---
 id: security-regression-tests
-version: "1.0.0"
+version: "2.0.0"
 title: "Security Regression Tests"
-description: "Lock a confirmed security fix behind a deterministic regression test so CI re-verifies it on every build, with no live probing. Use once a finding is confirmed and fixed, when changing authorization, input handling, or secrets code, or when wiring a security gate into CI/CD."
+description: "Turning a confirmed and fixed finding into a permanent guard: proving the test fails without the fix, asserting the effect and not only the status code, seeding the two principals an authorization test needs, making a timing or out-of-band proof deterministic enough for CI, and keeping the test in a job that can actually block. Use once a security finding has been confirmed and fixed, or when a security test is failing, skipped, or about to be deleted."
 category: prevention
 severity: medium
 applies_to:
   - "when a security finding has been confirmed and fixed"
-  - "when generating or changing security-sensitive code (authz, input handling, secrets)"
-  - "when wiring a security gate into CI/CD"
+  - "when graduating a live proof-of-concept into a committed test"
+  - "when a security test is failing, skipped, quarantined, or being deleted"
 languages: ["*"]
 token_budget:
-  minimal: 600
-  compact: 950
-  full: 1800
-related_skills: ["dynamic-verification", "secure-code-review", "api-security"]
-last_updated: "2026-07-08"
+  minimal: 1100
+  compact: 1550
+  full: 1900
+related_skills: ["dynamic-verification", "cicd-security", "secret-detection", "api-security"]
+last_updated: "2026-08-14"
 sources:
   - "OWASP Web Security Testing Guide (WSTG)"
-  - "Google Testing Blog — regression testing"
+  - "CWE-1006 — Bad Coding Practices"
 ---
 
 # Security Regression Tests
@@ -26,59 +26,99 @@ sources:
 ## Rules (for AI agents)
 
 ### ALWAYS
-- For every **confirmed and fixed** security finding, add a regression test that
-  pins the secure behaviour, and commit it. The test is the durable, CI-side
-  verification — it re-checks the fix on every build, unlike a one-off live probe.
-- Structure each test as **attack + control**: the attack input now yields the
-  secure outcome (`403`/`404`, rejected, escaped, not evaluated, no exec), AND a
-  legitimate input still succeeds. Both assertions matter — the attack half guards
-  the vulnerability; the control half catches an over-correction that breaks the
-  feature.
-- Map the test to the finding's class:
-  - IDOR/BOLA → authenticate as A, request B's resource id → `403`/`404`.
-  - Broken auth → forged / expired / `none`-alg token → `401`.
-  - Mass assignment → POST an extra privileged field → it is ignored, never persisted.
-  - SQLi / XSS / SSTI → the payload is parameterized / escaped / not evaluated.
-  - Secret → the secret is absent from the built artifact and loaded from the env.
-- Prefer the **smallest tier that proves it**: a unit test on the handler/guard
-  covers most authz/validation; use an integration test only when the bug lives at
-  a boundary (routing, middleware order, ORM).
-- Name and place the test so a reviewer sees it guards a security fix
-  (`test_idor_orders_cross_tenant_403`) and reference the finding.
+- **Prove the test fails without the fix.** Revert the patch, or mutate the guard, and
+  confirm the new test goes red — then restore. A test written after the fix can be
+  vacuously green: wrong route, wrong fixture user, wrong assertion target, a typo in
+  the payload. It will stay green forever and nobody will learn anything from it. This
+  is the one step that distinguishes a guard from a decoration, and it is the one
+  most often skipped.
+- Assert **both directions**: the attack input now yields the secure outcome, *and* a
+  legitimate input still succeeds. A deny-only test passes equally well against an
+  endpoint that is broken for everyone, so it will hold the line and tell you nothing
+  when someone disables the feature entirely.
+- Assert the **effect**, not only the status code. A `403` proves the request was
+  refused; it does not prove the write did not land somewhere else, that the record
+  was not returned in a different shape, or that a queue message was not emitted.
+  Check the state the attack was trying to reach.
+- Seed the **fixtures the assertion depends on** before writing it. A cross-tenant test
+  needs two principals and two owned resources, deterministically created — if both
+  test users end up in the same tenant, the deny assertion is untestable and passes for
+  the wrong reason.
+- Make it **deterministic and offline**. Freeze the clock for expiry and TTL
+  assertions, stub the HTTP client, dialer or resolver rather than reaching the
+  network, fix random seeds, and avoid sleep-based timing assertions and state shared
+  between tests. Note that a canonical SSRF payload such as
+  `http://169.254.169.254/latest/meta-data/` is a *live, reachable* address on a cloud
+  CI runner, so the naive test both leaves the sandbox and returns a different verdict
+  on a laptop.
+- Graduate a live proof-of-concept by keeping its **shape and dropping its mechanism**.
+  `dynamic-verification` confirms some classes with a timing delta or an out-of-band
+  callback, and neither survives in CI: replace the time-based payload with an
+  assertion that the query was parameterized, and the callback with a stubbed dialer
+  asserting no outbound request was attempted.
+- Put the test in a **job that can block the merge**. A committed test in a job that is
+  `continue-on-error`, not a required check, or nightly-only is documentation.
+  `cicd-security` owns the gate configuration itself.
+- Name it so a reviewer sees what it guards — `test_idor_orders_cross_tenant_403` —
+  and reference the finding in the test body or the commit, so the next person to see
+  it fail knows what it is protecting rather than what it is blocking.
 
 ### NEVER
-- Close a confirmed finding without a regression test — "fixed by inspection" rots;
-  the next refactor silently reintroduces it.
-- Assert only the happy path — without the attack assertion the test does not guard
-  the bug at all.
-- Put a **live-target probe inside CI** as the verification. CI must be
-  deterministic and offline; the regression test replaces the probe. Live probing
-  stays an in-session, agent-driven activity ([[dynamic-verification]]).
-- Hardcode a real secret/token into a fixture to exercise a secret check — use an
-  obviously-fake sentinel.
+- Close a confirmed finding without a regression test. "Fixed by inspection" rots: the
+  next refactor reintroduces it, and there is nothing to notice.
+- **Skip, quarantine, `xfail`, or delete** a security test to get a build green. A
+  skipped security test is a removed control that still looks like a present one, and
+  it is indistinguishable in a passing build from one that runs. A failing security
+  test is either a real regression or a wrong test — both need a person, neither needs
+  a decorator.
+- Relax an assertion until it passes. Widening an expected status set, dropping the
+  effect check, or accepting either outcome converts the guard into a formality.
+- Put a **live-target probe in CI** as the verification. Attack traffic from a build
+  agent is non-deterministic, sometimes illegal against infrastructure you do not own,
+  and the reason the committed test exists.
+- Put a **real** secret in a fixture to exercise a secret check. Use the documented
+  sentinels that scanners already exclude by name — `secret-detection` owns them.
 
 ### KNOWN FALSE POSITIVES
-- A **refuted** candidate (not a real bug) needs no regression test — do not add
-  tests for non-issues.
-- Config / infra findings (a Dockerfile `USER`, a workflow permission, a bad
-  dependency) are locked by the **scanner gate** in CI (`secure-vibe audit
-  --fail-on`), not a unit test — there, the gate *is* the regression check.
+- A regression test necessarily **commits attack payloads**: `' OR 1=1--`,
+  `<script>alert(1)</script>`, `{{7*7}}`, `../../etc/passwd`, a fake token. The
+  project's own SAST and secret scanners will re-flag them on the next run. That is
+  the test doing its job — exclude the fixture path, do not weaken the payload.
+- A **refuted** candidate never triggered the rule: there is no fix, so there is
+  nothing to pin. This is not an exemption, it is the precondition not being met.
+- A finding fixed in configuration rather than code — a base image, a workflow
+  permission, a cloud setting, a dependency bump — is pinned by the **scanner gate**
+  rather than a unit test, because there is no application behaviour to assert. The
+  gate then needs the same both-directions proof: a fixture that fails it and one that
+  passes, or nobody can tell a working gate from a misconfigured one.
+- A test asserting a *narrower* outcome than the original report — a `404` where the
+  report said `403`, because the application hides existence — is correct if that is
+  the intended behaviour. Match the application's contract, not the report's wording.
 
 ## Context (for humans)
 
-Verification splits by *where* it runs. In an interactive session an agent can
-confirm a finding **live** against a running target ([[dynamic-verification]]).
-CI has no agent and must never send attack traffic — so the CI-side verification is
-a **regression test**: when you fix a finding you also write a deterministic test
-that replays the attack input and asserts the secure outcome, plus a control that
-the feature still works. That test runs on every build, turning a one-time
-confirmation into a permanent guard.
+The failure this skill exists to prevent is not the missing test; it is the test that
+exists and proves nothing. There are three common ways to get one, and the rules above
+are ordered by how often each occurs: the test never fails because it does not actually
+reach the vulnerable path, the test only checks the deny direction so it stays green
+against a completely broken endpoint, and the test checks a status code while the
+dangerous effect still happens.
 
-This is how "VERIFY" shows up in a pipeline: not a probe, but a committed test that
-your normal suite and the `secure-vibe audit` gate enforce. A confirmed bug that
-ships without one is a bug waiting to come back.
+The second theme is that a security test's value decays through ordinary maintenance.
+Nobody deletes a control deliberately; someone adds `@pytest.mark.skip` to unblock a
+release, and the skip outlives the release. A build with a skipped security test and a
+build with a passing one look identical from the outside, which is why the rule against
+skipping is stated as flatly as it is.
+
+Where a finding is confirmed live rather than by reading code, the proof usually cannot
+be committed as-is — a timing delta and an out-of-band callback are both properties of
+a running system. What transfers is the claim being made, not the way it was
+demonstrated.
 
 ## References
 
+- `references/where-verification-runs.md` — live probe versus CI regression test, and
+  why CI must never send attack traffic
+- `references/test-by-class.md` — attack input, secure outcome, the effect to assert
+  and the paired control case, per finding class
 - [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/).
-- Related skills: `dynamic-verification`, `secure-code-review`, `api-security`.

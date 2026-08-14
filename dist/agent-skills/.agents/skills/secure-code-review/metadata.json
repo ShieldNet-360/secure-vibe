@@ -1,34 +1,37 @@
 {
   "id": "secure-code-review",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "title": "Secure Code Review",
-  "description": "OWASP Top 10 and CWE Top 25 patterns applied while code is written, not only when it is reviewed. Use when generating new code, reviewing pull requests, refactoring auth, input handling, or file I/O, or adding new HTTP handlers or endpoints.",
+  "description": "The sinks and boundaries that belong to no framework: passing input to a shell or an evaluator, letting input choose a filesystem path, validating at a boundary that is not an HTTP request, and handling regulated data (PII, PHI, cardholder data) so it does not spread into paths nobody reviews. Use when generating or reviewing code that shells out, touches the filesystem, reads a queue message, CLI argument, or parsed file, or when a change crosses a PII, PHI, or PCI boundary.",
   "category": "prevention",
   "severity": "high",
   "applies_to": [
-    "when generating new code",
-    "when reviewing pull requests",
-    "when refactoring security-sensitive paths (auth, input handling, file I/O)",
-    "when adding new HTTP handlers or endpoints"
+    "when generating or reviewing code that executes a command or evaluates a string",
+    "when code builds a filesystem path from input",
+    "when validating input that did not arrive as an HTTP request — CLI, queue, env, file",
+    "when a change touches PII, PHI, or cardholder data"
   ],
   "languages": [
     "*"
   ],
   "token_budget": {
-    "minimal": 700,
-    "compact": 900,
-    "full": 2400
+    "minimal": 1000,
+    "compact": 1400,
+    "full": 1800
   },
-  "rules_path": "checklists/",
   "related_skills": [
     "api-security",
-    "secret-detection",
-    "container-security"
+    "database-security",
+    "crypto-misuse",
+    "file-upload-security",
+    "frontend-security"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-14",
   "sources": [
+    "CWE-78 — OS Command Injection",
+    "CWE-22 — Path Traversal",
+    "CWE-20 — Improper Input Validation",
     "OWASP Top 10 2021",
-    "CWE Top 25 2023",
     "SEI CERT Coding Standards"
   ]
 }

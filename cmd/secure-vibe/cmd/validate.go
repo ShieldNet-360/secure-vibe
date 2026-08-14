@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -56,6 +57,16 @@ func validateCmd() *cobra.Command {
 						problems = append(problems, fmt.Sprintf("%s: rules_path %q not found", s.Path, rp))
 					}
 				}
+				// Each tier is a superset of the one below it, so the declared
+				// budgets must rise with the tiers. A budget that sits below the
+				// tier under it still passes the per-tier check while silently
+				// enforcing nothing.
+				if b := s.Frontmatter.TokenBudget; b.Minimal > b.Compact || b.Compact > b.Full {
+					problems = append(problems, fmt.Sprintf(
+						"%s: token_budget must be non-decreasing across tiers, got minimal=%d compact=%d full=%d",
+						s.Path, b.Minimal, b.Compact, b.Full,
+					))
+				}
 				for _, tier := range []skill.Tier{skill.TierMinimal, skill.TierCompact, skill.TierFull} {
 					limit := budgetFor(s, tier)
 					if limit <= 0 {
@@ -86,6 +97,7 @@ func validateCmd() *cobra.Command {
 			if err := validateSkillReferences(abs, knownIDs, &problems); err != nil {
 				return err
 			}
+			validateContextOnlyPointers(skills, knownIDs, &problems)
 
 			if len(problems) > 0 {
 				for _, p := range problems {
@@ -365,4 +377,56 @@ func collectProfileSkillRefs(dir string, problems *[]string) (map[string]profile
 		out[path] = psr
 	}
 	return out, nil
+}
+
+// skillMention matches a cross-skill pointer in either form the library
+// uses: a backtick-quoted id (`auth-security`) or a wiki link
+// ([[security-regression-tests]]). Matching only the first form let
+// dynamic-verification's handoff sit unnoticed in `## Context`.
+var skillMention = regexp.MustCompile("`([a-z][a-z0-9-]{2,})`" + `|\[\[([a-z][a-z0-9-]{2,})\]\]`)
+
+// validateContextOnlyPointers rejects a delegation that names another skill
+// in `## Context` and nowhere in ALWAYS / NEVER / KNOWN FALSE POSITIVES.
+//
+// Only the rule blocks reach a packaged skill: `## Context` is dropped from
+// every native bundle and every rules-style target, so a pointer that lives
+// only there is read by the humans editing the library and by no agent
+// anywhere. The failure is invisible from the source file — the sentence is
+// right there in SKILL.md — and it is worse than a missing pointer, because
+// the neighbouring skill's rule gets restated thinly next to a delegation
+// the reader believes is doing the routing. `threat-modeling` shipped its
+// entire "who actually owns each control" paragraph this way.
+func validateContextOnlyPointers(skills []*skill.Skill, knownIDs map[string]bool, problems *[]string) {
+	for _, s := range skills {
+		if s.Body.Context == "" {
+			continue
+		}
+		shipped := strings.Join(append(append(append([]string{},
+			s.Body.Always...), s.Body.Never...), s.Body.KnownFalsePositives...), "\n")
+
+		seen := map[string]bool{}
+		var orphans []string
+		for _, m := range skillMention.FindAllStringSubmatch(s.Body.Context, -1) {
+			id := m[1]
+			if id == "" {
+				id = m[2] // the [[wiki]] alternative
+			}
+			if id == s.Frontmatter.ID || !knownIDs[id] || seen[id] {
+				continue
+			}
+			seen[id] = true
+			if !strings.Contains(shipped, id) {
+				orphans = append(orphans, id)
+			}
+		}
+		if len(orphans) > 0 {
+			*problems = append(*problems, fmt.Sprintf(
+				"%s: `## Context` delegates to %s but no ALWAYS / NEVER / KNOWN FALSE POSITIVES "+
+					"bullet names %s. Context is stripped from every packaged target, so this "+
+					"pointer reaches no agent — move it into a rule bullet",
+				s.Path, strings.Join(orphans, ", "),
+				map[bool]string{true: "them", false: "it"}[len(orphans) > 1],
+			))
+		}
+	}
 }

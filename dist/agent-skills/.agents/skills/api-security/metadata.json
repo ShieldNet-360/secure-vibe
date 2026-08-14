@@ -2,7 +2,7 @@
   "id": "api-security",
   "version": "1.3.0",
   "title": "API Security",
-  "description": "OWASP API Top 10 for HTTP, GraphQL, and gRPC endpoints: object-level authorization (BOLA/IDOR), input validation, route rate limiting, token lifetime, mass assignment. Use when generating or reviewing HTTP handlers, GraphQL resolvers, gRPC service methods, or any API endpoint change.",
+  "description": "OWASP API Top 10 for HTTP, GraphQL, and gRPC endpoints: input validation, route rate limiting, mass assignment, response caching, and gateway-versus-service control placement. Use when generating or reviewing HTTP handlers, GraphQL resolvers, gRPC service methods, or any API endpoint change.",
   "category": "prevention",
   "severity": "high",
   "applies_to": [
@@ -19,8 +19,9 @@
     "compact": 1700,
     "full": 2700
   },
-  "rules_path": "checklists/",
   "related_skills": [
+    "auth-security",
+    "error-handling-security",
     "secure-code-review",
     "secret-detection",
     "ssrf-prevention",

@@ -1,22 +1,23 @@
 ---
 id: logging-security
-version: "1.1.0"
+version: "2.0.0"
 title: "Logging Security"
-description: "Prevent secret and PII leaks in logs, log injection, missing audit trails, and weak retention. Use when generating logger calls or structured-logging schemas, wiring log shippers, sinks, retention, and access controls, or specifying audit-logging requirements."
+description: "Keep secrets and personal data out of logs at the call site rather than relying on redaction, neutralize log and field injection, record audit events that survive, and treat log read access as data access. Use when generating logger calls or structured-logging schemas, wiring log shippers, sinks, retention, and access controls, or specifying audit-logging requirements."
 category: prevention
 severity: high
 applies_to:
   - "when generating logger calls or structured-logging schemas"
   - "when wiring log shippers, sinks, retention, and access controls"
+  - "when granting access to a log store"
   - "when reviewing requirements for audit logging"
 languages: ["*"]
 token_budget:
-  minimal: 1000
-  compact: 1100
-  full: 2400
+  minimal: 1100
+  compact: 1500
+  full: 1900
 rules_path: "rules/"
-related_skills: ["secret-detection", "error-handling-security", "compliance-awareness"]
-last_updated: "2026-07-02"
+related_skills: ["secret-detection", "error-handling-security", "api-security"]
+last_updated: "2026-08-12"
 sources:
   - "OWASP Logging Cheat Sheet"
   - "CWE-532 — Insertion of Sensitive Information into Log File"
@@ -29,99 +30,95 @@ sources:
 ## Rules (for AI agents)
 
 ### ALWAYS
-- Log in a **structured format** (JSON or logfmt) with stable field names.
-  Include `timestamp`, `service`, `version`, `level`, `trace_id`,
-  `span_id`, `user_id` (when authenticated), `request_id`, `event`.
-- Run every log message through a **redactor** before it reaches the log
-  sink: passwords, tokens, API keys, cookies, full URLs containing
-  `?token=`, common PII patterns (SSN-like, credit-card-like, email
-  optionally).
-- Sanitize newlines / control characters from any user-controlled string
-  before logging it (CWE-117): replace `\n`, `\r`, `\t` so an attacker
-  can't inject fake log lines.
-- Log security-relevant events as **immutable audit records**: login
-  success/failure, MFA challenges, password change, role change, access
-  grant/revoke, data export, admin action. Audit records get longer
-  retention and stricter access.
-- Set retention per data category, not globally: short for debug,
-  long for audit, no PII after consent expires.
-- Ship logs to a centralized, append-only store (Cloud Logging, CloudWatch,
-  Elastic, Loki) with read access restricted to engineering / SecOps.
-- Alert on missing logs from a service (silent failure) and on log volume
-  anomalies (10x spike or 10x drop).
+- Decide what is safe to log **at the call site**, and log a reference rather than a
+  value: an id, a hash, a type, a count. A redactor is the last net, not the design —
+  it matches field names and known patterns, so it cannot see personal data sitting
+  inside an assembled string. A formatted notification body, a templated message, an
+  exception with interpolated arguments: the name and the address are in the prose,
+  in no named field, matching no pattern. Nothing downstream will catch that.
+- Run a **redactor** at the sink anyway, for the cases the call site missed:
+  credential-shaped values, `Authorization` and `Cookie` headers, query strings
+  carrying tokens, and the personal-data patterns in `rules/redaction_patterns.json`.
+  `secret-detection` owns which literals count as a credential; this rule is that the
+  redactor exists and runs before anything leaves the process.
+- Log in a **structured format** (JSON or logfmt) with stable field names —
+  `timestamp`, `service`, `version`, `level`, `trace_id`, `span_id`, `request_id`,
+  `event`, and `user_id` when there is an authenticated one. Structure is what makes
+  redaction, retention, and access control expressible per field instead of per line.
+- Neutralize user-controlled strings before they enter a log record. Line injection
+  (CWE-117) is the classic case — a `\n` or `\r` lets an attacker forge a whole
+  record — but structured logging moves the problem: a value that parses as JSON can
+  inject *fields* into the ingested document, and ANSI escape sequences (`\x1b[`) are
+  interpreted by the terminal of whoever reads the log. Encode the value; do not
+  concatenate it into the line.
+- Record security-relevant events as **immutable audit records**: authentication
+  success and failure, MFA challenges, password and role changes, permission grants
+  and revocations, data export, administrative action. These carry longer retention
+  and stricter access than operational logs, and they are the reason failed logins
+  must keep being written even when someone calls them noise.
+- Treat **read access to the log store as access to the data inside it**. A
+  centralized store aggregates every tenant's records, so grant it like production
+  data access — named principals, reviewed, audited — not like an observability
+  convenience handed to everyone who might want to debug something.
+- Set retention per data category — short for debug, long for audit — and make it
+  **executed**, not declared. A retention or deletion policy that no job enforces
+  looks identical to one that works, right up to the point someone asks for evidence.
+- Alert on the log pipeline itself: a service that stops logging, and volume that
+  departs sharply from its own baseline in either direction. Calibrate the threshold
+  against that service's normal traffic rather than a fixed multiple — a job that
+  runs hourly and a request path have nothing in common.
 
 ### NEVER
-- Log full request / response bodies at INFO. Bodies regularly contain
-  passwords, tokens, PII, and uploaded files.
-- Log `Authorization` headers, `Cookie` / `Set-Cookie` headers, query-string
-  tokens, or any field named `password`, `secret`, `token`, `key`,
-  `private`, or `credential` — even after "obfuscation" like `***`.
-- Log a **rendered / assembled string** (a formatted notification body, a templated
-  message, an error with interpolated data) trusting a field-name / pattern redactor to
-  catch it — PII (names, places, free-text addresses) sits inside the composed text, not
-  in a named field or a known pattern. Log a non-sensitive reference / id instead, or
-  redact the composed value by *content*.
-- Log entire bound SQL statements with their parameter values; log the
-  statement template + parameter *names* + a hashed value identifier
-  instead.
-- Allow unprivileged users to read raw logs containing other users' data.
-- Use plain `print()` / `console.log` / `fmt.Println` in production
-  services; use the configured logger so redaction and structure are
-  applied uniformly.
-- Disable logging of failed authentication attempts to "reduce noise" —
-  brute-force detection depends on those records.
-- Log to a single file on local disk in production; logs there are lost
-  when the pod / container / VM dies.
+- Log a full request or response body, at any level. The level is not the control:
+  a body captured at DEBUG in production is the same disclosure as one at INFO, and
+  DEBUG in production is itself the finding.
+- Log an entire bound SQL statement with its parameter values. Log the statement
+  template, the parameter names, and a hashed identifier for the value.
+- Use `print()` / `console.log` / `fmt.Println` in a production service. They bypass
+  the redactor, the structure, and the sink — which is exactly the path by which the
+  one unredacted value reaches disk.
+- Write production logs only to local disk. They are lost with the pod, container or
+  VM, which is usually the moment they were about to matter.
 
 ### KNOWN FALSE POSITIVES
-- Health-check or load-balancer probe logs can legitimately be downsampled
-  / suppressed at the load balancer to save volume.
-- A `request_id` value that happens to look like a token is not a token —
-  redactors that match patterns can over-redact; whitelist known-safe
-  prefixes (your `req_` correlation IDs, for example).
-- Anonymous public-API access logs without auth headers are not a privacy
-  issue per se; client IPs may still be PII under GDPR.
+- Health-check and load-balancer probe logs downsampled or suppressed at the balancer
+  to control volume.
+- A `request_id` that happens to look like a token. Pattern redactors over-redact;
+  allowlist your own correlation-id prefixes.
+- Anonymous public-API access logs without auth headers are not in themselves a
+  privacy problem — though client IPs may still be personal data under GDPR.
+- Recording the *type* of record touched ("user accessed claim record") is the audit
+  trail working. The rule is against field contents, not against recording that the
+  access happened.
+- Long audit retention, often years, is deliberate — an exemption from the general
+  retention sweep rather than an oversight in it.
 
 ## Context (for humans)
 
-Logs are the most common place secrets end up in plain text — request
-dumps, exception traces, debug prints, third-party SDK telemetry. OWASP's
-Logging Cheat Sheet covers the operational rules; NIST SP 800-92 covers
-the retention / centralization / audit-trail side. The audit-trail
-requirements show up under SOC 2 CC7.2, PCI-DSS 10, HIPAA §164.312(b),
-and ISO 27001 A.12.4.
+Logs are where secrets end up, and the reason is structural: logging is the one
+operation a developer performs without thinking about who reads the output. Request
+dumps, exception traces, debug prints and third-party SDK telemetry all default to
+"write everything", and the log store is then read by more people, for longer, than
+any database.
 
-This skill is the partner to `secret-detection` (which scans source) and
-`error-handling-security` (which sanitizes the external response). Logs
-sit between the two and bleed both directions.
+The order of the rules above is deliberate. Teams reach for a redactor first because
+it is a single place to fix everything, and it does catch the credential-shaped
+values. What it cannot catch is data that never looks like a credential — a customer
+name inside a rendered notification, an address in an exception message, a free-text
+field concatenated into an error. Those have no field name and match no pattern, and
+they are most of the personal data that leaks. The call site is the only place that
+knows what the value is.
 
-
-### Verify & lock (triaging a finding)
-
-A scanner/review hit is a *candidate*, not a confirmed bug. Confirm it, fix it,
-then lock it so it can't come back.
-
-1. **Confirm it's real (exercise the path, then read the emitted log).** Drive the
-   code path with marked sensitive input — a known password, bearer token, API key,
-   SSN-like / full-PAN / email value — then grep the *actual* sink output (file,
-   stdout, shipper) for it. For log injection (CWE-117), send input carrying `\n`,
-   `\r`, CRLF, or ANSI escapes and check whether it forges a second log line or
-   spoofs fields. Also check the unhappy path: trigger an exception and inspect the
-   error/stack log, and confirm security events (login fail, password/role change,
-   data export) actually land. Real if the secret/PII appears verbatim, the forged
-   line lands, or the audit record is missing; FP if already redacted (`***`/hash),
-   the newline is escaped to one line, or it's a whitelisted safe ID (e.g. `req_`).
-2. **Fix, then lock with a regression test** (unit *or* integration — dev's call):
-   capture logger output in the test and assert the sensitive field is absent/redacted,
-   that CRLF-laced input collapses to a single escaped line, and that the expected
-   audit event is emitted — while a benign message still logs normally. Commit it so
-   the redactor, sanitizer, and audit call can't be silently dropped.
+The second thing worth stating plainly: the audit trail and the operational log are
+different products with different retention, different access, and different
+consumers. Storing them together is convenient and makes both harder to govern.
 
 ## References
 
-- `rules/redaction_patterns.json`
+- `references/verifying-findings.md` — confirm or refute a finding, then lock it
+- `rules/redaction_patterns.json` — the single redaction policy for this library;
+  `error-handling-security` hands off to it rather than carrying its own
 - `rules/audit_event_schema.json`
 - [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
-- [CWE-532](https://cwe.mitre.org/data/definitions/532.html).
-- [CWE-117](https://cwe.mitre.org/data/definitions/117.html).
+- [CWE-532](https://cwe.mitre.org/data/definitions/532.html) · [CWE-117](https://cwe.mitre.org/data/definitions/117.html).
 - [NIST SP 800-92](https://csrc.nist.gov/publications/detail/sp/800-92/final).

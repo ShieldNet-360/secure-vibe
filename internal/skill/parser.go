@@ -97,6 +97,38 @@ type Body struct {
 	Context             string
 	References          string
 	RawRules            string
+
+	// nestedBullets records any indented bullet found inside ALWAYS,
+	// NEVER, or KNOWN FALSE POSITIVES, so Validate can reject the file.
+	//
+	// The parser trims each line before testing for a bullet marker, so
+	// an indented sub-bullet is indistinguishable from a top-level one
+	// and gets promoted to a peer. That is silent corruption: a parent
+	// like "Map the test to the finding's class:" ships as a sentence
+	// with nothing after it, and its children ship as free-standing
+	// rules that have lost the context they were written under.
+	//
+	// Rather than teach six renderers to carry depth, the format simply
+	// does not have nesting: every bullet is one rule that must stand on
+	// its own. A parent bullet that says nothing without its children is
+	// a table heading, and a table belongs in references/.
+	nestedBullets []string
+
+	// orphanedRules records any non-blank line that sits inside
+	// `## Rules` but outside all three `### ` subsections, so Validate
+	// can reject the file.
+	//
+	// Only ALWAYS / NEVER / KNOWN FALSE POSITIVES are collected and
+	// rendered; text between the `## Rules` heading and the first `### `
+	// belongs to no list and reaches no output. It is not trimmed, not
+	// warned about, and not counted against any token budget — it simply
+	// vanishes. `electron-security` carried its organising principle
+	// there ("treat the renderer as untrusted") for a year, and no agent
+	// ever received it.
+	//
+	// The three subsections are the contract. A statement that governs
+	// the whole skill is still a rule: make it the first ALWAYS.
+	orphanedRules []string
 }
 
 // Skill is the parsed SKILL.md file.
@@ -311,7 +343,16 @@ func parseBody(body string) Body {
 				sub = subNone
 				continue
 			}
+			if sub == subNone && trimmed != "" {
+				// Inside `## Rules` but before any `### ` subsection —
+				// nothing downstream collects this line.
+				out.orphanedRules = append(out.orphanedRules, trimmed)
+				continue
+			}
 			if bullet, ok := flushBullet(line); ok {
+				if sub != subNone && line != strings.TrimLeft(line, " \t") {
+					out.nestedBullets = append(out.nestedBullets, bullet)
+				}
 				switch sub {
 				case subAlways:
 					out.Always = append(out.Always, bullet)
@@ -527,5 +568,37 @@ func (s *Skill) Validate() error {
 	if fm.TokenBudget.Minimal <= 0 || fm.TokenBudget.Compact <= 0 || fm.TokenBudget.Full <= 0 {
 		errs = append(errs, fmt.Errorf("%s: token_budget must declare positive minimal, compact, and full counts", s.Path))
 	}
+	// Text inside `## Rules` but outside the three `### ` subsections is
+	// collected by nothing and rendered by nothing. Fail loudly rather
+	// than let a skill's organising statement vanish into the gap.
+	if n := len(s.Body.orphanedRules); n > 0 {
+		errs = append(errs, fmt.Errorf(
+			"%s: %d line(s) sit under `## Rules` but outside ALWAYS / NEVER / KNOWN FALSE "+
+				"POSITIVES, starting %q — no tier and no bundle will ever emit them. "+
+				"A statement that governs the whole skill is still a rule; make it the "+
+				"first ALWAYS bullet",
+			s.Path, n, truncateForError(s.Body.orphanedRules[0])))
+	}
+	// Nesting is not part of the format, and the parser cannot represent
+	// it — an indented bullet is silently promoted to a peer, stranding
+	// both it and the parent that introduced it. Fail loudly instead:
+	// every bullet is one rule that stands on its own, and a list that
+	// only makes sense under a heading belongs in references/.
+	for _, b := range s.Body.nestedBullets {
+		errs = append(errs, fmt.Errorf(
+			"%s: nested bullet %q — bullets cannot nest (the parser flattens them into peers). "+
+				"Make it a standalone rule, or move the list to references/ and point at it",
+			s.Path, truncateForError(b)))
+	}
 	return errors.Join(errs...)
+}
+
+// truncateForError keeps a validation message readable when the offending
+// bullet is a long one.
+func truncateForError(s string) string {
+	const max = 60
+	if len(s) <= max {
+		return s
+	}
+	return s[:max] + "…"
 }

@@ -133,6 +133,20 @@
       "text": "{\n  \"name\": \"fixture\",\n  \"lockfileVersion\": 3,\n  \"packages\": {\n    \"node_modules/lodash\": { \"version\": \"4.17.21\" }\n  }\n}\n",
       "expected": "ignore",
       "reason": "healthy popular package must pass; also pins the two FP fixes (self-popular sweep + target-side curated hits)"
+    },
+    {
+      "id": "event-stream-3.3.6-malicious",
+      "filename": "package-lock.json",
+      "text": "{\n  \"name\": \"fixture\",\n  \"lockfileVersion\": 3,\n  \"packages\": {\n    \"node_modules/event-stream\": { \"version\": \"3.3.6\" }\n  }\n}\n",
+      "expected": "detect",
+      "reason": "event-stream@3.3.6 is the canonical compromised-maintainer incident; it is in the bundled malicious-packages DB"
+    },
+    {
+      "id": "clean-pinned-lockfile",
+      "filename": "package-lock.json",
+      "text": "{\n  \"name\": \"fixture\",\n  \"lockfileVersion\": 3,\n  \"packages\": {\n    \"node_modules/express\": { \"version\": \"4.19.2\" }\n  }\n}\n",
+      "expected": "ignore",
+      "reason": "a current, healthy package must pass the gate"
     }
   ]
 }

@@ -23,7 +23,7 @@ SecureVibe is released under the [MIT license](./LICENSE) and maintained by
 | **secret pattern** | `skills/secret-detection/checklists/secret_detection.yaml` (`checks:` block, `type: secret_pattern`) and matching test in `skills/secret-detection/tests/corpus.json` | Provide a regex, severity, hotwords, and at least one valid + one invalid (false-positive) test fixture. PR-B1 unified the legacy `rules/dlp_patterns.json` + `rules/dlp_exclusions.json` into this single YAML; the i18n locale sidecar was dropped. |
 | **False-positive fix** | The relevant `*_exclusions.json` or a skill-specific exclusion file | These PRs are merged quickly. |
 | **Detection rule** | `rules/{cloud,endpoint,container,saas}/<platform>/<name>.yml` | Follow the Sigma format. Include `schema_version: "1.0"` so the validator picks it up. |
-| **Compliance mapping** | `skills/compliance-awareness/frameworks/{cwe,owasp}_mapping.yaml` or `compliance/*_mapping.yaml` | Every skill ID must be present in both `cwe_mapping.yaml` and `owasp_mapping.yaml`. |
+| **Compliance mapping** | `compliance/*_mapping.yaml` (control → skills) or `frameworks/{cwe,owasp}_mapping.yaml` (skill → OWASP/CWE items) | `compliance/` is the one the `map_compliance_control` tool and the `evidence` command read; `dev validate` fails CI on any skill ID there that has no `skills/<id>/SKILL.md`. `frameworks/` is descriptive metadata with no consumer — keep it accurate, but nothing breaks if a skill is absent. |
 | **CLI / SDK / compiler code** | `cmd/secure-vibe/`, `cmd/secure-vibe/`, `internal/`, `sdk/{go,python,typescript}/` | Add or update Go tests (`*_test.go`) for behaviour changes. |
 | **Docs** | `*.md` files at the repo root, in `docs/`, in `skills/*/`, or in `packaging/*/` | Prose changes are welcome — keep the brand SecureVibe and preserve technical identifiers (`secure-vibe`, the Go module path). |
 
@@ -147,6 +147,74 @@ exceeds the declared budget. When you grow a skill's prose:
 
 If you find yourself bumping the budget, consider splitting the skill rather
 than enlarging the existing tier.
+
+## Three layers
+
+A skill directory has three kinds of content, and they reach different readers.
+Putting something in the wrong layer is how a rule ages into a false positive —
+or into an API that never existed.
+
+| Layer | Ships to the agent? | Holds |
+|---|---|---|
+| `SKILL.md` → ALWAYS / NEVER / KFP | Every target | **Invariants.** The security property, stated so it stays true when the ecosystem moves. Plus a handful of recognition anchors — the two or three symbol names an agent is most likely to be about to type. |
+| `SKILL.md` → `## Context (for humans)` | **Only** the flat single-file targets at `--budget full` | Why the class exists, what the attacker economics are. Not delivered by a native skill bundle at any tier. |
+| `references/*.md` | **Only** native skill bundles, opened on demand | **Exact APIs, code examples, version gates, framework defaults.** Everything that dates. |
+| `rules/`, `checklists/` | **Never shipped** | Build-time input for the deterministic gate and the `dev test` corpus runner. |
+
+The two middle rows do not overlap, and that is deliberate: `secure-vibe init`
+installs native bundles by default, while `--tool universal` (and `--full-inline`)
+compiles one flat document instead. So a fact can legitimately appear both in
+`Context` and in a reference — each copy serves a target the other cannot reach.
+`dynamic-verification` carries its oracle table twice for exactly this reason.
+Before deleting one as a duplicate, check which target would lose it.
+
+Two consequences worth stating plainly:
+
+- **`rules/` is not a place to move content you want an agent to read.** Nothing
+  copies it into an installed skill, so material moved there leaves the agent's
+  world entirely. It pays off only when a detector actually parses it — the way
+  `container-security`'s `dkr-*` patterns are parsed in Go. Without a detector,
+  put the content in `references/`.
+- **Every API name, class, enum or flag in ALWAYS / NEVER must be verified against
+  current documentation, or moved to a reference.** `deserialization-security`
+  shipped `LAMINAR_INTERNAL_DEFAULT` as a Jackson constant for a year; no such
+  value exists. A skill that names an API it invented is worse than one that names
+  none, because the agent will type it.
+
+Anchors are the exception that earns its place: `pickle`, `npm ci`,
+`hmac.compare_digest` cost a handful of tokens, are stable across years, and are
+what makes a rule fire on the code in front of the agent. An enumeration of
+twenty platform symbols is not an anchor — it is a catalogue, and it belongs in a
+reference.
+
+## One owner per rule
+
+If another skill already covers something, and covers it better, **name that
+skill instead of restating it**. A thinner copy of a neighbour's rule is worse
+than no rule at all: an agent that triggers only this skill gets the weaker
+version and its user believes the surface is covered.
+
+`api-security` used to carry three token rules and two error-response rules.
+`auth-security` and `error-handling-security` each stated the same rules more
+precisely — `auth-security` also catches algorithm confusion (a client-supplied
+`HS256` token signed with the issuer's public key), which the `alg=none` check
+copied into `api-security` does not. Anyone who triggered `api-security` alone
+got the half that misses the harder attack.
+
+When you find a duplicate:
+
+1. **Decide the owner by depth.** Whichever skill states it most precisely, or
+   catches variants the other misses, keeps the rule.
+2. **Replace the copy with a pointer** that says what the owner covers and why
+   it matters — not a bare "see also". The pointer has to be worth its line, so
+   name the thing the reader would otherwise miss.
+3. **Add the owner to `related_skills`.** A delegation the frontmatter does not
+   record is one the next author will re-duplicate.
+4. **Check the `description`.** If it advertised the delegated topic, remove it,
+   or the skill keeps triggering on tasks it no longer answers.
+
+The pointer must live in `ALWAYS` or `NEVER`. Those are the only sections that
+reach the packaged skill — a note in `## Context` is dropped at build time.
 
 ## Style
 

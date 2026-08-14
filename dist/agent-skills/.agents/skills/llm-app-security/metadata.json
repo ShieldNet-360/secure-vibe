@@ -1,14 +1,15 @@
 {
   "id": "llm-app-security",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "LLM Application Security",
-  "description": "Securing a feature that calls an LLM: direct and indirect prompt injection, prompt-construction boundaries, RAG context segregation, output handling, system-prompt and secret leakage, tool allowlists, cost limits. Use when sending prompts to an LLM API, building a RAG pipeline, rendering or executing model output, or exposing an LLM-backed endpoint.",
+  "description": "Securing a feature that calls an LLM: prompt injection as an unsolved input problem, bounding what model output is allowed to reach, tool authorization against the human rather than the model, approval gates on consequential actions, RAG context provenance, system-prompt leakage, and cost limits. Use when sending prompts to an LLM API, building a RAG pipeline, giving a model tools, rendering or executing model output, or exposing an LLM-backed endpoint.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [
     "when generating code that sends a prompt to an LLM API",
-    "when building a RAG pipeline or feeding retrieved / tool content back into a prompt",
-    "when rendering or executing LLM output (UI, SQL, shell, file, HTTP)",
+    "when building a RAG pipeline or feeding retrieved / tool output back into a prompt",
+    "when giving a model tools, function calls, or the ability to act",
+    "when rendering or executing model output (UI, SQL, shell, file, HTTP)",
     "when exposing an LLM-backed endpoint to users"
   ],
   "languages": [
@@ -19,22 +20,21 @@
     "*"
   ],
   "token_budget": {
-    "minimal": 900,
-    "compact": 1200,
-    "full": 2400
+    "minimal": 1300,
+    "compact": 1700,
+    "full": 2000
   },
-  "rules_path": "rules/",
   "related_skills": [
     "ml-security",
-    "secret-detection",
+    "iam-best-practices",
     "api-security",
-    "frontend-security"
+    "secure-code-review"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
     "OWASP Top 10 for LLM Applications 2025",
     "OWASP Top 10 for Agentic Applications",
     "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
-    "CWE-1426, CWE-77, CWE-89"
+    "CWE-1426: Improper Validation of Generative AI Output"
   ]
 }

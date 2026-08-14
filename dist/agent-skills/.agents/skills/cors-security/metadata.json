@@ -1,8 +1,8 @@
 {
   "id": "cors-security",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "CORS Security",
-  "description": "Strict CORS: no wildcard with credentials, allowlisted origins, sane preflight cache, minimal exposed headers. Use when generating CORS middleware or framework config, setting CORS headers in API Gateway, CloudFront, or Nginx, or reviewing a cross-origin browser-facing endpoint.",
+  "description": "Strict CORS: no wildcard with credentials, exact-match origin allowlists, sane preflight cache, minimal exposed headers. Use when generating CORS middleware or framework config, setting CORS headers in API Gateway, CloudFront, or Nginx, or reviewing a cross-origin browser-facing endpoint.",
   "category": "prevention",
   "severity": "high",
   "applies_to": [
@@ -14,16 +14,15 @@
     "*"
   ],
   "token_budget": {
-    "minimal": 1000,
-    "compact": 1000,
-    "full": 2000
+    "minimal": 1100,
+    "compact": 1400,
+    "full": 2200
   },
-  "rules_path": "rules/",
   "related_skills": [
     "frontend-security",
     "api-security"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
     "OWASP HTML5 Security Cheat Sheet — CORS",
     "CWE-942 — Permissive Cross-domain Policy with Untrusted Domains",

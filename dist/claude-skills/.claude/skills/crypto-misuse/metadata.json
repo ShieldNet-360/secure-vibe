@@ -1,34 +1,34 @@
 {
   "id": "crypto-misuse",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Cryptographic Misuse",
-  "description": "Block weak ciphers, predictable RNG, undersized keys, slow-hash misuse, and non-constant-time comparison. Use when generating code that hashes, encrypts, or signs, code that compares secrets, MACs, or tokens, or config for TLS settings, key sizes, or randomness.",
+  "description": "Block weak ciphers, predictable RNG, undersized keys, fast-hash password storage, nonce reuse, and non-constant-time comparison. Use when generating code that hashes, encrypts, or signs, code that compares secrets, MACs, or tokens, or config for key sizes and randomness.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [
     "when generating code that hashes / encrypts / signs",
     "when generating code that compares secrets / MACs / tokens",
-    "when wiring TLS settings, key sizes, or RNG"
+    "when choosing an algorithm, key size, or RNG"
   ],
   "languages": [
     "*"
   ],
   "token_budget": {
-    "minimal": 1000,
-    "compact": 1200,
-    "full": 2500
+    "minimal": 1700,
+    "compact": 2300,
+    "full": 3400
   },
-  "rules_path": "rules/",
   "related_skills": [
-    "secret-detection",
     "auth-security",
-    "protocol-security"
+    "protocol-security",
+    "secret-detection"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
-    "NIST SP 800-131A Rev. 2",
-    "NIST SP 800-57 Part 1 Rev. 5",
+    "OWASP Password Storage Cheat Sheet",
     "OWASP Cryptographic Storage Cheat Sheet",
+    "NIST SP 800-131A (current revision)",
+    "NIST SP 800-57 Part 1 (current revision)",
     "CWE-327, CWE-338, CWE-916, CWE-208"
   ]
 }

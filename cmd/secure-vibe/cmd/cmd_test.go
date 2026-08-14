@@ -108,7 +108,7 @@ func TestListOutputsAllSeven(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, id := range []string{
-		"api-security", "compliance-awareness", "dependency-audit",
+		"api-security", "crypto-misuse", "logging-security",
 		"container-security", "secret-detection",
 		"secure-code-review", "supply-chain-security",
 	} {
@@ -231,8 +231,8 @@ func TestInitFiltersSkillsList(t *testing.T) {
 	if !strings.Contains(got, "secret-detection") {
 		t.Errorf("expected secret-detection in output")
 	}
-	if strings.Contains(got, "compliance-awareness") {
-		t.Errorf("compliance-awareness should be filtered out")
+	if strings.Contains(got, "crypto-misuse") {
+		t.Errorf("crypto-misuse should be filtered out")
 	}
 }
 

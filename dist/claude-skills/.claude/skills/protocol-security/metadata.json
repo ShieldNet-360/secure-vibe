@@ -1,35 +1,36 @@
 {
   "id": "protocol-security",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "title": "Protocol Security",
-  "description": "TLS 1.2+, mTLS, certificate validation, HSTS, gRPC channel credentials, and WebSocket origin checks. Use when generating HTTP, gRPC, WebSocket, SMTP, or database clients and servers, configuring TLS in code or platform config, or wiring service-to-service auth.",
+  "description": "Transport security where the client establishes trust: TLS version floor, certificate chain and hostname verification, the trust store, connecting by IP, mTLS and workload identity as authentication, gRPC channel credentials, and SMTP STARTTLS. Use when generating HTTP, gRPC, or SMTP clients and servers, configuring TLS in code or platform config, wiring service-to-service authentication, or when tempted to disable certificate verification.",
   "category": "hardening",
   "severity": "critical",
   "applies_to": [
-    "when generating HTTP / gRPC / WebSocket / SMTP / database clients \u0026 servers",
-    "when generating TLS configuration in code or platform config",
-    "when generating service-to-service auth"
+    "when generating an HTTP, gRPC, or SMTP client or server",
+    "when configuring TLS in application code or platform config",
+    "when wiring service-to-service authentication",
+    "when a certificate error appears and verification is about to be disabled"
   ],
   "languages": [
     "*"
   ],
   "token_budget": {
-    "minimal": 1000,
-    "compact": 1100,
-    "full": 2400
+    "minimal": 1200,
+    "compact": 1600,
+    "full": 2100
   },
-  "rules_path": "rules/",
   "related_skills": [
     "crypto-misuse",
-    "frontend-security",
-    "api-security"
+    "auth-security",
+    "database-security",
+    "websocket-security"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
     "NIST SP 800-52 Rev. 2 (TLS Guidelines)",
     "RFC 8446 — TLS 1.3",
-    "RFC 6797 — HSTS",
+    "RFC 9110 / RFC 6125 — hostname verification",
     "OWASP Transport Layer Security Cheat Sheet",
-    "CWE-295, CWE-326, CWE-319, CWE-757"
+    "CWE-295, CWE-319, CWE-757"
   ]
 }

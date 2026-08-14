@@ -1,14 +1,15 @@
 {
   "id": "iac-security",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "title": "Infrastructure-as-Code Security",
-  "description": "Hardening for Terraform, CloudFormation, and Pulumi: state, providers, drift, secrets. Use when generating infrastructure code, reviewing IaC changes in a pull request, or setting up a new cloud account or workspace.",
+  "description": "Terraform, CloudFormation, and Pulumi hardening: state as a secret store, pinned providers and modules, encryption and network defaults, drift, and the privilege of the pipeline that applies the plan. Use when generating infrastructure code, reviewing IaC changes in a pull request, configuring a state backend, or setting up a new cloud account or workspace.",
   "category": "hardening",
   "severity": "high",
   "applies_to": [
     "when generating Terraform / Pulumi / CloudFormation",
-    "when reviewing IaC changes in PR",
-    "when wiring up a new cloud account or workspace"
+    "when configuring a state backend or a CI apply pipeline",
+    "when adding a third-party module or provider",
+    "when reviewing IaC changes in a pull request"
   ],
   "languages": [
     "hcl",
@@ -19,20 +20,20 @@
     "go"
   ],
   "token_budget": {
-    "minimal": 1000,
-    "compact": 1100,
-    "full": 2500
+    "minimal": 1200,
+    "compact": 1500,
+    "full": 2100
   },
-  "rules_path": "checklists/",
   "related_skills": [
-    "container-security",
+    "iam-best-practices",
     "secret-detection",
-    "iam-best-practices"
+    "container-security",
+    "cicd-security"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
     "CIS Benchmarks (AWS, Azure, GCP)",
-    "HashiCorp Terraform Best Practices",
+    "HashiCorp Terraform recommended practices",
     "NIST SP 800-53 Rev. 5 (CM-6, CM-8, SC-28)",
     "OWASP IaC Security Top 10"
   ]

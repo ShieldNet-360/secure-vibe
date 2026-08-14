@@ -1,6 +1,6 @@
 ---
-description: "Block unsafe deserialization in Java, Python, .NET, PHP, Ruby, and Node.js: gadget chains, type allowlisting, safer formats. Use when deserializing anything from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, or BinaryFormatter usage."
-globs: **/*.cjs,**/*.js,**/*.jsx,**/*.mjs,**/*.py,**/*.ts,**/*.tsx
+description: "Block unsafe deserialization and unsafe XML parsing in Java, Python, .NET, PHP, and Ruby: gadget chains, unrestricted type resolution, external entity expansion, and safer formats. Use when parsing or deserializing data from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, BinaryFormatter, or XML parser configuration."
+globs: **/*.py
 alwaysApply: false
 ---
 
@@ -9,31 +9,29 @@ alwaysApply: false
 
 # Deserialization Security
 
-Block unsafe deserialization in Java, Python, .NET, PHP, Ruby, and Node.js: gadget chains, type allowlisting, safer formats. Use when deserializing anything from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, or BinaryFormatter usage.
+Block unsafe deserialization and unsafe XML parsing in Java, Python, .NET, PHP, and Ruby: gadget chains, unrestricted type resolution, external entity expansion, and safer formats. Use when parsing or deserializing data from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, BinaryFormatter, or XML parser configuration.
 
 ## ALWAYS
 
-- Prefer **structural, schema-validated** formats (JSON with a JSON Schema validator, Protobuf, FlatBuffers, MessagePack with an explicit type map) over polymorphic native serializers. The trade-off "save 10 lines of mapping code" is never worth the RCE primitive.
-- When a polymorphic deserializer is unavoidable, configure a **strict type allowlist** at the framework level (Jackson `PolymorphicTypeValidator`, fastjson safeMode, .NET `KnownTypeAttribute`, XStream `Whitelist`). The default of "any class" is the source of every modern Java deserialization CVE.
-- Sign and authenticate any cookie or token that carries serialized data with a fresh random key (HMAC-SHA-256, minimum). Never deserialize before HMAC verification.
-- Run deserialization code paths under the minimum capabilities the format needs (no filesystem, no network, no subprocess, no reflection) — e.g. Java `ObjectInputFilter` patterns; Python in a constrained namespace.
-- Treat any of the following functions as "untrusted-input deserialization primitives": Java `ObjectInputStream.readObject`, Jackson with `enableDefaultTyping`, SnakeYAML `Yaml.load()`, XStream `fromXML`, Python `pickle.load(s)` / `cPickle` / `dill` / `joblib.load`, `yaml.load` (default Loader), `numpy.load(allow_pickle=True)`, `torch.load`, PHP `unserialize`, .NET `BinaryFormatter` / `ObjectStateFormatter` / `NetDataContractSerializer` / `LosFormatter`, Ruby `Marshal.load` / `YAML.load` (Psych ≤ 3.0). Adding one of these to a request-handling code path requires explicit security review.
+- Prefer data-only serialization formats — JSON, Protobuf, MessagePack with an explicit type map — over formats that reconstruct arbitrary runtime objects. What makes a format safe here is not schema validation; it is whether the parser can instantiate a class the payload names.
+- Constrain polymorphic type resolution to an explicit set of expected application types. Never let payload data choose the runtime class — that is the mechanism behind every gadget chain, whichever serializer is involved.
+- Treat an object-reconstructing deserializer crossing a trust boundary as high risk: `pickle`, `ObjectInputStream`, `BinaryFormatter`, `unserialize`, `Marshal.load` and their framework equivalents. Adding one to a request-handling path needs explicit review — check the platform reference for the exact API and the version behaviour before accepting or remediating a use.
+- Disable external entity resolution and DTD processing on every XML parser that receives untrusted input. A parser that resolves entities is a file-read and server-side request primitive before it is a parser; `ssrf-prevention` owns where the outbound request lands.
+- Where serialized state carries a signature or MAC, verify it **before** invoking the deserializer — and treat that as defense in depth, not a licence to keep an unsafe format. `crypto-misuse` owns the signing key, its algorithm and its rotation.
+- Apply parser and object-graph limits — type filters, graph depth, array length, stream size — as defense in depth. Where legacy native deserialization is unavoidable and execution isolation is genuinely required, isolate at the OS, process or container boundary: a deserializer filter constrains what may be constructed, never what the constructed code may then do.
 
 ## NEVER
 
-- Pass untrusted bytes to any of the primitives above without an HMAC-authenticated wrapper. Even with a wrapper, prefer a non-polymorphic format.
-- Use Java `Jackson` with `objectMapper.enableDefaultTyping()` or `@JsonTypeInfo(use = Id.CLASS)`. The default of `LAMINAR_INTERNAL_DEFAULT` produces a class-id gadget chain (ysoserial / marshalsec).
-- Use `SnakeYAML new Yaml()` without explicitly specifying a `SafeConstructor` (or `Constructor` with an allowlist). The default constructor is the source of common Java YAML RCE CVEs.
-- Use Python `pickle.loads` on data from a network socket, a database column, a Redis cache key, or anywhere that crosses a trust boundary. No amount of validation makes pickle safe.
-- Use Python `yaml.load(data)` (without `Loader=yaml.SafeLoader`). PyYAML changed the default in 6.0 to fail loudly — older code paths still ship the unsafe default.
-- Use Python `torch.load(path)` on a downloaded checkpoint without `weights_only=True` (PyTorch ≥ 2.6 defaults to True; older versions reach pickle and execute arbitrary code).
-- Use PHP `unserialize()` on cookie / POST / GET data. PHP serialized format has a long history of magic-method gadget chains (`__wakeup`, `__destruct`, `__toString`).
-- Use .NET `BinaryFormatter`, `NetDataContractSerializer`, `ObjectStateFormatter`, `LosFormatter` for any input crossing a trust boundary. Microsoft marks `BinaryFormatter` as obsolete and unsafe.
-- Trust the contents of a Ruby `Marshal.load` from anywhere outside the same process. Same restriction for `YAML.load` on older Psych.
+- Deserialize attacker-controlled or unauthenticated bytes with a native, object-reconstructing format.
+- Assume a MAC, a signature, TLS, or a trusted network makes an unsafe serializer safe. Some serializers cannot be made safe at any level of authentication, and their own vendors say so.
+- Allow unrestricted class-name or type resolution from serialized input.
+- Treat a type or object-graph filter as a process sandbox.
+- Re-enable a serializer the platform vendor classifies as unsafe for compatibility alone. That needs a recorded legacy risk acceptance, strict filtering, a least-privilege execution boundary, and a migration plan — not a false-positive waiver.
+- Copy a framework-specific deserialization example without checking it against the installed library version. Defaults in this area have moved repeatedly, and an example that was correct three releases ago may name an API that no longer exists.
 
 ## KNOWN FALSE POSITIVES
 
-- Internal RPC where both sides are operator-controlled, the data is authenticated end-to-end (mTLS + HMAC), and the format choice is pragmatic (e.g. Java services using ObjectInputStream over a TLS+mTLS-only socket may be acceptable in some legacy stacks).
-- Build-time / configuration-time deserialization of files that ship in the repository (pickle test fixtures, etc.) — but mark them clearly and never load them from a download.
-- Cryptographically-authenticated session formats like Rails' default signed-cookie sessions are intended use of Marshal, but only because the HMAC gates the deserialization.
+- Build-time or configuration-time deserialization of files that ship in the repository — test fixtures, vendored config — provided they are never loaded from a download.
+- A parser that is hardened by its library's current defaults is not a finding merely because an older release of the same library was unsafe. Check the installed version, not the library name.
+- A cryptographically authenticated session format where the MAC genuinely gates the deserializer and the framework's own current default serializer is in use.
 

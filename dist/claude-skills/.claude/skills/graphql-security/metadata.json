@@ -1,14 +1,14 @@
 {
   "id": "graphql-security",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "GraphQL Security",
-  "description": "Defend GraphQL: depth and complexity limits, introspection in production, batching and aliasing abuse, field-level authorization, persisted queries. Use when generating schemas, resolvers, or server config, wiring auth to a GraphQL endpoint, or reviewing a public /graphql endpoint.",
+  "description": "Bound and control a GraphQL endpoint: operation cost budgets, cost-based rate limiting, pre-registered operations, alias and batch abuse on authentication paths, introspection, cache keying, and untyped scalar inputs. Use when generating schemas, resolvers, or server config, wiring limits or persisted operations, or reviewing a public /graphql endpoint.",
   "category": "prevention",
   "severity": "high",
   "applies_to": [
     "when generating GraphQL schemas, resolvers, or server config",
-    "when wiring authentication/authorization to a GraphQL endpoint",
-    "when adding a public GraphQL API gateway",
+    "when configuring depth, complexity, batching, or persisted-operation limits",
+    "when wiring authentication or rate limiting to a GraphQL endpoint",
     "when reviewing /graphql endpoint exposure"
   ],
   "languages": [
@@ -23,20 +23,20 @@
   ],
   "token_budget": {
     "minimal": 1200,
-    "compact": 1500,
-    "full": 2200
+    "compact": 1600,
+    "full": 2000
   },
-  "rules_path": "rules/",
   "related_skills": [
     "api-security",
     "auth-security",
-    "logging-security"
+    "error-handling-security",
+    "file-upload-security"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
     "OWASP GraphQL Cheat Sheet",
+    "GraphQL specification (validation rules)",
     "CWE-400: Uncontrolled Resource Consumption",
-    "Apollo GraphQL Production Checklist",
     "graphql-armor (Escape technologies)"
   ]
 }

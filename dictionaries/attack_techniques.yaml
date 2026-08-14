@@ -13,7 +13,7 @@ techniques:
     name: "Supply Chain Compromise"
     tactic: "Initial Access"
     description: "Adversary manipulates products or product delivery mechanisms before final consumption to compromise data or systems. Covers tampered software dependencies, build pipeline compromise, and update mechanism abuse."
-    defended_by: ["supply-chain-security", "dependency-audit"]
+    defended_by: ["supply-chain-security"]
     references:
       - "https://attack.mitre.org/techniques/T1195/"
 
@@ -21,7 +21,7 @@ techniques:
     name: "Compromise Software Dependencies and Development Tools"
     tactic: "Initial Access"
     description: "Adversary inserts malicious code into a software dependency or development tool that is used by the target. Includes typosquats and dependency confusion."
-    defended_by: ["supply-chain-security", "dependency-audit"]
+    defended_by: ["supply-chain-security"]
     references:
       - "https://attack.mitre.org/techniques/T1195/001/"
 
@@ -93,7 +93,7 @@ techniques:
     name: "Compromise Host Software Binary"
     tactic: "Persistence"
     description: "Adversary modifies a legitimate binary to maintain access. Includes `postinstall` script abuse in npm packages and `setup.py` arbitrary code execution."
-    defended_by: ["supply-chain-security", "dependency-audit"]
+    defended_by: ["supply-chain-security"]
     references:
       - "https://attack.mitre.org/techniques/T1554/"
 
@@ -117,7 +117,7 @@ techniques:
     name: "Resource Hijacking"
     tactic: "Impact"
     description: "Adversary leverages compromised systems' resources (CPU, GPU, bandwidth) to mine cryptocurrency. Common payload of compromised npm/PyPI packages."
-    defended_by: ["supply-chain-security", "dependency-audit"]
+    defended_by: ["supply-chain-security"]
     references:
       - "https://attack.mitre.org/techniques/T1496/"
 
@@ -157,7 +157,7 @@ techniques:
     name: "Data Encrypted for Impact"
     tactic: "Impact"
     description: "Ransomware-style encryption of victim data. Has appeared in compromised dependencies (e.g., protestware encrypting filesystems)."
-    defended_by: ["supply-chain-security", "dependency-audit"]
+    defended_by: ["supply-chain-security"]
     references:
       - "https://attack.mitre.org/techniques/T1486/"
 

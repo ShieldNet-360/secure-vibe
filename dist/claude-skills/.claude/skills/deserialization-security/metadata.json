@@ -1,12 +1,13 @@
 {
   "id": "deserialization-security",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Deserialization Security",
-  "description": "Block unsafe deserialization in Java, Python, .NET, PHP, Ruby, and Node.js: gadget chains, type allowlisting, safer formats. Use when deserializing anything from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, or BinaryFormatter usage.",
+  "description": "Block unsafe deserialization and unsafe XML parsing in Java, Python, .NET, PHP, and Ruby: gadget chains, unrestricted type resolution, external entity expansion, and safer formats. Use when parsing or deserializing data from an untrusted source, wiring cookies, sessions, queues, or RPC payloads, or reviewing pickle, unserialize, Marshal, ObjectInputStream, BinaryFormatter, or XML parser configuration.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [
     "when generating code that deserializes data from any untrusted source",
+    "when configuring an XML, YAML, or object-graph parser",
     "when wiring cookies, sessions, message queues, or RPC payloads",
     "when reviewing pickle / unserialize / Marshal / ObjectInputStream / BinaryFormatter usage"
   ],
@@ -15,27 +16,24 @@
     "python",
     "csharp",
     "php",
-    "ruby",
-    "javascript",
-    "typescript"
+    "ruby"
   ],
   "token_budget": {
-    "minimal": 1200,
-    "compact": 1500,
-    "full": 2200
+    "minimal": 800,
+    "compact": 1300,
+    "full": 1700
   },
-  "rules_path": "rules/",
   "related_skills": [
-    "api-security",
     "crypto-misuse",
-    "supply-chain-security"
+    "ml-security",
+    "ssrf-prevention",
+    "api-security"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
     "OWASP Deserialization Cheat Sheet",
+    "OWASP XML External Entity Prevention Cheat Sheet",
     "CWE-502: Deserialization of Untrusted Data",
-    "CVE-2017-9805 (Struts2 XStream)",
-    "CVE-2016-4437 (Shiro RememberMe)",
-    "CVE-2019-2725 (WebLogic XMLDecoder)"
+    "CWE-611: Improper Restriction of XML External Entity Reference"
   ]
 }

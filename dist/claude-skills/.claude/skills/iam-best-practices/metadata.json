@@ -1,13 +1,14 @@
 {
   "id": "iam-best-practices",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "title": "Identity \u0026 Access Management Best Practices",
-  "description": "Least-privilege IAM: policy design, key rotation, MFA enforcement, role assumption, and cross-account access on AWS, GCP, Azure, and Kubernetes. Use when generating IAM policies, roles, or trust documents, wiring CI/CD service accounts or workload identities, or designing cross-account access.",
+  "description": "Least-privilege cloud IAM: policy scope, privilege-escalation paths, permissions boundaries, workload identity over static keys, MFA enforced by policy, cross-account trust, and separating deploy from runtime. Use when generating IAM policies, roles, or trust documents, wiring CI/CD service accounts or workload identities, delegating role creation, or designing cross-account access.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [
     "when generating IAM policies, roles, or trust documents",
     "when wiring CI/CD service accounts or workload identities",
+    "when delegating role or policy creation to another team",
     "when reviewing access-key creation, rotation, or revocation",
     "when designing cross-account or cross-tenant access"
   ],
@@ -20,25 +21,22 @@
     "typescript"
   ],
   "token_budget": {
-    "minimal": 1100,
-    "compact": 1500,
-    "full": 2400
+    "minimal": 1300,
+    "compact": 1800,
+    "full": 2200
   },
-  "rules_path": "rules/",
   "related_skills": [
     "auth-security",
     "iac-security",
+    "cicd-security",
     "secret-detection"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
     "NIST SP 800-53 Rev. 5 (AC-2, AC-3, AC-6, AC-17, IA-2, IA-5)",
-    "NIST SP 800-63B (Authenticator Assurance)",
     "CIS Controls v8 (Controls 5 and 6)",
     "AWS IAM Best Practices",
-    "Google Cloud IAM Recommender",
-    "Microsoft Azure RBAC Best Practices",
-    "CNCF Kubernetes RBAC Good Practices",
-    "OWASP Cloud Security Top 10"
+    "Google Cloud IAM recommender",
+    "CNCF Kubernetes RBAC Good Practices"
   ]
 }

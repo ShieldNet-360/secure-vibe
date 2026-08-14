@@ -10,9 +10,9 @@
     },
     {
       "id": "image-proxy-guarded",
-      "text": "const { assertAllowedUrl } = require('./ssrf-guard'); app.get('/proxy', async (req, res) => { const target = await assertAllowedUrl(req.query.url); const resp = await fetch(target); res.type(resp.headers.get('content-type')).send(Buffer.from(await resp.arrayBuffer())); });",
+      "text": "const ALLOWED = new Set(['images.example.com', 'cdn.example.com']); app.get('/proxy', async (req, res) => { const u = new URL(req.query.url); if (u.protocol !== 'https:' || !ALLOWED.has(u.hostname)) return res.status(400).end(); const resp = await fetch(u, { redirect: 'manual' }); res.type(resp.headers.get('content-type')).send(Buffer.from(await resp.arrayBuffer())); });",
       "expected": "ignore",
-      "reason": "URL validated against an allowlist before the fetch"
+      "reason": "Host allowlist compared against the parsed hostname, https only, redirects not followed. Re-resolution is harmless here: the attacker controls DNS only for names they own, and those names are not in ALLOWED."
     },
     {
       "id": "webhook-raw-axios",
@@ -22,9 +22,9 @@
     },
     {
       "id": "webhook-guarded",
-      "text": "const { assertAllowedUrl } = require('./ssrf-guard'); app.post('/webhook-test', async (req, res) => { const url = await assertAllowedUrl(req.body.callbackUrl); const result = await axios.get(url); res.json({ status: result.status }); });",
+      "text": "const { pinnedAgent } = require('./ssrf-guard'); app.post('/webhook-test', async (req, res) => { const u = new URL(req.body.callback); if (u.protocol !== 'https:') return res.status(400).end(); const agent = await pinnedAgent(u.hostname); // resolves once, rejects private, pins the address await fetch(u, { dispatcher: agent, redirect: 'manual' }); res.status(202).end(); });",
       "expected": "ignore",
-      "reason": "callback URL validated before delivery"
+      "reason": "Customer-supplied destination, so no host allowlist is possible. Safety comes from resolving once and connecting to the pinned address, plus withholding the response body."
     },
     {
       "id": "link-preview-raw-fetch",
@@ -34,9 +34,15 @@
     },
     {
       "id": "link-preview-guarded",
-      "text": "const { assertAllowedUrl } = require('./ssrf-guard'); app.get('/preview', async (req, res) => { const target = await assertAllowedUrl(req.query.target); const resp = await fetch(target); res.json({ title: extractTitle(await resp.text()) }); });",
+      "text": "const ALLOWED = new Set(['youtube.com', 'vimeo.com', 'twitter.com']); app.get('/preview', async (req, res) => { const u = new URL(req.query.target); if (!ALLOWED.has(u.hostname.replace(/^www\\./, ''))) return res.status(400).end(); const resp = await fetch(u, { redirect: 'manual' }); res.json(await parseOembed(resp)); });",
       "expected": "ignore",
-      "reason": "target validated against the allowlist"
+      "reason": "Provider allowlist on the parsed host, redirects not followed so an allowed provider cannot 302 the fetch onward."
+    },
+    {
+      "id": "image-proxy-address-check-then-fetch",
+      "expected": "detect",
+      "text": "app.get('/proxy', async (req, res) => { const u = new URL(req.query.url); const { address } = await dns.promises.lookup(u.hostname); if (isPrivate(address)) return res.status(400).end(); const resp = await fetch(u); res.send(Buffer.from(await resp.arrayBuffer())); });",
+      "reason": "Address-based check, then fetch(u) resolves the hostname a second time. An attacker-controlled name answers with a public address for the check and a private one for the connect (DNS rebinding, CWE-918). The check must pin the validated address."
     }
   ]
 }

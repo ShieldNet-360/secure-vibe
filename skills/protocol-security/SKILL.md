@@ -1,28 +1,29 @@
 ---
 id: protocol-security
-version: "1.1.0"
+version: "2.0.0"
 title: "Protocol Security"
-description: "TLS 1.2+, mTLS, certificate validation, HSTS, gRPC channel credentials, and WebSocket origin checks. Use when generating HTTP, gRPC, WebSocket, SMTP, or database clients and servers, configuring TLS in code or platform config, or wiring service-to-service auth."
+description: "Transport security where the client establishes trust: TLS version floor, certificate chain and hostname verification, the trust store, connecting by IP, mTLS and workload identity as authentication, gRPC channel credentials, and SMTP STARTTLS. Use when generating HTTP, gRPC, or SMTP clients and servers, configuring TLS in code or platform config, wiring service-to-service authentication, or when tempted to disable certificate verification."
 category: hardening
 severity: critical
 applies_to:
-  - "when generating HTTP / gRPC / WebSocket / SMTP / database clients & servers"
-  - "when generating TLS configuration in code or platform config"
-  - "when generating service-to-service auth"
+  - "when generating an HTTP, gRPC, or SMTP client or server"
+  - "when configuring TLS in application code or platform config"
+  - "when wiring service-to-service authentication"
+  - "when a certificate error appears and verification is about to be disabled"
 languages: ["*"]
 token_budget:
-  minimal: 1000
-  compact: 1100
-  full: 2400
+  minimal: 1200
+  compact: 1600
+  full: 2100
 rules_path: "rules/"
-related_skills: ["crypto-misuse", "frontend-security", "api-security"]
-last_updated: "2026-06-20"
+related_skills: ["crypto-misuse", "auth-security", "database-security", "websocket-security"]
+last_updated: "2026-08-12"
 sources:
   - "NIST SP 800-52 Rev. 2 (TLS Guidelines)"
   - "RFC 8446 — TLS 1.3"
-  - "RFC 6797 — HSTS"
+  - "RFC 9110 / RFC 6125 — hostname verification"
   - "OWASP Transport Layer Security Cheat Sheet"
-  - "CWE-295, CWE-326, CWE-319, CWE-757"
+  - "CWE-295, CWE-319, CWE-757"
 external_tools:
   - name: testssl.sh
     purpose: "live TLS/SSL endpoint configuration test (ciphers, protocols, known vulns)"
@@ -34,102 +35,104 @@ external_tools:
 ## Rules (for AI agents)
 
 ### ALWAYS
-- Default to **TLS 1.3** for new clients and servers; permit TLS 1.2 only for
-  interop with legacy peers. Disable TLS 1.0/1.1, SSLv2/v3.
-- Validate the server certificate: chain to a trusted CA, name matches the
-  expected hostname (or SAN), not expired, not revoked (OCSP stapling
-  enabled).
-- Enable HSTS on HTTP responses for everything served over HTTPS:
-  `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`.
-  Add the host to the HSTS preload list once stable.
-- Use **mutual TLS** (mTLS) for service-to-service traffic inside a trust
-  domain (mesh: Istio / Linkerd; standalone: SPIFFE / SPIRE for identity).
-- For gRPC clients/servers, use `grpc.secure_channel` /
-  `grpc.SslCredentials` / `credentials.NewTLS` — never `insecure_channel`
-  in production.
-- For WebSocket servers, validate the `Origin` header against an allowlist
-  and authenticate the handshake (cookies + CSRF token, or a query-string
-  bearer used once at upgrade and re-validated).
-- For service-to-service tokens, prefer **SPIFFE IDs** (`spiffe://trust-domain/...`)
-  with short-lived workload certs over long-lived API keys.
-- Pin the certificate (public key pinning) for high-risk mobile / desktop
-  clients calling back to the operator's own backend.
+- Default to **TLS 1.3**, and permit TLS 1.2 only where a peer genuinely requires it.
+  Disable TLS 1.0, 1.1, and every SSL version. Cipher-suite selection is a
+  consequence of the version floor rather than a separate decision —
+  `references/tls-configuration.md` carries the suite lists and the per-platform
+  config keys.
+- Verify the full certificate chain on every connection: a trusted issuer, an
+  unexpired validity window, and a hostname that matches a **`subjectAltName`
+  dNSName** entry. The hostname is checked *against* the SAN — SAN is not an
+  alternative place to look, and a `CN` match is not a fallback, because current
+  browsers and TLS libraries removed CN as a hostname source.
+- When connecting to an **IP address** rather than a name, set the expected name
+  explicitly (`ServerName` in Go's `tls.Config`, the equivalent SNI/verification
+  hostname elsewhere) so verification has something to check, or require a
+  certificate carrying an `iPAddress` SAN. Reaching an endpoint by IP is the single
+  most common reason a developer disables verification — this is the fix that keeps
+  it on.
+- Resolve a self-signed or internal-CA endpoint by **adding that CA to the client's
+  trust configuration**, not by turning verification off. Every language has a way to
+  supply a custom root pool; using it keeps hostname and expiry checks intact, which
+  is exactly what the shortcut discards.
+- Use **mutual TLS** for service-to-service traffic inside a trust domain, and treat
+  it as what it is: a cryptographic caller identity, which *is* authentication —
+  unlike network position, which is not. A SPIFFE workload identity
+  (`spiffe://trust-domain/...`) with short-lived certificates is the form of this
+  worth reaching for over a long-lived shared API key.
+- For gRPC, build the channel with credentials: Python `grpc.secure_channel(target,
+  grpc.ssl_channel_credentials())`, Go `grpc.WithTransportCredentials(
+  credentials.NewTLS(cfg))`. The insecure variants exist for local development and
+  say so in their names.
+- For SMTP, either connect with **implicit TLS** (submissions, port 465) or issue
+  `STARTTLS` on submission (port 587) and **fail if the upgrade does not happen**. An
+  on-path attacker strips the server's STARTTLS advertisement and a client that
+  treats TLS as opportunistic then sends credentials in plaintext without error.
+  Verify the certificate after the upgrade, exactly as for any other connection.
+- Track certificate expiry and automate renewal. An expired certificate is among the
+  most common real transport incidents, and the pressure it creates is what produces
+  the `InsecureSkipVerify` that outlives it.
+- Consult `frontend-security` for HSTS and the browser response-header set,
+  `websocket-security` for `Origin` validation and handshake authentication,
+  `database-security` for database transport, and `mobile-security` before adding
+  certificate pinning — that skill owns the rotation planning that decides whether a
+  pin is a control or a future outage.
 
 ### NEVER
-- Disable certificate verification (`InsecureSkipVerify: true`,
-  `verify=False`, `rejectUnauthorized: false`,
-  `CURLOPT_SSL_VERIFYPEER=0`). The only acceptable use is in a unit test
-  that runs against a localhost ephemeral cert.
-- Implement a custom `X509TrustManager` / `HostnameVerifier` /
-  `URLSessionDelegate` / `ServerCertificateValidationCallback` that
-  unconditionally returns trusted.
-- Mix HTTP and HTTPS resources on the same page (mixed content) — modern
-  browsers will block subresources, but APIs are still vulnerable to MITM
-  downgrade.
-- Send tokens / passwords over plain HTTP — even on localhost in dev unless
-  the dev environment is documented as not security-relevant.
-- Use `grpc.insecure_channel(...)` in production code.
-- Trust the `Host` / `X-Forwarded-Host` / `Forwarded` header without an
-  allowlist; absolute URLs built from `Host` enable host-header injection
-  and password-reset poisoning.
-- Forward incoming `Authorization` / `Cookie` headers blindly across origins
-  in your service mesh — re-derive identity from mTLS or a service token.
-- Enable TLS renegotiation on clients you control; pin to `tls.NoRenegotiation`
-  where available.
+- Disable certificate verification: `InsecureSkipVerify: true`, `verify=False`,
+  `rejectUnauthorized: false`, `CURLOPT_SSL_VERIFYPEER=0`,
+  `NODE_TLS_REJECT_UNAUTHORIZED=0`, `OpenSSL::SSL::VERIFY_NONE`. Each of these turns
+  off chain, expiry, and hostname checking together, which is why "just to get past
+  this one certificate error" removes three controls rather than one.
+- Implement a custom trust callback that accepts everything — an `X509TrustManager`
+  with an empty `checkServerTrusted`, a `HostnameVerifier` returning `true`, a
+  `URLSessionDelegate` that trusts any challenge, a
+  `ServerCertificateValidationCallback` returning `true`. These are the same defect
+  as the flag above, written so a reviewer has to read the body to see it.
+- Send credentials, tokens, or session material over plaintext — including on a
+  private network, where an internal foothold or a co-tenant reads it.
+- Use `grpc.insecure_channel(...)` or `insecure.NewCredentials()` in production.
 
 ### KNOWN FALSE POSITIVES
-- Localhost-only dev servers with self-signed certs and explicit
-  documentation are fine; CI tests against ephemeral CA-signed certs are
-  fine.
-- A small number of legacy enterprise integrations require TLS 1.2 with a
-  specific cipher; document the exception and isolate the integration
-  behind a proxy.
-- Public read-only endpoints (e.g., status pages) can legitimately serve
-  over HTTP for cacheability, though HTTPS is still preferred.
+- A test that runs against a localhost ephemeral certificate may pin a custom root or
+  skip verification, provided the code path cannot be reached by a production build.
+  The finding is a dev shortcut that ships, not the existence of the test.
+- Pinning `MinVersion` to TLS 1.2 is correct where a named peer requires it and the
+  reason is recorded. What is not correct is a 1.2 floor with no such peer, which is
+  the version this skill's default rules out.
+- A client that supplies its own root CA pool is doing verification, not bypassing
+  it — the finding is an empty or always-true trust callback, not a non-system trust
+  store.
+- A plaintext listener that exists only to redirect to HTTPS is expected. The finding
+  is a plaintext listener that serves content.
 
 ## Context (for humans)
 
-NIST SP 800-52 Rev. 2 is the authoritative US-government TLS reference;
-RFC 8446 is TLS 1.3 itself. The recurring failure mode in code review is
-**`InsecureSkipVerify`** (or its equivalents in every language) — usually
-introduced "to make tests work" and never reverted.
+Transport security fails in a characteristic way: not because someone chose a weak
+cipher, but because verification was switched off to make something work. The
+sequence is almost always the same — a self-signed certificate in staging, an
+endpoint reached by IP, a certificate that expired on a Friday — and the fastest fix
+is a flag that disables chain, expiry, and hostname checking at once. That flag then
+survives into production, where it converts every network path into a trusted one.
 
-This skill pairs naturally with `crypto-misuse` (algorithm choice) and
-`auth-security` (token issuance).
+So the rules above spend more effort on the alternatives than on the prohibition.
+Supplying a custom root pool, setting an explicit `ServerName`, automating renewal:
+each of these is the thing that should have been reachable at the moment someone
+typed `InsecureSkipVerify`.
 
-
-### Verify & lock (triaging a finding)
-
-A scanner/review hit is a *candidate*, not a confirmed bug. Confirm it, fix it,
-then lock it so it can't come back.
-
-1. **Confirm it's real (probe the suspect endpoint/handshake).** Drive the live
-   client or server with a scanning client. For TLS downgrade / weak ciphers,
-   run `testssl.sh host:port` or force a sub-1.2 handshake:
-   `openssl s_client -connect host:port -tls1_1` (or `-cipher 'DES-CBC3-SHA'`).
-   For cert validation, present an invalid/self-signed/wrong-host cert and see
-   if the client completes the connection. For plaintext fallback / missing
-   HSTS, hit the HTTP scheme and watch for a 200 with no redirect or no
-   `Strict-Transport-Security`. For gRPC, check whether an `insecure_channel`
-   peer connects. **Real** if the weak handshake succeeds, the bad cert is
-   accepted, or plaintext is served — a **false positive** is a localhost/CI
-   ephemeral cert, a documented legacy-peer exception, or a public read-only
-   HTTP status page (per KNOWN FALSE POSITIVES).
-2. **Fix, then lock with a regression test** (unit *or* integration — dev's
-   call). Assert the connection is **rejected** for: TLS < 1.2, a disabled
-   weak cipher, an invalid/self-signed/hostname-mismatched cert (i.e. no
-   `InsecureSkipVerify` / `verify=False` / `rejectUnauthorized:false`), and a
-   plaintext/`insecure_channel` peer. Assert HSTS is present on HTTPS responses
-   and the WebSocket handshake rejects a disallowed `Origin`. Include the
-   **benign case**: a valid TLS 1.2/1.3 handshake with a CA-signed,
-   hostname-matched cert still succeeds. Commit it to CI so the guard can't be
-   silently dropped in a later refactor.
+The second theme is that a cryptographic identity is authentication and a network
+location is not. mTLS and SPIFFE give a caller a verifiable name; a private subnet
+gives it an address. Several skills in this library reject "internal only" as a
+control — this is the skill that generates the code which replaces it.
 
 ## References
 
+- `references/verifying-findings.md` — confirm or refute a finding, then lock it
+- `references/tls-configuration.md` — cipher suites per version, per-language client
+  configuration, platform config keys (nginx, Envoy, cloud load balancers), custom
+  trust stores, SMTP specifics, and certificate renewal
 - `rules/tls_defaults.json`
 - `rules/cert_validation_sinks.json`
-- [NIST SP 800-52 Rev. 2](https://csrc.nist.gov/publications/detail/sp/800-52/rev-2/final).
+- [NIST SP 800-52 Rev. 2](https://csrc.nist.gov/pubs/sp/800/52/r2/final).
 - [RFC 8446 — TLS 1.3](https://datatracker.ietf.org/doc/html/rfc8446).
-- [OWASP Transport Layer Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html).
-- [CWE-295](https://cwe.mitre.org/data/definitions/295.html) — Improper Certificate Validation.
+- [CWE-295](https://cwe.mitre.org/data/definitions/295.html) · [CWE-319](https://cwe.mitre.org/data/definitions/319.html).

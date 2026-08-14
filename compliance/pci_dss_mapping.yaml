@@ -27,7 +27,7 @@ controls:
   - id: "6.2.4"
     title: "Software Engineering Techniques to Prevent Common Software Attacks"
     description: "Software engineering techniques or other methods are defined and in use by software development personnel to prevent or mitigate common software attacks."
-    skills: ["database-security", "frontend-security", "api-security", "error-handling-security"]
+    skills: ["secure-code-review", "database-security", "frontend-security", "api-security", "error-handling-security"]
   - id: "6.3.2"
     title: "Inventory of Bespoke and Custom Software, Including Third-Party Components"
     description: "An inventory of bespoke and custom software, including third-party components, is maintained."

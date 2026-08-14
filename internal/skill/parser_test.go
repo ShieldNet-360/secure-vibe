@@ -535,3 +535,47 @@ func TestValidateInvalidEnumMatchesParseBytes(t *testing.T) {
 		})
 	}
 }
+
+// Bullets cannot nest. The parser trims each line before testing for a
+// marker, so an indented sub-bullet is indistinguishable from a
+// top-level one and gets promoted to a peer — the parent ships as a
+// sentence with nothing after it, and the children ship as free-standing
+// rules stripped of the context they were written under.
+//
+// That used to happen silently, and it did happen: a skill shipped
+// "Map the test to the finding's class:" followed by five orphaned
+// rules. Validate now rejects the file instead.
+func TestValidateRejectsNestedBullets(t *testing.T) {
+	src := strings.Replace(validSkill,
+		"- Always do thing one.",
+		"- Map the test to the finding's class:\n  - Sub-item one.\n  - Sub-item two.",
+		1)
+	s, err := ParseBytes("nested/SKILL.md", []byte(src))
+	if err == nil {
+		err = s.Validate()
+	}
+	if err == nil {
+		t.Fatal("expected nested bullets to be rejected")
+	}
+	msg := err.Error()
+	for _, want := range []string{"nested bullet", "Sub-item one", "references/"} {
+		if !strings.Contains(msg, want) {
+			t.Errorf("error should mention %q; got: %s", want, msg)
+		}
+	}
+	if !strings.Contains(msg, "Sub-item two") {
+		t.Error("every offending bullet should be reported, not just the first")
+	}
+}
+
+// A normal flat skill must still pass — the check keys on indentation,
+// not on the presence of a colon or any other heuristic.
+func TestValidateAcceptsFlatBullets(t *testing.T) {
+	s, err := ParseBytes("flat/SKILL.md", []byte(validSkill))
+	if err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+	if err := s.Validate(); err != nil {
+		t.Fatalf("flat bullets should validate: %v", err)
+	}
+}

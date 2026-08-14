@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"github.com/shieldnet-360/secure-vibe/internal/skill"
@@ -169,6 +170,9 @@ func writeBundleAt(bundle NativeBundle, skills []*skill.Skill, root string) erro
 		if err := os.WriteFile(filepath.Join(dir, "metadata.json"), meta, 0o644); err != nil {
 			return err
 		}
+		if err := copyReferences(s, dir); err != nil {
+			return fmt.Errorf("references for %s: %w", s.Frontmatter.ID, err)
+		}
 	}
 	return nil
 }
@@ -211,7 +215,64 @@ func renderNativeSkillMD(s *skill.Skill, bundle NativeBundle) string {
 		}
 		b.WriteString("\n")
 	}
+	// Reference files are shipped next to this file but deliberately not
+	// inlined: everything above is loaded the moment the skill triggers,
+	// so material that is only needed later — how to triage a finding,
+	// say — would be charged to every activation that never needs it.
+	// Naming them is what makes the third disclosure level usable; an
+	// agent cannot read a file it does not know exists.
+	if refs := listReferences(s); len(refs) > 0 {
+		b.WriteString("## Reference files\n\n")
+		b.WriteString("Read these only when the task calls for them.\n\n")
+		for _, r := range refs {
+			fmt.Fprintf(&b, "- `references/%s`\n", r)
+		}
+		b.WriteString("\n")
+	}
 	return b.String()
+}
+
+// listReferences returns the file names in a skill's references/
+// directory, sorted, or nil when the skill has none.
+func listReferences(s *skill.Skill) []string {
+	dir := filepath.Join(filepath.Dir(s.Path), "references")
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil
+	}
+	var out []string
+	for _, e := range entries {
+		if !e.IsDir() {
+			out = append(out, e.Name())
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// copyReferences mirrors a skill's references/ directory into its
+// per-skill directory inside a bundle. Without this the SKILL.md would
+// point at files the consumer never received.
+func copyReferences(s *skill.Skill, destSkillDir string) error {
+	srcDir := filepath.Join(filepath.Dir(s.Path), "references")
+	names := listReferences(s)
+	if len(names) == 0 {
+		return nil
+	}
+	destDir := filepath.Join(destSkillDir, "references")
+	if err := os.MkdirAll(destDir, 0o755); err != nil {
+		return err
+	}
+	for _, n := range names {
+		data, err := os.ReadFile(filepath.Join(srcDir, n))
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(destDir, n), data, 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // nativeDescription composes the single-line description an agent reads
@@ -275,8 +336,6 @@ type nativeMetadata struct {
 	AppliesTo     []string          `json:"applies_to"`
 	Languages     []string          `json:"languages"`
 	TokenBudget   nativeTokenBudget `json:"token_budget"`
-	RulesPath     string            `json:"rules_path,omitempty"`
-	TestsPath     string            `json:"tests_path,omitempty"`
 	RelatedSkills []string          `json:"related_skills,omitempty"`
 	LastUpdated   string            `json:"last_updated"`
 	Sources       []string          `json:"sources"`
@@ -286,6 +345,12 @@ type nativeMetadata struct {
 // pretty-printed JSON so consumers that want the rich (non-portable)
 // metadata — severity, token budgets, related skills, etc. — can read
 // it without reparsing the human-facing SKILL.md.
+//
+// rules_path and tests_path are deliberately omitted. The bundle ships
+// SKILL.md, this file and references/; rules/ and tests/ are build-time
+// inputs consumed by the gate and the corpus runner and are never copied
+// here, so advertising their paths pointed a consumer at directories
+// that do not exist in an installed skill.
 func renderNativeMetadataJSON(s *skill.Skill) ([]byte, error) {
 	m := nativeMetadata{
 		ID:          s.Frontmatter.ID,
@@ -301,8 +366,6 @@ func renderNativeMetadataJSON(s *skill.Skill) ([]byte, error) {
 			Compact: s.Frontmatter.TokenBudget.Compact,
 			Full:    s.Frontmatter.TokenBudget.Full,
 		},
-		RulesPath:     s.Frontmatter.RulesPath,
-		TestsPath:     s.Frontmatter.TestsPath,
 		RelatedSkills: s.Frontmatter.RelatedSkills,
 		LastUpdated:   s.Frontmatter.LastUpdated,
 		Sources:       s.Frontmatter.Sources,

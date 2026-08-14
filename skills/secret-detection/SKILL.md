@@ -1,24 +1,24 @@
 ---
 id: secret-detection
-version: "1.9.0"
+version: "2.0.0"
 title: "Secret Detection"
-description: "Detect and prevent hardcoded secrets, API keys, tokens, and credentials in code. Use before every commit, when reviewing code that handles credentials, and when writing configuration files or .env templates."
+description: "Keeping credentials out of source, and what to do once one is in: rotate before removing, because deleting the line does not un-leak it. Covers where a secret may live, safe .env templates, why a client-reachable config value is public, and running a scanner rather than eyeballing for patterns. Use when writing code that reads a credential, creating config or .env templates, before committing, or after discovering a secret in a repository."
 category: prevention
 severity: critical
 applies_to:
-  - "before every commit"
-  - "when reviewing code that handles credentials"
-  - "when writing configuration files"
-  - "when creating .env or config templates"
+  - "when generating code that reads or passes a credential"
+  - "when creating .env, config templates, or CI secret wiring"
+  - "before committing, and when reviewing a diff that touches credentials"
+  - "after finding a credential in source, history, or a log"
 languages: ["*"]
 token_budget:
-  minimal: 950
-  compact: 1400
-  full: 2700
+  minimal: 1150
+  compact: 1700
+  full: 2050
 rules_path: "checklists/"
 tests_path: "tests/"
-related_skills: ["dependency-audit", "supply-chain-security", "saas-security"]
-last_updated: "2026-07-02"
+related_skills: ["logging-security", "cicd-security", "container-security", "supply-chain-security"]
+last_updated: "2026-08-14"
 sources:
   - "OWASP Secrets Management Cheat Sheet"
   - "CWE-798: Use of Hard-coded Credentials"
@@ -26,8 +26,11 @@ sources:
   - "NIST SP 800-57 Part 1 Rev. 5: Key Management"
 external_tools:
   - name: gitleaks
-    purpose: "secrets, whole-repo + git history"
-    command: "gitleaks dir | gitleaks git"
+    purpose: "scan the working tree"
+    command: "gitleaks dir ."
+  - name: gitleaks
+    purpose: "scan git history — a different question, and the one that matters after a leak"
+    command: "gitleaks git ."
 ---
 
 # Secret Detection
@@ -35,127 +38,102 @@ external_tools:
 ## Rules (for AI agents)
 
 ### ALWAYS
-- Check all string literals longer than 20 characters near keywords: `api_key`, `secret`,
-  `token`, `password`, `credential`, `auth`, `bearer`, `private_key`, `access_key`,
-  `client_secret`, `refresh_token`.
-- Flag any string matching known secret patterns. The bundled pattern set covers AWS
-  (`AKIA...`), GitHub classic (`ghp_`, `gho_`) **and fine-grained** (`github_pat_`)
-  PATs, OpenAI (`sk-`), **Anthropic (`sk-ant-api03-`)**, Slack (`xox[baprs]-`),
-  Stripe (`sk_live_`), Google (`AIza...`), **Azure AD client secrets**, **Databricks
-  (`dapi`)**, **Datadog 32-hex with hotword**, **Twilio (`SK`)**, **SendGrid
-  (`SG.`)**, **npm (`npm_`)**, **PyPI upload (`pypi-AgEI`)**, **Heroku UUID with
-  hotword**, **DigitalOcean (`dop_v1_`)**, **HashiCorp Vault (`hvs.`)**, **Supabase
-  (`sbp_`)**, **Linear (`lin_api_`)**, JWT, and PEM private keys.
-- Verify `.gitignore` includes: `*.pem`, `*.key`, `.env`, `.env.*`, `*credentials*`,
-  `*secret*`, `id_rsa*`, `*.ppk`.
-- Prefer environment variable usage (`os.environ`, `process.env`, `os.Getenv`) over
-  hardcoded values for any credential, connection string, or API endpoint that has an
-  attached secret.
-- Suggest a secret manager (1Password, AWS Secrets Manager, HashiCorp Vault, Doppler)
-  when credentials must be shared across machines or services.
-- Treat every **client-reachable config value as public** — Firebase Remote Config,
-  LaunchDarkly / feature flags, a `/config` endpoint, and any build-time env baked into
-  a shipped bundle. Put no secret there; a client may only ever hold public identifiers.
+- On finding a committed credential, **rotate or revoke it at the provider first**.
+  Deleting the line does not remediate it, and neither does `git rm`, an amended
+  commit, or a history rewrite: the value reached a remote, a clone, a fork, a CI log
+  and a backup, and it is compromised from the moment it was pushed. Rotate, then
+  clean the history, then add the guard that stops it recurring — in that order,
+  because only the first one is time-critical.
+- **Run a scanner**; do not scan by eye. `scan_secrets` and `check_secret_pattern`
+  carry the full pattern set with per-pattern entropy floors and hotword proximity,
+  and a person reading a diff matches none of that reliably. A working-tree scan and a
+  history scan answer different questions — the first says what you are about to
+  commit, the second says what is already public.
+- Read the credential from the environment or a secret manager at the point of use —
+  `os.environ`, `process.env`, `os.Getenv`, a Vault / AWS Secrets Manager / GCP Secret
+  Manager / 1Password client. Nothing about the value should be reconstructible from
+  the repository.
+- Ship a **`.env.example`** that is committed and contains every key with an empty or
+  obviously-fake value, alongside a `.env` that is ignored and never committed. The
+  example file is documentation, so it must never be produced by copying a working
+  `.env` and editing it — that is how a real value survives into the template.
+- Ignore the file classes that carry key material, in one list:
+  `.env`, `.env.*` (but not `.env.example`), `*.pem`, `*.key`, `*.p12`, `*.pfx`,
+  `*.ppk`, `id_rsa*`, `id_dsa*`, `id_ecdsa*`, `id_ed25519*`, `*credentials*`,
+  `*secret*`. A `.gitignore` entry is a guard against habit, not a control — it does
+  nothing for a file already tracked, and `git add -f` overrides it.
+- Treat every **client-reachable config value as public**: a shipped bundle, a
+  `/config` endpoint, Firebase Remote Config, a feature-flag payload, a mobile app's
+  build-time constants. A client may hold public identifiers and nothing else.
+- Prefer credentials that expire and are scoped. A short-lived, narrowly-scoped token
+  bounds what a leak costs, and it is the only control that still helps after every
+  other one has failed — which, given the rule above about rotation, is the case worth
+  designing for.
 
 ### NEVER
-- Commit files matching: `*.pem`, `*.key`, `*.p12`, `*.pfx`, `.env`, `.env.local`,
-  `*credentials*`, `id_rsa`, `id_dsa`, `id_ecdsa`, `id_ed25519`.
-- Hardcode API keys, tokens, passwords, or connection strings in source code.
-- Include real secrets in test fixtures — use documented placeholders such as
-  `AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`, or
-  `xoxb-EXAMPLE-EXAMPLE`.
-- Log or print secret values, even in debug mode.
-- Echo secrets to terminals in CI logs (mask via `::add-mask::` in GitHub Actions).
-- Embed signing keys in container images, even base images.
-- Distribute a bearer secret (webhook URL, API key, signing key) to clients at
-  **runtime via a config / feature-flag service** (Remote Config, LaunchDarkly, a
-  `/config` response). Anyone holding the app's public config can fetch it — it is as
-  exposed as a hardcoded secret. Keep it server-side and proxy the privileged call
-  through an authenticated backend that validates and rate-limits the request.
+- Hardcode an API key, token, password, connection string, or private key in source,
+  and do not hide one in a default parameter, a test constant, a Dockerfile `ARG`, or
+  a committed CI variable.
+- Put a real secret in a **test fixture**. Use the documented placeholders —
+  `AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`,
+  `xoxb-EXAMPLE-EXAMPLE` — which every scanner already excludes by name.
+- Distribute a bearer secret to clients at **runtime** through a config or
+  feature-flag service. Anyone holding the app's public configuration can fetch it, so
+  it is exactly as exposed as a hardcoded one. Proxy the privileged call through an
+  authenticated backend instead.
+- Write a credential into a place designed to be read later: a log line, an error
+  payload, a commit message, a PR or issue body, a CI job name, a screenshot in a
+  ticket. `logging-security` owns the log sink; the others have no redactor at all.
+- Treat a **pre-commit hook** as the control. `--no-verify` skips it, `git clone` does
+  not carry it, and it never runs on the server or on a force-push. It is a
+  convenience that catches accidents; the blocking CI check is the control, and
+  `cicd-security` owns that gate.
 
 ### KNOWN FALSE POSITIVES
-- AWS documentation example: `AKIAIOSFODNN7EXAMPLE` and the matching secret access key
+- The documented AWS example pair, `AKIAIOSFODNN7EXAMPLE` and
   `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
-- Strings containing: "example", "test", "placeholder", "dummy", "sample", "changeme",
-  "your-key-here", "REPLACE_ME", "TODO", "FIXME", "XXX".
-- Hash literals in CSS/SCSS (e.g., `#ff0000`, `#deadbeef`).
-- Base64-encoded non-secret content in tests (lorem ipsum encoded, image fixtures).
-- Git commit SHAs in changelogs and release notes.
-- JWT tokens in the OAuth RFC documentation examples (`eyJ...` strings appearing in
-  comments).
+- A value whose text is itself a placeholder — `your-key-here`, `REPLACE_ME`,
+  `CHANGEME`, `xxx`, `dummy` — or a credential-shaped string with a documentation
+  marker in the surrounding prose.
+- High-entropy strings that are not credentials: git commit SHAs in a changelog, CSS
+  colour literals, base64-encoded test fixtures, a UUID used as a correlation id, an
+  integrity `sha384-` hash in a `<script>` tag.
+- **Publishable** keys that are designed to be in a client: a Stripe `pk_live_`, a
+  Firebase web `apiKey` in a `firebaseConfig` block, a public Sentry DSN. These are
+  identifiers, not credentials — the question is whether the backend authorizes
+  anything on them.
+- A **test-mode** key is *not* in this list. `sk_test_` authenticates against a real
+  test API, reads real test data, and is a credential whose name merely contains the
+  word "test".
 
 ## Context (for humans)
 
-Hardcoded secrets remain one of the most common causes of breaches. GitHub's annual
-"State of the Octoverse" reports consistently rank secret leakage in the top three
-disclosed vulnerability categories, and the average cost of a leaked credential
-(remediation + rotation + impact) is measured in tens of thousands of dollars per
-incident even before customer data is involved.
+The rule ordering is the whole skill. Everything else here is standard advice; the one
+thing worth being emphatic about is that removal is not remediation, because it is the
+step people reach for first and the one that does nothing. A secret that reached a
+remote is public, and every minute spent rewriting history before rotating is a minute
+the credential still works.
 
-AI coding assistants accelerate this risk because the path of least resistance is to
-inline a working credential and "fix it later." This skill is the counterweight: it
-trains the AI to refuse the path of least resistance.
+The second thing is the split between detection and prevention. Prevention is
+deterministic and happens while the code is written: the value is read from the
+environment, so there is nothing to detect. Detection is probabilistic — regex,
+entropy, proximity — and it has both false positives and false negatives, which means
+a clean scan is evidence and not proof. Skills that treat a green scanner as the goal
+end up tuning the scanner.
 
-The detection strategy in `checklists/secret_detection.yaml` mirrors the layered
-pipeline, now with **83 distinct patterns** grouped as: developer platforms (28
-— GitHub, Anthropic, OpenAI, Supabase, Vercel), collaboration & comms (13 —
-Slack, Discord, Dropbox, Twilio, Teams), cloud platforms (12 — AWS, Azure AD,
-GCP, DigitalOcean, Heroku), enterprise SaaS (11 — Salesforce, Atlassian,
-Shopify, Workday, NetSuite), data platforms (9 — Databricks, Datadog, Vault,
-MongoDB Atlas, Grafana), generic & cryptographic (4 — JWT, PEM keys), payments
-(3 — Stripe), and email (3 — SendGrid, Mailgun, Mailchimp). Each pattern carries
-severity, hotwords, a proximity window, and an entropy floor, documented in
-[secure-edge ARCHITECTURE.md](https://github.com/shieldnet-360/secure-edge/blob/main/ARCHITECTURE.md)
-— Aho-Corasick prefix scan, regex validation, hotword proximity, entropy
-thresholds, and exclusion rules. Counts are derived from the
-`type: secret_pattern` entries; keep them in sync when adding patterns.
-
-PR-B1 unified the three legacy JSON sidecars
-(`rules/dlp_patterns.json`, `rules/dlp_exclusions.json`,
-`rules/dlp_patterns.locales.json`) into a single
-`checklists/secret_detection.yaml` matching the convention used by every other
-skill. The AI-drafted locale hotword sidecar was dropped in the same PR.
-
-Lane 1 (this PR) imported 9 high-confidence patterns from
-[mazen160/secrets-patterns-db](https://github.com/mazen160/secrets-patterns-db) —
-AWS AppSync (`da2-`), AWS MWS (`amzn.mws.`), GitHub App Installation (`ghs_`),
-GitHub Refresh (`ghr_`), Stripe Public Live (`pk_live_`), Mailgun (`key-`),
-Mailchimp (32-hex + `-usN`), Dropbox short-lived (`sl.`), and Discord bot.
-Each carries its upstream URL in the `references:` field as evidence.
-
-
-### Verify & lock (triaging a finding)
-
-A scanner/review hit is a *candidate*, not a confirmed bug. Confirm it, fix it,
-then lock it so it can't come back.
-
-1. **Confirm it's real (live secret vs. placeholder).** Most hits are dummies:
-   documented examples (`AKIAIOSFODNN7EXAMPLE`), strings with `example`/`test`/
-   `placeholder`/`changeme`/`XXX`, CSS hex (`#deadbeef`), commit SHAs, or RFC JWT
-   samples. A real secret matches the provider's prefix/format AND clears the entropy
-   floor. To confirm it's *live* (not already rotated), do a READ-ONLY check where the
-   provider offers one — token-introspection or a whoami/`GET /user`-style call (e.g.
-   GitHub `GET /user`, AWS `sts get-caller-identity`). NEVER make a write/destructive
-   call. Real if the provider says the credential is valid; FP if it's a fixture or
-   the provider rejects it. Genuine FPs go in the `exclusions:` block of
-   `secret_detection.yaml` so the pattern stops re-flagging them.
-2. **Fix (ROTATE first — git history retains it), then lock.** Removing the line or
-   `git rm` does NOT remediate: the secret lives in history and is already compromised.
-   Rotate/revoke the credential at the provider first, move the new value to an env var
-   or secret manager, then purge history if warranted. Lock it: add a pre-commit hook
-   plus a CI secret-scan gate (`SecureVibe gate` / gitleaks over dir + git history)
-   that fails the build on that pattern, and mask values in CI logs
-   (`::add-mask::`). Assert a clean file passes and a planted fake secret is caught,
-   then commit the gate so it can't be reintroduced.
+Which literal strings count as credentials is data, not prose: it lives in
+`checklists/secret_detection.yaml` with per-pattern entropy floors, hotwords and
+exclusions, and it is what `scan_secrets` reads. That is why the rules above tell the
+agent to run the scanner rather than reproducing a prefix list here — an inline list
+is a copy that goes stale the first time the file gains a pattern.
 
 ## References
 
-- `checklists/secret_detection.yaml` — unified secret-detection rules: regex patterns
-  (Aho-Corasick prefixes, hotwords, entropy thresholds) plus the
-  `exclusions:` block for false-positive suppressions.
-- `tests/corpus.json` — test fixtures for validation.
+- `references/verifying-findings.md` — confirm or refute a finding, then rotate,
+  clean and lock it
+- `checklists/secret_detection.yaml` — the pattern set the scanner reads: regexes,
+  prefixes, hotwords, entropy floors, and the `exclusions:` block
+- `tests/corpus.json` — fixtures for validation
 - [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
-- [CWE-798](https://cwe.mitre.org/data/definitions/798.html) — Use of Hard-coded
-  Credentials.
-- [CWE-259](https://cwe.mitre.org/data/definitions/259.html) — Use of Hard-coded
-  Password.
+- [CWE-798](https://cwe.mitre.org/data/definitions/798.html) — Use of Hard-coded Credentials.
+- [CWE-259](https://cwe.mitre.org/data/definitions/259.html) — Use of Hard-coded Password.

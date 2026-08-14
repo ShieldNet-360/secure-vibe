@@ -1,14 +1,15 @@
 {
   "id": "serverless-security",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Serverless Security",
-  "description": "Lambda, Cloud Functions, and Azure Functions hardening: IAM scope, timeouts, secrets, event injection. Use when generating function code, serverless.yml, SAM templates, or the functions framework, or wiring API Gateway, EventBridge, SQS, or S3 triggers.",
+  "description": "What a function-as-a-service platform changes: an execution environment reused between invocations so /tmp and module globals outlive a request, an event envelope that is attacker-influenced whichever trigger delivered it, encrypted-at-rest configuration that the control-plane API still returns in cleartext, and concurrency as the boundary between an incident and a bill. Use when generating Lambda, Cloud Functions, or Azure Functions code, serverless.yml or SAM templates, or wiring API Gateway, EventBridge, SQS, or S3 triggers.",
   "category": "hardening",
   "severity": "high",
   "applies_to": [
     "when generating AWS Lambda / GCP Cloud Functions / Azure Functions code",
-    "when generating serverless.yml / SAM templates / functions framework",
-    "when wiring API Gateway, EventBridge, SQS, S3 triggers"
+    "when generating serverless.yml, SAM, or function infrastructure",
+    "when wiring an HTTP, queue, storage, or event-bus trigger to a function",
+    "when a function caches, writes to /tmp, or keeps state between invocations"
   ],
   "languages": [
     "python",
@@ -19,21 +20,20 @@
     "yaml"
   ],
   "token_budget": {
-    "minimal": 1000,
-    "compact": 1100,
-    "full": 2200
+    "minimal": 1300,
+    "compact": 1700,
+    "full": 2100
   },
-  "rules_path": "checklists/",
   "related_skills": [
+    "iam-best-practices",
     "iac-security",
     "api-security",
-    "secret-detection"
+    "logging-security"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-14",
   "sources": [
     "OWASP Serverless Top 10",
-    "AWS Well-Architected: Security Pillar — Lambda",
-    "CIS AWS Foundations Benchmark §3 (Lambda)",
-    "NIST SP 800-204 (Microservices)"
+    "AWS Well-Architected: Security Pillar — Serverless",
+    "CWE-770: Allocation of Resources Without Limits or Throttling"
   ]
 }

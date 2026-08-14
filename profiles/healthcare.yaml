@@ -22,7 +22,6 @@ skills:
   - mobile-security
   - ml-security
   - llm-app-security
-  - compliance-awareness
   - iam-best-practices
 controls:
   - control_id: "HIPAA 164.308(a)(3)"

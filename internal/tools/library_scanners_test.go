@@ -225,6 +225,70 @@ USER 10001
 	}
 }
 
+// Both bases here are ones container-security recommends, and neither can
+// carry a tag: `scratch` is the reserved empty image, and a bare stage
+// alias is pinned on its own FROM line. Flagging either reports a `high`
+// finding against a correctly-written Dockerfile.
+func TestScanDockerfileAcceptsUnpinnableBases(t *testing.T) {
+	lib := newLibrary(t)
+	for name, body := range map[string]string{
+		"scratch": `FROM golang:1.23@sha256:aaa AS builder
+RUN go build -o /app ./cmd/app
+
+FROM scratch
+COPY --from=builder /app /app
+USER 10001
+`,
+		"stage alias": `FROM node:20-slim@sha256:ccc AS base
+WORKDIR /app
+
+FROM base AS deps
+RUN npm ci --omit=dev
+
+FROM base
+COPY --from=deps /app/node_modules ./node_modules
+USER 10001
+`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			res, err := lib.ScanDockerfile(writeTempFile(t, "Dockerfile", body))
+			if err != nil {
+				t.Fatalf("ScanDockerfile: %v", err)
+			}
+			for _, f := range res.Findings {
+				if f.RuleID == "dkr-pinned-base-digest" {
+					t.Errorf("unpinnable base flagged as unpinned: %+v", f)
+				}
+			}
+		})
+	}
+}
+
+// The exemption must not swallow the real case: a final stage on a
+// genuinely untagged registry image still has to be flagged.
+func TestScanDockerfileStillFlagsUntaggedImage(t *testing.T) {
+	lib := newLibrary(t)
+	res, err := lib.ScanDockerfile(writeTempFile(t, "Dockerfile", `FROM golang:1.23@sha256:aaa AS builder
+RUN go build -o /app .
+
+FROM python
+COPY --from=builder /app /app
+USER 10001
+`))
+	if err != nil {
+		t.Fatalf("ScanDockerfile: %v", err)
+	}
+	var hit bool
+	for _, f := range res.Findings {
+		if f.RuleID == "dkr-pinned-base-digest" {
+			hit = true
+		}
+	}
+	if !hit {
+		t.Errorf("expected dkr-pinned-base-digest on `FROM python`, got %+v", res.Findings)
+	}
+}
+
 func TestExplainFindingByCWE(t *testing.T) {
 	lib := newLibrary(t)
 	res, err := lib.ExplainFinding("CWE-798")

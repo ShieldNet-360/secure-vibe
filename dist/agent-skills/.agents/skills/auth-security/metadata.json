@@ -1,31 +1,34 @@
 {
   "id": "auth-security",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Authentication \u0026 Authorization Security",
-  "description": "JWT, OAuth 2.0 / OIDC, session management, CSRF, password hashing, and MFA. Use when generating login, signup, or password-reset flows, issuing or verifying JWTs, writing OAuth or OIDC client or server code, or wiring session cookies, CSRF tokens, or MFA.",
+  "description": "Authentication and authorization: JWT, OAuth 2.0 / OIDC, session management, CSRF, password hashing, MFA, and object-level / function-level authorization (BOLA, IDOR) — confirming the caller may access the specific resource they asked for. Use when generating login, signup, or password-reset flows, issuing or verifying JWTs, writing OAuth or OIDC code, wiring session cookies or MFA, or writing any endpoint that reads or writes a resource by id.",
   "category": "prevention",
   "severity": "critical",
   "applies_to": [
     "when generating login / signup / password-reset flows",
     "when generating JWT issuance or verification",
     "when generating OAuth 2.0 / OIDC client or server code",
-    "when wiring session cookies, CSRF tokens, MFA"
+    "when wiring session cookies, CSRF tokens, MFA",
+    "when writing an endpoint that reads or writes a resource by id",
+    "when adding a role, permission, or ownership check"
   ],
   "languages": [
     "*"
   ],
   "token_budget": {
-    "minimal": 1000,
-    "compact": 1300,
-    "full": 2700
+    "minimal": 1500,
+    "compact": 1900,
+    "full": 3300
   },
-  "rules_path": "rules/",
   "related_skills": [
     "api-security",
     "crypto-misuse",
+    "error-handling-security",
+    "frontend-security",
     "secret-detection"
   ],
-  "last_updated": "2026-06-20",
+  "last_updated": "2026-08-12",
   "sources": [
     "OWASP Authentication Cheat Sheet",
     "OWASP Session Management Cheat Sheet",

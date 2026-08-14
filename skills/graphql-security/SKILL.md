@@ -1,27 +1,27 @@
 ---
 id: graphql-security
-version: "1.0.0"
+version: "2.0.0"
 title: "GraphQL Security"
-description: "Defend GraphQL: depth and complexity limits, introspection in production, batching and aliasing abuse, field-level authorization, persisted queries. Use when generating schemas, resolvers, or server config, wiring auth to a GraphQL endpoint, or reviewing a public /graphql endpoint."
+description: "Bound and control a GraphQL endpoint: operation cost budgets, cost-based rate limiting, pre-registered operations, alias and batch abuse on authentication paths, introspection, cache keying, and untyped scalar inputs. Use when generating schemas, resolvers, or server config, wiring limits or persisted operations, or reviewing a public /graphql endpoint."
 category: prevention
 severity: high
 applies_to:
   - "when generating GraphQL schemas, resolvers, or server config"
-  - "when wiring authentication/authorization to a GraphQL endpoint"
-  - "when adding a public GraphQL API gateway"
+  - "when configuring depth, complexity, batching, or persisted-operation limits"
+  - "when wiring authentication or rate limiting to a GraphQL endpoint"
   - "when reviewing /graphql endpoint exposure"
 languages: ["javascript", "typescript", "python", "go", "java", "kotlin", "csharp", "ruby"]
 token_budget:
   minimal: 1200
-  compact: 1500
-  full: 2200
+  compact: 1600
+  full: 2000
 rules_path: "rules/"
-related_skills: ["api-security", "auth-security", "logging-security"]
-last_updated: "2026-06-20"
+related_skills: ["api-security", "auth-security", "error-handling-security", "file-upload-security"]
+last_updated: "2026-08-12"
 sources:
   - "OWASP GraphQL Cheat Sheet"
+  - "GraphQL specification (validation rules)"
   - "CWE-400: Uncontrolled Resource Consumption"
-  - "Apollo GraphQL Production Checklist"
   - "graphql-armor (Escape technologies)"
 ---
 
@@ -30,109 +30,102 @@ sources:
 ## Rules (for AI agents)
 
 ### ALWAYS
-- Enforce a maximum **query depth** (typical: 7–10) and **query
-  complexity** (cost) at the server. A 5-level nested query against a
-  many-to-many relationship can return billions of nodes; without a
-  cost limit, one client crashes the database.
-- Disable **introspection** in production. Introspection makes
-  reconnaissance trivial; legitimate clients have the schema baked in
-  via codegen or a `.graphql` artifact.
-- Use **persisted queries** (allowlisted operation hashes) for any
-  high-traffic / public API. Anonymous arbitrary GraphQL is the GraphQL
-  equivalent of `eval(req.body)`.
-- Apply **field-level authorization** in resolvers, not just at the
-  endpoint. GraphQL aggregates many fields into one HTTP response — a
-  single missing `@auth` on a sensitive field leaks data across the
-  whole query.
-- Limit the number of **aliases** per request (typical: 15) and the
-  number of **operations per batch** (typical: 5). Apollo / Relay both
-  allow batched queries — without limits this is an N-pages-of-the-API
-  amplification primitive.
-- Reject **circular fragment** definitions early (most servers do, but
-  custom executors don't). A self-referencing fragment causes
-  exponential parse-time cost.
-- Return generic errors to clients (`INTERNAL_SERVER_ERROR`,
-  `UNAUTHORIZED`) and route stack traces / SQL snippets to server logs
-  only. Default Apollo errors leak schema and query internals.
-- Set a request size limit (typical: 100 KiB) and a request timeout
-  (typical: 10 s) on the HTTP layer in front of the GraphQL server.
-  A 1 MiB GraphQL query has no legitimate use.
+- Enforce a **cost budget** on every operation: a maximum depth, plus a complexity
+  score that weights list fields by the page size they can request. Derive the numbers
+  from your own schema and measure them — a depth of 7 is generous for a flat schema
+  and far too permissive for one with a many-to-many edge, where five levels of
+  nesting can address billions of nodes. `references/graphql-limits.md` covers how to
+  derive them and where each server configures them.
+- Rate-limit by **cost consumed**, not by request count. Every operation arrives at
+  the same URL, so the per-route limit `api-security` specifies cannot tell a trivial
+  query from one costing a thousand times more. Charge the complexity score against
+  the caller's budget.
+- For a public or high-traffic API, restrict it to **pre-registered operations** — a
+  build-time allowlist of the documents the client bundle actually contains, keyed by
+  hash. Automatic Persisted Queries are **not** this: APQ lets a client register any
+  operation it likes and then send its hash, which is a bandwidth optimization.
+  Turning on APQ and believing the API is now allowlisted is a common and expensive
+  mistake.
+- Cap aliases per operation and operations per batch, and apply that counting to
+  **authentication and other rate-limited paths**. One request carrying a hundred
+  aliased `login` fields is a hundred attempts against any counter that increments
+  once per request — this is the mechanism behind the account-takeover-by-batching
+  incidents, not a bandwidth concern.
+- Batch resolver fetches with a DataLoader or a join. An N+1 resolver turns one
+  cheap-looking query into a database round trip per parent row — the same
+  amplification the cost limit exists to bound, except it happens below the cost
+  analysis where that limit cannot see it.
+- Key any response cache on the operation hash, the variables, **and** the caller's
+  authorization claims. `POST /graphql` is one URL for every request, so a cache keyed
+  on the URL serves one tenant's data to another.
+- Validate the contents of `JSON`, custom scalar, and loosely-typed `input` arguments
+  inside the resolver. The schema's type checking is what makes GraphQL inputs feel
+  safe, and a `JSON` scalar opts straight out of it: whatever arrives is handed
+  through unexamined.
+- Disable introspection and the in-browser playground (GraphiQL, Apollo Sandbox) on
+  production endpoints — and understand what that buys. It raises the cost of
+  reconnaissance and nothing more: field suggestions in error messages still leak
+  names, tools reconstruct schemas from them, and every field stays callable whether
+  or not it can be listed. Schema obscurity is never the authorization.
+- Consult `auth-security` for authorization, and run it **per field** rather than at
+  the endpoint. One HTTP response aggregates many resolvers, so a single unguarded
+  sensitive field leaks through any query that reaches it.
+- Consult `error-handling-security` for what an error may carry. The `errors` array is
+  GraphQL's public contract and field-level validation detail belongs in it; what must
+  not appear there is the stack trace, the SQL, or resolver internals. Flattening a
+  validation failure to a bare `INTERNAL_SERVER_ERROR` is hostile to callers without
+  being safer.
+- Consult `file-upload-security` for GraphQL multipart uploads. Arriving over GraphQL
+  changes nothing about the rules there — quarantine, type validation, expansion
+  limits, and scanning policy all still apply.
 
 ### NEVER
-- Expose `/graphql` introspection on a production endpoint. The
-  GraphQL playground (GraphiQL, Apollo Sandbox) must also be disabled
-  in production builds.
-- Trust the depth / complexity of a query because "our clients only
-  send well-formed queries." Any attacker can hand-craft a request to
-  `/graphql`.
-- Allow `@skip(if: ...)` / `@include(if: ...)` directives to gate
-  authorization checks. Directives run after authorization in most
-  executors, but custom directive ordering has produced authz bypasses.
-- Implement N+1 patterns in resolvers (one DB query per parent record).
-  Use a DataLoader or join-based fetch. N+1 is both a performance bug
-  and a DoS amplifier.
-- Allow file uploads via GraphQL multipart (`apollo-upload-server`,
-  `graphql-upload`) without size limits, MIME validation, and
-  out-of-band virus scan. The 2020 CVE-2020-7754 (`graphql-upload`)
-  showed how a malformed multipart can crash the server.
-- Cache GraphQL responses by URL alone. POST `/graphql` always uses the
-  same URL; cache must key on operation hash + variables + auth claims
-  to avoid cross-tenant leaks.
-- Expose mutations that take untrusted JSON `input:` objects without
-  schema validation. GraphQL types are mandatory at the schema layer,
-  but `JSON` / `Scalar` types bypass them entirely.
+- Trust a query's shape because "our clients only send well-formed queries". Anyone
+  can post to `/graphql`.
+- Let `@skip` / `@include` decide whether an authorization check runs. They are
+  execution directives evaluated before resolvers, which makes them a **probe
+  channel** — an attacker toggles a field and reads the difference in the response —
+  not a place to put a security decision.
+- Rely on a hand-rolled executor to reject a cyclic fragment. The specification
+  requires the `NoFragmentCycles` validation rule and conforming servers enforce it
+  during validation; an executor that skips the validation phase does not.
 
 ### KNOWN FALSE POSITIVES
-- Internal admin GraphQL endpoints behind an authenticated VPN may
-  legitimately leave introspection on for developer ergonomics.
-- Static-allowlisted persisted queries make depth / complexity checks
-  redundant on those operations — keep the checks for any operation
-  that isn't in the allowlist (i.e. operations through a `disabled` flag).
-- Public, read-only data APIs may use very high cost limits with
-  caching aggressively configured at the CDN layer; the trade-off is
-  documented per endpoint.
+- Pre-registered operations are already bounded, so depth and complexity checks on
+  them are redundant. Keep the checks for anything arriving outside the allowlist.
+- A public, read-only data API may run deliberately high cost limits with aggressive
+  CDN caching. That is a documented per-endpoint trade-off, not an oversight.
+- Introspection left on for an internal developer tool is acceptable only where the
+  endpoint's authorization would be acceptable with introspection both on and off.
+  Network placement — a VPN, a private subnet — is not the justification;
+  reachability is not authentication.
 
 ## Context (for humans)
 
-GraphQL gives clients a query language. That language is Turing-complete
-in practice — depth, aliasing, fragments, and unions combine to form
-near-arbitrary computation against the resolver graph. Treating
-`/graphql` as a single endpoint with simple WAF / rate-limit controls is
-inadequate.
+GraphQL is not more powerful than a REST API in the computational sense. The query
+language has no loops, no recursion — the specification's validation rules forbid
+fragment cycles — and no arbitrary branching. What it has is **amplification**: one
+request can address an enormous amount of work, and one URL carries all of it.
 
-The 2022-2024 era of GraphQL incidents (Hyatt, Slack research from
-Apollo, several account-takeover-via-batching cases) all hinged on
-either missing field-level authorization or missing cost analysis.
-graphql-armor (Escape) and Apollo's built-in validation rules now
-provide off-the-shelf middleware for most of these — use them.
+That combination is what defeats controls built for REST. A per-route rate limit sees
+one route. A URL-keyed cache sees one key. A request counter sees one request, even
+when it carries a hundred aliased login attempts. Each of those controls is doing
+exactly what it was designed to do, against a shape it was not designed for — which
+is why the GraphQL-specific answer is almost always to move the unit of accounting
+from *the request* to *the cost of the operation*.
 
-
-### Verify & lock (triaging a finding)
-
-A scanner/review hit is a *candidate*, not a confirmed bug. Confirm it, fix it,
-then lock it so it can't come back.
-
-1. **Confirm it's real (probe the suspect input).** POST directly to `/graphql`
-   (bypass your client — attackers do). For *introspection*: send `{ __schema {
-   types { name } } }`; a real hit returns the full type list (and GraphiQL/Sandbox
-   loads) — an FP returns a generic error or 400. For *DoS*: send a deeply-nested
-   recursive query (e.g. `user { friends { friends { friends { … } } } }` past your
-   depth limit) or one with 50+ aliases / a batch of many operations; real if it
-   hangs, spikes DB load, or amplifies — FP if rejected with a depth/complexity/alias
-   error. For *authz*: request a sensitive field as a low-priv user; real if it
-   returns data instead of `UNAUTHORIZED`.
-2. **Fix, then lock with a regression test** (unit *or* integration — dev's call):
-   assert introspection is OFF in the prod config (`{ __schema }` → error, not schema);
-   assert a query exceeding the depth/complexity/alias limit is *rejected* before
-   execution; assert a sensitive field returns `UNAUTHORIZED` for an unauthorized
-   caller. Include a benign case that must still pass — a normal shallow query under
-   the limits returns data, and an authorized caller reads the field. Commit it to CI
-   so the guard can't be silently dropped in a later refactor.
+The second recurring failure is a control that sounds stronger than it is.
+Introspection off is reconnaissance cost, not access control. Automatic Persisted
+Queries are a bandwidth feature, not an allowlist. A schema type is a parser
+guarantee, not validation, once a `JSON` scalar is in play.
 
 ## References
 
+- `references/verifying-findings.md` — confirm or refute a finding, then lock it
+- `references/graphql-limits.md` — deriving depth and complexity from your schema,
+  where each server configures limits, and APQ versus trusted documents
 - `rules/graphql_safe_config.json`
 - [OWASP GraphQL Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html).
+- [GraphQL specification — validation](https://spec.graphql.org/).
 - [CWE-400](https://cwe.mitre.org/data/definitions/400.html).
-- [Apollo Production Checklist](https://www.apollographql.com/docs/apollo-server/security/production-checklist/).
 - [graphql-armor](https://escape.tech/graphql-armor/).
